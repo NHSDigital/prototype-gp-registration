@@ -1,4 +1,5 @@
 {% extends 'mpr/_layout.html' %}
+{% from "error-summary/macro.njk" import errorSummary %}
 
 {% block header %}
 <header class="nhsuk-header" data-module="nhsuk-header" role="banner">
@@ -17,7 +18,6 @@
       <ul class="nhsuk-header__navigation-list">
         <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="dashboard.html">Dashboard</a></li>
         <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="find-patient.html">Find patient</a></li>
-        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">What's new</a></li>
         <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Give feedback</a></li>
         <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Log out</a></li>
       </ul>
@@ -40,10 +40,17 @@
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
     <h1 class="nhsuk-heading-l">Search for a patient</h1>
-    <p>Enter as many details as you know</p>
+    <p style="margin-top: -8px;">Enter as many details as you know</p>
 
-    <form action="potential-match.html" method="get">
-      <fieldset class="nhsuk-fieldset">
+    <div id="search-error-summary" hidden>
+      {{ errorSummary({
+        titleText: "There is a problem",
+        errorList: []
+      }) }}
+    </div>
+
+    <form id="find-patient-form" action="potential-match.html" method="get">
+      <fieldset class="nhsuk-fieldset nhsuk-u-margin-top-5">
         <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--s">Gender</legend>
         <div class="nhsuk-radios nhsuk-radios--inline">
           <div class="nhsuk-radios__item">
@@ -68,28 +75,98 @@
         {{ input({ label: { text: "Last name" }, id: "last-name", name: "lastName", classes: "nhsuk-u-width-two-thirds" }) }}
       </div>
 
-      <div class="nhsuk-checkboxes nhsuk-u-margin-top-4">
-        <div class="nhsuk-checkboxes__item">
-          <input class="nhsuk-checkboxes__input" id="wider-search" name="widerSearch" type="checkbox" value="yes">
-          <label class="nhsuk-label nhsuk-checkboxes__label" for="wider-search">Widen search to include similar names and misspellings</label>
-        </div>
-      </div>
-
       <div class="nhsuk-u-margin-top-5">
         {{ input({ label: { text: "Enter a patient's NHS number" }, hint: { text: "For example, 123 456 7890" }, id: "nhs-number", name: "nhsNumber", classes: "nhsuk-u-width-two-thirds" }) }}
       </div>
 
       <div class="nhsuk-u-margin-top-4">
-        {{ input({ label: { text: "Date of birth", hint: { text: "Switch to date range or age range" } }, id: "date-of-birth", name: "dateOfBirth", hint: { text: "DD/MM/YYYY" }, classes: "nhsuk-u-width-two-thirds" }) }}
+        <div class="nhsuk-form-group">
+          <fieldset class="nhsuk-fieldset" aria-describedby="date-of-birth-hint">
+            <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--s">Date of birth</legend>
+            <div class="nhsuk-hint" id="date-of-birth-hint">For example, 31 3 1980</div>
+            <div class="nhsuk-date-input" id="date-of-birth">
+              <div class="nhsuk-date-input__item">
+                <div class="nhsuk-form-group">
+                  <label class="nhsuk-label nhsuk-date-input__label" for="date-of-birth-day">Day</label>
+                  <input class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2" id="date-of-birth-day" name="dateOfBirthDay" type="text" inputmode="numeric">
+                </div>
+              </div>
+              <div class="nhsuk-date-input__item">
+                <div class="nhsuk-form-group">
+                  <label class="nhsuk-label nhsuk-date-input__label" for="date-of-birth-month">Month</label>
+                  <input class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2" id="date-of-birth-month" name="dateOfBirthMonth" type="text" inputmode="numeric">
+                </div>
+              </div>
+              <div class="nhsuk-date-input__item">
+                <div class="nhsuk-form-group">
+                  <label class="nhsuk-label nhsuk-date-input__label" for="date-of-birth-year">Year</label>
+                  <input class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-4" id="date-of-birth-year" name="dateOfBirthYear" type="text" inputmode="numeric">
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
       </div>
 
       <div class="nhsuk-u-margin-top-4">
-        {{ input({ label: { text: "Postcode" }, id: "postcode", name: "postcode", classes: "nhsuk-u-width-one-half" }) }}
+        {{ input({
+          label: { text: "Postcode" },
+          hint: { text: "For example, LS1 2AA" },
+          id: "postcode",
+          name: "postcode",
+          classes: "nhsuk-input--width-10 nhsuk-u-width-one-half",
+          autocomplete: "postal-code"
+        }) }}
       </div>
 
-      <p class="nhsuk-u-margin-top-4"><a href="#" class="nhsuk-details__summary">Find an address or postcode</a></p>
       {{ button({ text: "Search" }) }}
     </form>
+
+    <script>
+      document.getElementById('find-patient-form').addEventListener('submit', function (event) {
+        var firstName = document.getElementById('first-name').value.trim();
+        var lastName = document.getElementById('last-name').value.trim();
+        var nhsNumber = document.getElementById('nhs-number').value.trim();
+        var dateOfBirth = [
+          document.getElementById('date-of-birth-day').value.trim(),
+          document.getElementById('date-of-birth-month').value.trim(),
+          document.getElementById('date-of-birth-year').value.trim()
+        ].join(' ');
+        var postcode = document.getElementById('postcode').value.trim();
+        var noDetails = !firstName && !lastName && !nhsNumber && !dateOfBirth && !postcode;
+        var summary = document.getElementById('search-error-summary');
+        var firstNameInput = document.getElementById('first-name');
+
+        summary.hidden = true;
+        firstNameInput.classList.remove('nhsuk-input--error');
+        var existingFirstNameGroup = firstNameInput.closest('.nhsuk-form-group');
+        if (existingFirstNameGroup) {
+          existingFirstNameGroup.classList.remove('nhsuk-form-group--error');
+          var existingMessage = existingFirstNameGroup.querySelector('.nhsuk-error-message');
+          if (existingMessage) {
+            existingMessage.remove();
+          }
+        }
+
+        if (noDetails) {
+          event.preventDefault();
+          firstNameInput.classList.add('nhsuk-input--error');
+          var firstNameGroup = firstNameInput.closest('.nhsuk-form-group');
+          if (firstNameGroup) {
+            firstNameGroup.classList.add('nhsuk-form-group--error');
+            if (!firstNameGroup.querySelector('.nhsuk-error-message')) {
+              var message = document.createElement('p');
+              message.className = 'nhsuk-error-message';
+              message.innerHTML = '<span class="nhsuk-u-visually-hidden">Error:</span> Enter at least one search detail';
+              firstNameInput.parentNode.insertBefore(message, firstNameInput);
+            }
+          }
+          summary.hidden = false;
+          var list = summary.querySelector('.nhsuk-error-summary__list');
+          list.innerHTML = '<li><a href="#first-name">Enter at least one search detail</a></li>';
+        }
+      });
+    </script>
   </div>
 </div>
 {% endblock %}
