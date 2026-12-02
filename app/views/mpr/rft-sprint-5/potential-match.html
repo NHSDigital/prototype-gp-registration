@@ -17,7 +17,6 @@
       <ul class="nhsuk-header__navigation-list">
         <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="dashboard.html">Dashboard</a></li>
         <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="find-patient.html">Find patient</a></li>
-        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">What's new</a></li>
         <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Give feedback</a></li>
         <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Log out</a></li>
       </ul>
@@ -37,7 +36,7 @@
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-full">
     <h1 class="nhsuk-heading-l nhsuk-u-margin-bottom-1">Potential match found</h1>
-    <p class="nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-4">We found one patient that may match the registration. Review the details below.</p>
+    <p class="nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-4">We found one patient that may match the registration. Review the details below.</p>
 
     <div class="nhsuk-card nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-4" style="background-color: #ffffff;">
       <div class="nhsuk-card__content nhsuk-u-padding-4">
@@ -64,7 +63,15 @@
         <tr class="nhsuk-table__row">
           <td class="nhsuk-table__cell"><strong>NHS Number</strong></td>
           <td class="nhsuk-table__cell">Unknown</td>
-          <td class="nhsuk-table__cell">123456789 <span style="float: right;">&mdash;</span></td>
+          <td class="nhsuk-table__cell">
+            <div style="display: flex; align-items: center; justify-content: space-between; min-height: 20px;">
+              <span>123456789</span>
+              <span role="img" aria-label="No NHS number input" style="margin-right: 12px;">
+                <span aria-hidden="true">&minus;</span>
+                <span class="nhsuk-u-visually-hidden">No NHS number input</span>
+              </span>
+            </div>
+          </td>
         </tr>
         <tr class="nhsuk-table__row">
           <td class="nhsuk-table__cell"><strong>Date of birth</strong></td>
