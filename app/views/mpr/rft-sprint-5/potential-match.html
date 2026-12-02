@@ -1,0 +1,106 @@
+{% extends 'mpr/_layout.html' %}
+
+{% block header %}
+<header class="nhsuk-header" data-module="nhsuk-header" role="banner">
+  <div class="nhsuk-header__container nhsuk-width-container">
+    <div class="nhsuk-header__service">
+      <svg class="nhsuk-header__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" height="40" width="100" focusable="false" role="img" aria-label="NHS">
+        <title>NHS</title>
+        <path fill="currentcolor" d="M200 0v80H0V0h200Zm-27.5 5.5c-14.5 0-29 5-29 22 0 10.2 7.7 13.5 14.7 16.3l.7.3c5.4 2 10.1 3.9 10.1 8.4 0 6.5-8.5 7.5-14 7.5s-12.5-1.5-16-3.5L135 70c5.5 2 13.5 3.5 20 3.5 15.5 0 32-4.5 32-22.5 0-19.5-25.5-16.5-25.5-25.5 0-5.5 5.5-6.5 12.5-6.5a35 35 0 0 1 14.5 3l4-13.5c-4.5-2-12-3-20-3Zm-131 2h-22l-14 65H22l9-45h.5l13.5 45h21.5l14-65H64l-9 45h-.5l-13-45Zm63 0h-18l-13 65h17l6-28H117l-5.5 28H129l13.5-65H125L119.5 32h-20l5-24.5Z" />
+      </svg>
+      <a class="nhsuk-header__service-name" href="/mpr">Manage patient registrations</a>
+    </div>
+    <span class="nhsuk-header__account-item nhsuk-u-font-size-14">Name Here: Clerical Worker, NHS ENGLAND - X26 (X26)</span>
+  </div>
+  <nav class="nhsuk-header__navigation" aria-label="Menu">
+    <div class="nhsuk-header__navigation-container nhsuk-width-container">
+      <ul class="nhsuk-header__navigation-list">
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="find-patient.html">Find patient</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">What's new</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Give feedback</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Log out</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+{% endblock %}
+
+{% set pageName = "Potential match found - GP portal - NHS" %}
+
+{% block beforeContent %}
+<a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+{{ backLink({ href: "find-patient.html", text: "Back to search results" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    <h1 class="nhsuk-heading-l nhsuk-u-margin-bottom-1">Potential match found</h1>
+    <p class="nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-4">We found one patient that may match the registration. Review the details below.</p>
+
+    <div class="nhsuk-card nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-4" style="background-color: #ffffff;">
+      <div class="nhsuk-card__content nhsuk-u-padding-4">
+        <table class="nhsuk-table nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-0 potential-match-table" style="table-layout: fixed; width: 100%;">
+      <thead class="nhsuk-table__head">
+        <tr class="nhsuk-table__row">
+          <th class="nhsuk-table__header" scope="col" style="width: 20%;"></th>
+          <th class="nhsuk-table__header" scope="col" style="width: 40%;">
+            <strong>Registration details</strong><br>
+            <span class="nhsuk-u-font-weight-normal">From the registration application</span>
+          </th>
+          <th class="nhsuk-table__header" scope="col" style="width: 40%;">
+            <strong>Potential match</strong><br>
+            <span class="nhsuk-u-font-weight-normal">Patient record from the Spine</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody class="nhsuk-table__body">
+        <tr class="nhsuk-table__row">
+          <td class="nhsuk-table__cell"><strong>Name</strong></td>
+          <td class="nhsuk-table__cell">Sam Smith</td>
+          <td class="nhsuk-table__cell"><span>Sam Smith</span><svg class="nhsuk-icon nhsuk-icon--tick" style="float: right; fill: #007f3b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.4 18.8a2 2 0 0 1-2.7.1h-.1L4 14.1a1.5 1.5 0 0 1 2.1-2L10 16l8.1-8.1a1.5 1.5 0 1 1 2.2 2l-8.9 9Z"/></svg></td>
+        </tr>
+        <tr class="nhsuk-table__row">
+          <td class="nhsuk-table__cell"><strong>NHS Number</strong></td>
+          <td class="nhsuk-table__cell">Unknown</td>
+          <td class="nhsuk-table__cell">123456789 <span style="float: right;">&mdash;</span></td>
+        </tr>
+        <tr class="nhsuk-table__row">
+          <td class="nhsuk-table__cell"><strong>Date of birth</strong></td>
+          <td class="nhsuk-table__cell">1 January 1990</td>
+          <td class="nhsuk-table__cell"><span>1 January 1990</span><svg class="nhsuk-icon nhsuk-icon--tick" style="float: right; fill: #007f3b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.4 18.8a2 2 0 0 1-2.7.1h-.1L4 14.1a1.5 1.5 0 0 1 2.1-2L10 16l8.1-8.1a1.5 1.5 0 1 1 2.2 2l-8.9 9Z"/></svg></td>
+        </tr>
+        <tr class="nhsuk-table__row">
+          <td class="nhsuk-table__cell"><strong>Gender</strong></td>
+          <td class="nhsuk-table__cell">Male</td>
+          <td class="nhsuk-table__cell"><span>Male</span><svg class="nhsuk-icon nhsuk-icon--tick" style="float: right; fill: #007f3b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.4 18.8a2 2 0 0 1-2.7.1h-.1L4 14.1a1.5 1.5 0 0 1 2.1-2L10 16l8.1-8.1a1.5 1.5 0 1 1 2.2 2l-8.9 9Z"/></svg></td>
+        </tr>
+        <tr class="nhsuk-table__row">
+          <td class="nhsuk-table__cell"><strong>Postcode</strong></td>
+          <td class="nhsuk-table__cell">LS1 2AA</td>
+          <td class="nhsuk-table__cell"><span>LS1 2AA</span><svg class="nhsuk-icon nhsuk-icon--tick" style="float: right; fill: #007f3b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.4 18.8a2 2 0 0 1-2.7.1h-.1L4 14.1a1.5 1.5 0 0 1 2.1-2L10 16l8.1-8.1a1.5 1.5 0 1 1 2.2 2l-8.9 9Z"/></svg></td>
+        </tr>
+        <tr class="nhsuk-table__row">
+          <td class="nhsuk-table__cell"><strong>Address</strong></td>
+          <td class="nhsuk-table__cell">1 High Street<br>Leeds</td>
+          <td class="nhsuk-table__cell"><span>1 High Street<br>Leeds</span><svg class="nhsuk-icon nhsuk-icon--tick" style="float: right; fill: #007f3b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.4 18.8a2 2 0 0 1-2.7.1h-.1L4 14.1a1.5 1.5 0 0 1 2.1-2L10 16l8.1-8.1a1.5 1.5 0 1 1 2.2 2l-8.9 9Z"/></svg></td>
+        </tr>
+        </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="nhsuk-inset-text nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-4">
+      <span class="nhsuk-u-visually-hidden">Information: </span>
+      <p class="nhsuk-u-margin-bottom-0">All available details match between the registration and this patient record.</p>
+    </div>
+
+    <div class="nhsuk-button-group nhsuk-u-margin-bottom-2">
+      {{ button({ text: "Match this patient", href: "patient-record-matched.html" }) }}
+      {{ button({ text: "Search again", classes: "nhsuk-button--secondary", href: "find-patient.html" }) }}
+    </div>
+    <p class="nhsuk-u-margin-bottom-0"><a href="no-matching-patient-found.html">Contact patient and continue later</a></p>
+  </div>
+</div>
+{% endblock %}

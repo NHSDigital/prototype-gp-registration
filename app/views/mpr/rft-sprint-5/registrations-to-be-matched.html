@@ -1,0 +1,85 @@
+<!-- Extends the layout from /app/views/layout.html -->
+{% extends 'mpr/_layout.html' %}
+
+{% block header %}
+<header class="nhsuk-header" data-module="nhsuk-header" role="banner">
+  <div class="nhsuk-header__container nhsuk-width-container">
+    <div class="nhsuk-header__service">
+      <svg class="nhsuk-header__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" height="40" width="100" focusable="false" role="img" aria-label="NHS">
+        <title>NHS</title>
+        <path fill="currentcolor" d="M200 0v80H0V0h200Zm-27.5 5.5c-14.5 0-29 5-29 22 0 10.2 7.7 13.5 14.7 16.3l.7.3c5.4 2 10.1 3.9 10.1 8.4 0 6.5-8.5 7.5-14 7.5s-12.5-1.5-16-3.5L135 70c5.5 2 13.5 3.5 20 3.5 15.5 0 32-4.5 32-22.5 0-19.5-25.5-16.5-25.5-25.5 0-5.5 5.5-6.5 12.5-6.5a35 35 0 0 1 14.5 3l4-13.5c-4.5-2-12-3-20-3Zm-131 2h-22l-14 65H22l9-45h.5l13.5 45h21.5l14-65H64l-9 45h-.5l-13-45Zm63 0h-18l-13 65h17l6-28H117l-5.5 28H129l13.5-65H125L119.5 32h-20l5-24.5Z" />
+      </svg>
+      <a class="nhsuk-header__service-name" href="/mpr">Manage patient registrations</a>
+    </div>
+    <span class="nhsuk-header__account-item nhsuk-u-font-size-14">Name Here: Clerical Worker, NHS ENGLAND - X26 (X26)</span>
+  </div>
+  <nav class="nhsuk-header__navigation" aria-label="Menu">
+    <div class="nhsuk-header__navigation-container nhsuk-width-container">
+      <ul class="nhsuk-header__navigation-list">
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="find-patient.html">Find patient</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">What's new</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Give feedback</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Log out</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+{% endblock %}
+
+{% set pageName = "Registrations to be matched - GP portal - NHS" %}
+
+{% block beforeContent %}
+<a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+{{ backLink({
+  href: "dashboard.html",
+  text: "Back to dashboard"
+}) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    <h1 class="nhsuk-heading-xl">Registrations to be matched</h1>
+    <p>These registrations could not be matched to a patient record.</p>
+
+    <table class="nhsuk-table">
+      <thead class="nhsuk-table__head">
+        <tr class="nhsuk-table__row">
+          <th class="nhsuk-table__header" scope="col">Name</th>
+          <th class="nhsuk-table__header" scope="col">NHS Number</th>
+          <th class="nhsuk-table__header" scope="col">Age</th>
+          <th class="nhsuk-table__header" scope="col">Postcode</th>
+          <th class="nhsuk-table__header" scope="col">Submitted</th>
+        </tr>
+      </thead>
+      <tbody class="nhsuk-table__body">
+        <tr class="nhsuk-table__row">
+          <td class="nhsuk-table__cell"><a href="patient-detail-sam-smith.html">Sam Smith</a></td>
+          <td class="nhsuk-table__cell">Unknown</td>
+          <td class="nhsuk-table__cell">35 years</td>
+          <td class="nhsuk-table__cell">Unknown</td>
+          <td class="nhsuk-table__cell">Today</td>
+        </tr>
+        <tr class="nhsuk-table__row">
+          <td class="nhsuk-table__cell"><a href="#">Joe Johnson</a></td>
+          <td class="nhsuk-table__cell">Unknown</td>
+          <td class="nhsuk-table__cell">28 years</td>
+          <td class="nhsuk-table__cell">E8 7UW</td>
+          <td class="nhsuk-table__cell">Yesterday</td>
+        </tr>
+        <tr class="nhsuk-table__row">
+          <td class="nhsuk-table__cell"><a href="#">Unknown</a></td>
+          <td class="nhsuk-table__cell">123456789</td>
+          <td class="nhsuk-table__cell">Unknown</td>
+          <td class="nhsuk-table__cell">SW4 8RE</td>
+          <td class="nhsuk-table__cell">2 days ago</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-9">Get help using the service</h2>
+    <p><a href="#">Raise a ServiceNow ticket</a> if you need help or have a question about the service.</p>
+  </div>
+</div>
+{% endblock %}
