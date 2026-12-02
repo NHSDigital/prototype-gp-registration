@@ -1,0 +1,95 @@
+{% extends 'mpr/_layout.html' %}
+
+{% block header %}
+<header class="nhsuk-header" data-module="nhsuk-header" role="banner">
+  <div class="nhsuk-header__container nhsuk-width-container">
+    <div class="nhsuk-header__service">
+      <svg class="nhsuk-header__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" height="40" width="100" focusable="false" role="img" aria-label="NHS">
+        <title>NHS</title>
+        <path fill="currentcolor" d="M200 0v80H0V0h200Zm-27.5 5.5c-14.5 0-29 5-29 22 0 10.2 7.7 13.5 14.7 16.3l.7.3c5.4 2 10.1 3.9 10.1 8.4 0 6.5-8.5 7.5-14 7.5s-12.5-1.5-16-3.5L135 70c5.5 2 13.5 3.5 20 3.5 15.5 0 32-4.5 32-22.5 0-19.5-25.5-16.5-25.5-25.5 0-5.5 5.5-6.5 12.5-6.5a35 35 0 0 1 14.5 3l4-13.5c-4.5-2-12-3-20-3Zm-131 2h-22l-14 65H22l9-45h.5l13.5 45h21.5l14-65H64l-9 45h-.5l-13-45Zm63 0h-18l-13 65h17l6-28H117l-5.5 28H129l13.5-65H125L119.5 32h-20l5-24.5Z" />
+      </svg>
+      <a class="nhsuk-header__service-name" href="/mpr">Manage patient registrations</a>
+    </div>
+    <span class="nhsuk-header__account-item nhsuk-u-font-size-14">Name Here: Clerical Worker, NHS ENGLAND - X26 (X26)</span>
+  </div>
+  <nav class="nhsuk-header__navigation" aria-label="Menu">
+    <div class="nhsuk-header__navigation-container nhsuk-width-container">
+      <ul class="nhsuk-header__navigation-list">
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="find-patient.html">Find patient</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">What's new</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Give feedback</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Log out</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+{% endblock %}
+
+{% set pageName = "Search for a patient - GP portal - NHS" %}
+
+{% block beforeContent %}
+<a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+{{ backLink({
+  href: "javascript:history.go(-1)",
+  text: "Back to patient details"
+}) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    <h1 class="nhsuk-heading-l">Search for a patient</h1>
+    <p>Enter as many details as you know</p>
+
+    <form action="potential-match.html" method="get">
+      <fieldset class="nhsuk-fieldset">
+        <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--s">Gender</legend>
+        <div class="nhsuk-radios nhsuk-radios--inline">
+          <div class="nhsuk-radios__item">
+            <input class="nhsuk-radios__input" id="gender-female" name="gender" type="radio" value="Female">
+            <label class="nhsuk-label nhsuk-radios__label" for="gender-female">Female</label>
+          </div>
+          <div class="nhsuk-radios__item">
+            <input class="nhsuk-radios__input" id="gender-male" name="gender" type="radio" value="Male">
+            <label class="nhsuk-label nhsuk-radios__label" for="gender-male">Male</label>
+          </div>
+          <div class="nhsuk-radios__item">
+            <input class="nhsuk-radios__input" id="gender-all" name="gender" type="radio" value="Search all">
+            <label class="nhsuk-label nhsuk-radios__label" for="gender-all">Search all</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="nhsuk-u-margin-top-5">
+        {{ input({ label: { text: "First name" }, id: "first-name", name: "firstName", classes: "nhsuk-u-width-two-thirds" }) }}
+      </div>
+      <div class="nhsuk-u-margin-top-4">
+        {{ input({ label: { text: "Last name" }, id: "last-name", name: "lastName", classes: "nhsuk-u-width-two-thirds" }) }}
+      </div>
+
+      <div class="nhsuk-checkboxes nhsuk-u-margin-top-4">
+        <div class="nhsuk-checkboxes__item">
+          <input class="nhsuk-checkboxes__input" id="wider-search" name="widerSearch" type="checkbox" value="yes">
+          <label class="nhsuk-label nhsuk-checkboxes__label" for="wider-search">Widen search to include similar names and misspellings</label>
+        </div>
+      </div>
+
+      <div class="nhsuk-u-margin-top-5">
+        {{ input({ label: { text: "Enter a patient's NHS number" }, hint: { text: "For example, 123 456 7890" }, id: "nhs-number", name: "nhsNumber", classes: "nhsuk-u-width-two-thirds" }) }}
+      </div>
+
+      <div class="nhsuk-u-margin-top-4">
+        {{ input({ label: { text: "Date of birth", hint: { text: "Switch to date range or age range" } }, id: "date-of-birth", name: "dateOfBirth", hint: { text: "DD/MM/YYYY" }, classes: "nhsuk-u-width-two-thirds" }) }}
+      </div>
+
+      <div class="nhsuk-u-margin-top-4">
+        {{ input({ label: { text: "Postcode" }, id: "postcode", name: "postcode", classes: "nhsuk-u-width-one-half" }) }}
+      </div>
+
+      <p class="nhsuk-u-margin-top-4"><a href="#" class="nhsuk-details__summary">Find an address or postcode</a></p>
+      {{ button({ text: "Search" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

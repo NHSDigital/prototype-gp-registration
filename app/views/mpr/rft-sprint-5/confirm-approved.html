@@ -1,0 +1,28 @@
+{% extends 'mpr/_layout.html' %}
+
+{% set pageName = "Sam Smith accepted - GP registrations portal - NHS" %}
+
+{% block beforeContent %}
+<a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    <div class="nhsuk-panel nhsuk-panel--confirmation">
+      <h1 class="nhsuk-heading-xl">Approved</h1>
+      <p class="nhsuk-body-l">Sam Smith has been added to your patient list</p>
+    </div>
+
+    <h2 class="nhsuk-heading-l">What happens next</h2>
+    <p class="nhsuk-body">A record will be created for the patient in your clinical systems. This usually takes about 10 minutes.</p>
+    <p class="nhsuk-body">The patient's NHS record on the Spine will be updated.</p>
+    <p class="nhsuk-body">Follow your surgery's guidance for managing newly registered patients.</p>
+
+    <div class="nhsuk-button-group">
+      <a class="nhsuk-button" href="registrations-to-be-matched.html" role="button" draggable="false">Back to registrations that need matching</a>
+      <a class="nhsuk-button nhsuk-button--secondary" href="dashboard.html" role="button" draggable="false">Back to dashboard</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
