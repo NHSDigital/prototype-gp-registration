@@ -1,0 +1,318 @@
+<!-- Set any variables here -->
+{% set servicePhase = 'beta' %}
+{% set feedbackType = 'step' %}
+{% set section = '2' %}
+
+{% if (data['out-of-area'] === "out-of-area") %}
+  {% set action = 'current-address-out-of-area' %}
+{% elif (data['user-auth'] === "p9") %}
+  {% set action = 'confirm-contact-details' %}
+{% else %}
+  {% set action = 'how-can-we-contact-inputs' %}
+{% endif %}
+
+<!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
+
+<!-- Extends the layout from /app/views/layout.html -->
+{% extends 'gp-registration/_layout.html' %}
+
+<!--
+  In /app/views/layout.html you can:
+    - change the header and footer
+    - add custom CSS and JavaScript
+-->
+
+<!--
+  Use this to set the page heading, which may vary 
+  depending on previous errors, such as consent not being
+  given.
+-->
+{% if (data['who-is-registering'] === "dependant") %}
+  {% set heading = "What is " + data['name-first-name'] + "'s address?" %}
+{% else %}
+  {% set heading = 'What is your address?' %}
+{% endif %}
+
+    
+
+<!--
+  Use this to set the page name which will appear at the
+  start of the <title> tag, followed by the service name.
+  This is often not needed on the homepage, where only the
+  service name is needed. You can also reuse this variable
+  within the <h1>, where they are the same.
+-->
+{% set pageName = "Register with a GP surgery - " + heading + " - NHS" %}
+
+
+<!-- For adding a phase banner, breadcrumb or back link -->
+<!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
+{% block beforeContent %}
+
+<a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+
+{{ backLink({
+    "href": "javascript:history.go(-1)",
+    "text": "Go back"
+  })
+}}
+
+{% endblock %}
+
+<!-- For adding page content -->
+<!-- Page layout code can be found at https://service-manual.nhs.uk/design-system/styles/layout -->
+{% block content %}
+
+      <div class="nhsuk-grid-row">
+        <div class="nhsuk-grid-column-two-thirds">
+
+          <div id="address-error-summary" class="nhsuk-error-summary" tabindex="-1" aria-labelledby="address-error-summary-title" hidden>
+            <h2 class="nhsuk-error-summary__title" id="address-error-summary-title">There is a problem</h2>
+            <div class="nhsuk-error-summary__body">
+              <ul class="nhsuk-list nhsuk-error-summary__list"></ul>
+            </div>
+          </div>
+
+          <form id="address-form" action="dashboard.html" method="get" autocomplete="off">
+
+            {% include 'live/includes/step.html' %}
+
+              {% call fieldset({
+                legend: {
+                  "text": heading,
+                  "classes": "nhsuk-fieldset__legend--l"
+                }
+              }) %}
+
+              {{ input({
+                label: {
+                  "text": "Address line 1"
+                },
+                "id": "current-address-line-1",
+                "name": "current-address-line-1",
+                value: data['current-address-line-1']
+              }) }}
+
+              {{ input({
+                label: {
+                  "text": "Address line 2"
+                },
+                "id": "current-address-line-2",
+                "name": "current-address-line-2",
+                value: data['current-address-line-2']
+              }) }}
+
+              {{ input({
+                  label: {
+                    "text": "Postcode"
+                  },
+                  "classes": "nhsuk-input--width-10",
+                  "id": "current-address-postcode",
+                  "name": "current-address-postcode",
+                  value: data['current-address-postcode'] or 'ZZ99 3CZ'
+              }) }}
+
+              {{ input({
+                label: {
+                  "text": "Town or city"
+                },
+                hint: {
+                  "text": "Start typing to find your town or city"
+                },
+                "classes": "nhsuk-u-width-two-thirds",
+                "id": "current-address-town",
+                "name": "current-address-town",
+                "attributes": {
+                  "list": "town-suggestions"
+                }
+              }) }}
+
+              <datalist id="town-suggestions"></datalist>
+              <p id="town-suggestions-status" class="nhsuk-u-visually-hidden" role="status"></p>
+
+              <details class="nhsuk-details">
+                <summary class="nhsuk-details__summary">
+                  <span class="nhsuk-details__summary-text">Cannot find your town or city? Enter it manually</span>
+                </summary>
+                <div class="nhsuk-details__text">
+                  {{ input({
+                    label: {
+                      "text": "Enter your town or city"
+                    },
+                    "classes": "nhsuk-u-width-two-thirds",
+                    "id": "current-address-town-manual",
+                    "name": "current-address-town-manual",
+                    value: data['current-address-town-manual']
+                  }) }}
+                </div>
+              </details>
+
+              {{ select({
+              "id": "current-address-country",
+              "name": "current-address-country",
+              "label": {
+                "text": "Country"
+              },
+              "items": [
+              {
+                "value": "",
+                "text": "Choose country"
+              },
+              {
+                  "value": "England",
+                  "text": "England"
+                },
+                {
+                  "value": "Isle of Man",
+                  "text": "Isle of Man"
+                },
+                {
+                  "value": "Northern Ireland",
+                  "text": "Northern Ireland"
+                },
+                {
+                  "value": "Scotland",
+                  "text": "Scotland"
+                },
+                {
+                  "value": "Wales",
+                  "text": "Wales"
+                }
+              ]
+            }) }}
+
+
+              {{ button({
+                "text": "Continue"
+              }) }}
+
+              {% endcall %}
+
+          </form>
+        </div>
+      </div>
+
+{# DEVMODE SCENARIOS #}
+{% if data['devMode'] === 'true' %}
+<details class="nhsuk-details dev-mode dev-mode--routing" role="group">
+  <summary class="nhsuk-details__summary" role="button" aria-controls="details-content-0" aria-expanded="true">
+      <span class="nhsuk-details__summary-text">
+        Routing choices
+      </span>
+  </summary>
+  <div class="nhsuk-details__text">
+    <h4>Routes catchment area</h4>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        <a href="current-address-out-of-area">Outside catchment area</a>
+      </li>
+      <li>
+        <a href="not-accepting-registrations">Outside catchment area and GP surgery not accepting out-of-catchment registrations</a>
+      </li>
+    </ul>
+  </div>
+</details>
+{% endif %}
+
+{% include 'live/includes/devmode.html' %}
+
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  (function () {
+    var postcode = document.getElementById('current-address-postcode')
+    var town = document.getElementById('current-address-town')
+    var manualTown = document.getElementById('current-address-town-manual')
+    var suggestions = document.getElementById('town-suggestions')
+    var status = document.getElementById('town-suggestions-status')
+    var form = document.getElementById('address-form')
+    var summary = document.getElementById('address-error-summary')
+    var errorList = summary.querySelector('.nhsuk-error-summary__list')
+    var addressLine = document.getElementById('current-address-line-1')
+    var country = document.getElementById('current-address-country')
+
+    function updateSuggestions() {
+      var hasSuggestions = postcode.value.replace(/\s+/g, '').toUpperCase() === 'ZZ993CZ'
+      var towns = hasSuggestions ? ['Harrogate', 'Knaresborough', 'Ripon'] : []
+      suggestions.replaceChildren()
+      towns.forEach(function (name) {
+        var option = document.createElement('option')
+        option.value = name
+        suggestions.appendChild(option)
+      })
+      status.textContent = hasSuggestions ? '3 example town suggestions available.' : ''
+    }
+
+    postcode.addEventListener('input', updateSuggestions)
+    town.addEventListener('click', function () {
+      if (suggestions.options.length && typeof town.showPicker === 'function') {
+        town.showPicker()
+      }
+    })
+
+    form.addEventListener('submit', function (event) {
+      var fields = [
+        { element: addressLine, missing: !addressLine.value.trim(), message: 'Enter address line 1' },
+        { element: postcode, missing: !postcode.value.trim(), message: 'Enter a postcode' },
+        { element: town, missing: !town.value.trim() && !manualTown.value.trim(), message: 'Enter a town or city' },
+        { element: country, missing: !country.value, message: 'Select a country' }
+      ]
+
+      errorList.replaceChildren()
+      summary.hidden = true
+
+      fields.forEach(function (field) {
+        var input = field.element
+        var group = input.closest('.nhsuk-form-group')
+        var errorId = input.id + '-error'
+        var oldError = document.getElementById(errorId)
+        var describedBy = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (id) {
+          return id && id !== errorId
+        })
+
+        if (oldError) oldError.remove()
+        group.classList.remove('nhsuk-form-group--error')
+        input.classList.remove('nhsuk-input--error', 'nhsuk-select--error')
+        input.removeAttribute('aria-invalid')
+
+        if (field.missing) {
+          var message = document.createElement('p')
+          message.className = 'nhsuk-error-message'
+          message.id = errorId
+          var prefix = document.createElement('span')
+          prefix.className = 'nhsuk-u-visually-hidden'
+          prefix.textContent = 'Error: '
+          message.appendChild(prefix)
+          message.appendChild(document.createTextNode(field.message))
+          input.parentNode.insertBefore(message, input)
+          group.classList.add('nhsuk-form-group--error')
+          input.classList.add(input.tagName === 'SELECT' ? 'nhsuk-select--error' : 'nhsuk-input--error')
+          input.setAttribute('aria-invalid', 'true')
+          describedBy.push(errorId)
+
+          var item = document.createElement('li')
+          var link = document.createElement('a')
+          link.href = '#' + input.id
+          link.textContent = field.message
+          item.appendChild(link)
+          errorList.appendChild(item)
+        }
+
+        if (describedBy.length) {
+          input.setAttribute('aria-describedby', describedBy.join(' '))
+        } else {
+          input.removeAttribute('aria-describedby')
+        }
+      })
+
+      if (errorList.children.length) {
+        event.preventDefault()
+        summary.hidden = false
+        summary.focus()
+      }
+    })
+    updateSuggestions()
+  })()
+</script>
+{% endblock %}
