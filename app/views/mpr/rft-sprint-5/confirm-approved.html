@@ -1,6 +1,6 @@
 {% extends 'mpr/_layout.html' %}
 
-{% set pageName = "Sam Smith accepted - GP registrations portal - NHS" %}
+{% set pageName = (matchedPatient.name if matchedPatient else "Sam Smith") + " accepted - GP registrations portal - NHS" %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
@@ -11,7 +11,7 @@
   <div class="nhsuk-grid-column-two-thirds">
     <div class="nhsuk-panel nhsuk-panel--confirmation">
       <h1 class="nhsuk-heading-xl">Approved</h1>
-      <p class="nhsuk-body-l">Sam Smith has been added to your patient list</p>
+      <p class="nhsuk-body-l">{{ matchedPatient.name if matchedPatient else "Sam Smith" }} has been added to your patient list</p>
     </div>
 
     <h2 class="nhsuk-heading-l">What happens next</h2>

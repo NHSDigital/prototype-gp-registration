@@ -36,77 +36,47 @@
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-full">
     <h1 class="nhsuk-heading-l nhsuk-u-margin-bottom-1">Potential match found</h1>
-    <p class="nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-4">We found one patient that may match the registration. Review the details below.</p>
+    <p class="nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-4">We found 1 patient that may match the registration.</p>
 
-    <div class="nhsuk-card nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-4" style="background-color: #ffffff;">
+    {% set comparisonRows = [
+      { label: "Name", registration: "Sam Smith", patient: "Sam Smith", status: "Matches" },
+      { label: "NHS number", registration: "Unknown", patient: "123456789", status: "No NHS number provided" },
+      { label: "Date of birth", registration: "1 January 1990", patient: "1 January 1990", status: "Matches" },
+      { label: "Gender", registration: "Male", patient: "Male", status: "Matches" },
+      { label: "Postcode", registration: "LS1 2AA", patient: "LS1 2AA", status: "Matches" },
+      { label: "Address", registration: "1 High Street, Leeds", patient: "1 High Street, Leeds", status: "Matches" }
+    ] %}
+    <div class="nhsuk-card nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-4">
       <div class="nhsuk-card__content nhsuk-u-padding-4">
-        <table class="nhsuk-table nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-0 potential-match-table" style="table-layout: fixed; width: 100%;">
-      <thead class="nhsuk-table__head">
-        <tr class="nhsuk-table__row">
-          <th class="nhsuk-table__header" scope="col" style="width: 20%;"></th>
-          <th class="nhsuk-table__header" scope="col" style="width: 40%;">
-            <strong>Registration details</strong><br>
-            <span class="nhsuk-u-font-weight-normal">From the registration application</span>
-          </th>
-          <th class="nhsuk-table__header" scope="col" style="width: 40%;">
-            <strong>Potential match</strong><br>
-            <span class="nhsuk-u-font-weight-normal">Patient record from the Spine</span>
-          </th>
-        </tr>
-      </thead>
-      <tbody class="nhsuk-table__body">
-        <tr class="nhsuk-table__row">
-          <td class="nhsuk-table__cell"><strong>Name</strong></td>
-          <td class="nhsuk-table__cell">Sam Smith</td>
-          <td class="nhsuk-table__cell"><span>Sam Smith</span><svg class="nhsuk-icon nhsuk-icon--tick" style="float: right; fill: #007f3b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.4 18.8a2 2 0 0 1-2.7.1h-.1L4 14.1a1.5 1.5 0 0 1 2.1-2L10 16l8.1-8.1a1.5 1.5 0 1 1 2.2 2l-8.9 9Z"/></svg></td>
-        </tr>
-        <tr class="nhsuk-table__row">
-          <td class="nhsuk-table__cell"><strong>NHS Number</strong></td>
-          <td class="nhsuk-table__cell">Unknown</td>
-          <td class="nhsuk-table__cell">
-            <div style="display: flex; align-items: center; justify-content: space-between; min-height: 20px;">
-              <span>123456789</span>
-              <span role="img" aria-label="No NHS number input" style="margin-right: 12px;">
-                <span aria-hidden="true">&minus;</span>
-                <span class="nhsuk-u-visually-hidden">No NHS number input</span>
-              </span>
-            </div>
-          </td>
-        </tr>
-        <tr class="nhsuk-table__row">
-          <td class="nhsuk-table__cell"><strong>Date of birth</strong></td>
-          <td class="nhsuk-table__cell">1 January 1990</td>
-          <td class="nhsuk-table__cell"><span>1 January 1990</span><svg class="nhsuk-icon nhsuk-icon--tick" style="float: right; fill: #007f3b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.4 18.8a2 2 0 0 1-2.7.1h-.1L4 14.1a1.5 1.5 0 0 1 2.1-2L10 16l8.1-8.1a1.5 1.5 0 1 1 2.2 2l-8.9 9Z"/></svg></td>
-        </tr>
-        <tr class="nhsuk-table__row">
-          <td class="nhsuk-table__cell"><strong>Gender</strong></td>
-          <td class="nhsuk-table__cell">Male</td>
-          <td class="nhsuk-table__cell"><span>Male</span><svg class="nhsuk-icon nhsuk-icon--tick" style="float: right; fill: #007f3b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.4 18.8a2 2 0 0 1-2.7.1h-.1L4 14.1a1.5 1.5 0 0 1 2.1-2L10 16l8.1-8.1a1.5 1.5 0 1 1 2.2 2l-8.9 9Z"/></svg></td>
-        </tr>
-        <tr class="nhsuk-table__row">
-          <td class="nhsuk-table__cell"><strong>Postcode</strong></td>
-          <td class="nhsuk-table__cell">LS1 2AA</td>
-          <td class="nhsuk-table__cell"><span>LS1 2AA</span><svg class="nhsuk-icon nhsuk-icon--tick" style="float: right; fill: #007f3b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.4 18.8a2 2 0 0 1-2.7.1h-.1L4 14.1a1.5 1.5 0 0 1 2.1-2L10 16l8.1-8.1a1.5 1.5 0 1 1 2.2 2l-8.9 9Z"/></svg></td>
-        </tr>
-        <tr class="nhsuk-table__row">
-          <td class="nhsuk-table__cell"><strong>Address</strong></td>
-          <td class="nhsuk-table__cell">1 High Street, Leeds</td>
-          <td class="nhsuk-table__cell"><span>1 High Street, Leeds</span><svg class="nhsuk-icon nhsuk-icon--tick" style="float: right; fill: #007f3b;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M11.4 18.8a2 2 0 0 1-2.7.1h-.1L4 14.1a1.5 1.5 0 0 1 2.1-2L10 16l8.1-8.1a1.5 1.5 0 1 1 2.2 2l-8.9 9Z"/></svg></td>
-        </tr>
-        </tbody>
+        <h2 class="nhsuk-card__heading nhsuk-heading-m nhsuk-u-margin-bottom-1" id="match-heading">Potential match</h2>
+        <p class="nhsuk-u-margin-bottom-2">Patient record from the Spine</p>
+        <table class="nhsuk-table-responsive nhsuk-u-margin-bottom-0" aria-labelledby="match-heading">
+          <thead class="nhsuk-table__head">
+            <tr class="nhsuk-table__row">
+              <th class="nhsuk-table__header" scope="col">Detail</th>
+              <th class="nhsuk-table__header" scope="col">Registration details</th>
+              <th class="nhsuk-table__header" scope="col">Patient record</th>
+            </tr>
+          </thead>
+          <tbody class="nhsuk-table__body">
+            {% for row in comparisonRows %}
+            <tr class="nhsuk-table__row nhsuk-u-margin-bottom-2">
+              <th class="nhsuk-table__header nhsuk-u-padding-top-2 nhsuk-u-padding-bottom-2" scope="row">{{ row.label }}</th>
+              <td class="nhsuk-table__cell nhsuk-u-padding-top-2 nhsuk-u-padding-bottom-2"><span class="nhsuk-table-responsive__heading" aria-hidden="true">Registration details</span>{{ row.registration }}</td>
+              <td class="nhsuk-table__cell nhsuk-u-padding-top-2 nhsuk-u-padding-bottom-2">
+                <span class="nhsuk-table-responsive__heading" aria-hidden="true">Patient record</span>
+                <span>{{ row.patient }} <span class="nhsuk-u-font-size-16">({{ row.status }})</span></span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
         </table>
+        <form action="match-sam" method="post" class="nhsuk-u-margin-top-4">
+          {{ button({ text: "Match this patient", classes: "nhsuk-u-margin-bottom-0" }) }}
+        </form>
       </div>
     </div>
 
-    <div class="nhsuk-inset-text nhsuk-u-margin-top-0 nhsuk-u-margin-bottom-4">
-      <span class="nhsuk-u-visually-hidden">Information: </span>
-      <p class="nhsuk-u-margin-bottom-0" style="white-space: nowrap;">All available details match between the registration and this patient record.</p>
-    </div>
-
-    <div class="nhsuk-button-group nhsuk-u-margin-bottom-2">
-      {{ button({ text: "Match this patient", href: "patient-record-matched.html" }) }}
-      {{ button({ text: "Search again", classes: "nhsuk-button--secondary", href: "find-patient.html" }) }}
-    </div>
     <p class="nhsuk-u-margin-bottom-0"><a href="no-matching-patient-found.html">Contact patient and continue later</a></p>
   </div>
 </div>

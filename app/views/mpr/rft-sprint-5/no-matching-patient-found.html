@@ -49,8 +49,29 @@
       </ul>
     </div>
 
+    <details class="nhsuk-details nhsuk-expander">
+      <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Registration details</span></summary>
+      <div class="nhsuk-details__text">
+        <dl class="nhsuk-summary-list">
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration reference number</dt><dd class="nhsuk-summary-list__value">GPR-12345678</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration type</dt><dd class="nhsuk-summary-list__value">First acceptance registration</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date registration submitted</dt><dd class="nhsuk-summary-list__value">12 November 2026</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">PDS match status</dt><dd class="nhsuk-summary-list__value">Could not be matched to an NHS patient record</dd></div>
+        </dl>
+      </div>
+    </details>
+    <details class="nhsuk-details nhsuk-expander">
+      <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Contact details</span></summary>
+      <div class="nhsuk-details__text">
+        <dl class="nhsuk-summary-list">
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Telephone number</dt><dd class="nhsuk-summary-list__value">Not provided</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Email address</dt><dd class="nhsuk-summary-list__value">Not provided</dd></div>
+        </dl>
+      </div>
+    </details>
+
     <div class="nhsuk-button-group nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-3">
-      {{ button({ text: "Place under review", classes: "nhsuk-button--secondary", href: "find-patient.html" }) }}
+      {{ button({ text: "Place under review", classes: "nhsuk-button--secondary", href: "under-review-reason.html" }) }}
       <a class="nhsuk-link" href="registrations-to-be-matched.html">Return to registration</a>
     </div>
   </div>
