@@ -1,0 +1,57 @@
+{% extends 'mpr/rft-sprint-5/no-matches.html' %}
+
+{% block pageTitle %}Check patient details - GP portal - NHS – Manage patient registrations – NHS{% endblock %}
+
+{% block beforeContent %}
+<a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+{{ backLink({ href: "no-matches.html", text: "Back to search results" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    {% if allocationDeclarationError %}
+    <div class="nhsuk-error-summary" role="alert" tabindex="-1" aria-labelledby="declaration-error-title" data-module="nhsuk-error-summary">
+      <h2 class="nhsuk-error-summary__title" id="declaration-error-title">There is a problem</h2>
+      <div class="nhsuk-error-summary__body">
+        <ul class="nhsuk-list nhsuk-error-summary__list">
+          <li><a href="#allocation-declaration">Confirm you have checked the patient's details</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="nhsuk-heading-l">Check patient details</h1>
+    <p>Before allocating a new NHS number, confirm the patient's details are correct.</p>
+
+    <h2 class="nhsuk-heading-m">Patient details</h2>
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Name</dt><dd class="nhsuk-summary-list__value">Maria May</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">1 January 1990</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Sex</dt><dd class="nhsuk-summary-list__value">Female</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Address</dt><dd class="nhsuk-summary-list__value">ZZ99 3CZ</dd></div>
+    </dl>
+
+    <form action="allocate-maria-nhs-number" method="post">
+      <div class="nhsuk-form-group{% if allocationDeclarationError %} nhsuk-form-group--error{% endif %}">
+        <fieldset class="nhsuk-fieldset"{% if allocationDeclarationError %} aria-describedby="allocation-declaration-error"{% endif %}>
+          <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--m">Declaration</legend>
+          {% if allocationDeclarationError %}
+          <p class="nhsuk-error-message" id="allocation-declaration-error"><span class="nhsuk-u-visually-hidden">Error:</span> Confirm you have checked the patient's details</p>
+          {% endif %}
+          <div class="nhsuk-checkboxes">
+            <div class="nhsuk-checkboxes__item">
+              <input class="nhsuk-checkboxes__input" id="allocation-declaration" name="allocation-declaration" type="checkbox" value="yes">
+              <label class="nhsuk-label nhsuk-checkboxes__label" for="allocation-declaration">I have checked the patient's details and no existing NHS number can be found.</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <div class="nhsuk-button-group">
+        {{ button({ text: "Allocate NHS number" }) }}
+        <a class="nhsuk-link" href="no-matches.html">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

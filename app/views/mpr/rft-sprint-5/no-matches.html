@@ -25,41 +25,22 @@
 </header>
 {% endblock %}
 
-{% set pageName = "Patient record matched - GP portal - NHS" %}
+{% set pageName = "No matching patient records found - GP portal - NHS" %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
-{{ backLink({ href: "patient-detail-sam-smith.html", text: "Back to patient details" }) }}
+{{ backLink({ href: "find-patient.html", text: "Back to search" }) }}
 {% endblock %}
 
 {% block content %}
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-full">
-    <h1 class="nhsuk-heading-l">Patient record matched</h1>
+    <h1 class="nhsuk-heading-l nhsuk-u-margin-bottom-1">No matching patient records found</h1>
+    <p class="nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-4">We could not find a patient record matching Maria May's details.</p>
 
-    <div class="nhsuk-inset-text nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-6">
-      <span class="nhsuk-u-visually-hidden">Information: </span>
-      <p>This registration has been matched to a patient record using the NHS number you entered.</p>
-    </div>
+    <p>Maria May does not currently have an NHS number. You can allocate a number for them on this service.</p>
+    {{ button({ text: "Start allocation", href: "check-patient-details.html" }) }}
 
-    <h2 class="nhsuk-heading-m nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-1">Matched patient details</h2>
-
-    <table class="nhsuk-table nhsuk-u-margin-bottom-6" style="max-width: 660px;">
-      <tbody class="nhsuk-table__body">
-        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell nhsuk-u-width-one-half"><strong>Name</strong></td><td class="nhsuk-table__cell">Sam Smith</td></tr>
-        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell"><strong>NHS number</strong></td><td class="nhsuk-table__cell">123456789</td></tr>
-        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell"><strong>Date of birth</strong></td><td class="nhsuk-table__cell">1 January 1990</td></tr>
-        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell"><strong>Postcode</strong></td><td class="nhsuk-table__cell">ZZ99 3CZ</td></tr>
-      </tbody>
-    </table>
-
-    <p class="nhsuk-body">Approving this registration will update the patient's NHS record on the Spine.</p>
-
-    <div class="nhsuk-button-group nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-3">
-      {{ button({ text: "Approve", href: "confirm-approved.html" }) }}
-      {{ button({ text: "Place under review", classes: "nhsuk-button--secondary", href: "#" }) }}
-    </div>
-    <p class="nhsuk-u-margin-bottom-0"><a href="#">Reject this registration</a></p>
   </div>
 </div>
 {% endblock %}

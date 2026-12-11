@@ -20,8 +20,8 @@
   <nav class="nhsuk-header__navigation" aria-label="Menu">
     <div class="nhsuk-header__navigation-container nhsuk-width-container">
       <ul class="nhsuk-header__navigation-list">
-        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="dashboard.html">Dashboard</a></li>
-        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="find-patient.html">Find patient</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="/mpr/rft-sprint-5/dashboard.html">Dashboard</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="/mpr/rft-sprint-5/find-patient.html">Find patient</a></li>
         <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Give feedback</a></li>
         <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Log out</a></li>
       </ul>
@@ -69,54 +69,48 @@
           <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-1">Registration overview</h1>
           <p class="nhsuk-u-margin-top-2">Review outstanding work and manage patient registrations</p>
 
-          <h2 class="nhsuk-heading-m nhsuk-u-margin-top-5 nhsuk-u-margin-bottom-3">Registrations to be matched</h2>
+          <h2 class="nhsuk-heading-m nhsuk-u-margin-top-5 nhsuk-u-margin-bottom-1">Registration queues</h2>
+          <p>Registrations may appear in more than one queue.</p>
 
           <ul class="nhsuk-grid-row nhsuk-card-group">
-            <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
+            {% for queue in queues %}
+            <li class="nhsuk-grid-column-one-third nhsuk-card-group__item">
               <div class="nhsuk-card nhsuk-card--clickable">
                 <div class="nhsuk-card__content">
-                  <h3 class="nhsuk-card__heading nhsuk-heading-s nhsuk-u-margin-bottom-3"><a class="nhsuk-card__link" href="registrations-to-be-matched.html">3 registrations need matching</a></h3>
-                  <p>Review patient details and possible matches to an NHS patient record.</p>
-                  <p class="nhsuk-u-margin-bottom-0">Oldest received: <strong>12 November 2026</strong></p>
+                  <h3 class="nhsuk-card__heading nhsuk-heading-s nhsuk-u-margin-bottom-2">
+                    <a class="nhsuk-card__link" href="queue/{{ queue.id }}">{{ queue.name }}</a>
+                  </h3>
+                  <p class="nhsuk-heading-xl nhsuk-u-margin-bottom-1">{{ queue.count }} <span class="nhsuk-u-font-size-16">registration{% if queue.count != 1 %}s{% endif %}</span></p>
+                  <p class="nhsuk-u-font-size-16">{{ queue.description }}</p>
+                  {% if queue.oldest %}<p class="nhsuk-u-font-size-16">Oldest received: {{ queue.oldest }}</p>{% endif %}
                 </div>
               </div>
             </li>
-            <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
-              <div class="nhsuk-card nhsuk-card--clickable">
-                <div class="nhsuk-card__content">
-                  <h3 class="nhsuk-card__heading nhsuk-heading-s nhsuk-u-margin-bottom-3"><a class="nhsuk-card__link" href="registrations-to-be-matched.html">1 registration needs an NHS number</a></h3>
-                  <p>Review the registration and follow the NHS number allocation process.</p>
-                  <p class="nhsuk-u-margin-bottom-0">Received: <strong>15 November 2026</strong></p>
-                </div>
-              </div>
-            </li>
+            {% endfor %}
           </ul>
-
-          <p style="margin-top: -20px; margin-bottom: 0;">4 outstanding tasks, including work in progress. <a href="#">View all tasks</a></p>
 
           <hr class="nhsuk-section-break nhsuk-section-break--l nhsuk-section-break--visible">
 
-          <h2 class="nhsuk-heading-m nhsuk-u-margin-bottom-1">Pending registrations</h2>
-          <p>Current registrations awaiting a decision</p>
-
-          <ul class="nhsuk-grid-row nhsuk-card-group">
-            <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
-              <div class="nhsuk-card nhsuk-card--clickable">
-                <div class="nhsuk-card__content">
-                  <p class="nhsuk-heading-xl nhsuk-u-margin-bottom-1">5</p>
-                  <p class="nhsuk-u-margin-bottom-0"><a class="nhsuk-card__link" href="#">New registrations</a></p>
-                </div>
-              </div>
-            </li>
-            <li class="nhsuk-grid-column-one-half nhsuk-card-group__item">
-              <div class="nhsuk-card nhsuk-card--clickable">
-                <div class="nhsuk-card__content">
-                  <p class="nhsuk-heading-xl nhsuk-u-margin-bottom-1">2</p>
-                  <p class="nhsuk-u-margin-bottom-0"><a class="nhsuk-card__link" href="#">Under review</a></p>
-                </div>
-              </div>
-            </li>
-          </ul>
+          <h2 class="nhsuk-heading-m nhsuk-u-margin-bottom-1">Registrations by type</h2>
+          <p>Registrations awaiting a decision</p>
+          <table class="nhsuk-table">
+            <thead class="nhsuk-table__head">
+              <tr class="nhsuk-table__row">
+                <th class="nhsuk-table__header" scope="col">Registration type</th>
+                <th class="nhsuk-table__header nhsuk-table__header--numeric" scope="col">Number of registrations</th>
+              </tr>
+            </thead>
+            <tbody class="nhsuk-table__body">
+              <tr class="nhsuk-table__row">
+                <th class="nhsuk-table__header" scope="row">First acceptance registration</th>
+                <td class="nhsuk-table__cell nhsuk-table__cell--numeric">{{ firstAcceptanceCount }}</td>
+              </tr>
+              <tr class="nhsuk-table__row">
+                <th class="nhsuk-table__header" scope="row">Transfer registration</th>
+                <td class="nhsuk-table__cell nhsuk-table__cell--numeric">0</td>
+              </tr>
+            </tbody>
+          </table>
 
           <hr class="nhsuk-section-break nhsuk-section-break--l nhsuk-section-break--visible" style="margin-top: 8px;">
 

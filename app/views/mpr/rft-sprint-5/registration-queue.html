@@ -1,0 +1,53 @@
+{% extends 'mpr/rft-sprint-5/dashboard.html' %}
+
+{% block pageTitle %}{{ queue.name }} - Manage patient registrations - NHS{% endblock %}
+
+{% block beforeContent %}
+<a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+{{ backLink({ href: "/mpr/rft-sprint-5/dashboard.html", text: "Back to dashboard" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    <h1 class="nhsuk-heading-l">{{ queue.name }}</h1>
+    <p>{{ queue.description }}</p>
+    <p>{{ total }} registration{% if total != 1 %}s{% endif %} in this queue.</p>
+
+    <form method="get">
+      {{ input({ label: { text: "Search by name or postcode" }, id: "search", name: "search", value: query, classes: "nhsuk-input--width-20" }) }}
+      {{ button({ text: "Search", classes: "nhsuk-button--secondary" }) }}
+      {% if query %}<a class="nhsuk-link nhsuk-u-margin-left-3" href="?">Clear search</a>{% endif %}
+    </form>
+
+    {% if patients.length %}
+    <table class="nhsuk-table-responsive">
+      <thead class="nhsuk-table__head">
+        <tr class="nhsuk-table__row">
+          <th class="nhsuk-table__header" scope="col">Name</th>
+          <th class="nhsuk-table__header" scope="col">NHS number</th>
+          <th class="nhsuk-table__header" scope="col">Postcode</th>
+          <th class="nhsuk-table__header" scope="col">Registration type</th>
+          <th class="nhsuk-table__header" scope="col">Received</th>
+        </tr>
+      </thead>
+      <tbody class="nhsuk-table__body">
+        {% for patient in patients %}
+        <tr class="nhsuk-table__row">
+          <td class="nhsuk-table__cell"><span class="nhsuk-table-responsive__heading" aria-hidden="true">Name </span><a href="/mpr/rft-sprint-5/{{ patient.href }}">{{ patient.name }}</a></td>
+          <td class="nhsuk-table__cell"><span class="nhsuk-table-responsive__heading" aria-hidden="true">NHS number </span>{{ patient.number if patient.number else "Unknown" }}</td>
+          <td class="nhsuk-table__cell"><span class="nhsuk-table-responsive__heading" aria-hidden="true">Postcode </span>{{ patient.postcode }}</td>
+          <td class="nhsuk-table__cell"><span class="nhsuk-table-responsive__heading" aria-hidden="true">Registration type </span>{{ patient.type }}</td>
+          <td class="nhsuk-table__cell"><span class="nhsuk-table-responsive__heading" aria-hidden="true">Received </span>{{ patient.submittedLabel }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% elif query %}
+    <p>No registrations match your search.</p>
+    {% else %}
+    <p>There are no registrations in this queue.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

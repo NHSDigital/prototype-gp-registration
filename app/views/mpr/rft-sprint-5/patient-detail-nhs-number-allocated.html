@@ -1,0 +1,119 @@
+{% extends 'mpr/_layout.html' %}
+
+{% block header %}
+<header class="nhsuk-header" data-module="nhsuk-header" role="banner">
+  <div class="nhsuk-header__container nhsuk-width-container">
+    <div class="nhsuk-header__service">
+      <svg class="nhsuk-header__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" height="40" width="100" focusable="false" role="img" aria-label="NHS">
+        <title>NHS</title>
+        <path fill="currentcolor" d="M200 0v80H0V0h200Zm-27.5 5.5c-14.5 0-29 5-29 22 0 10.2 7.7 13.5 14.7 16.3l.7.3c5.4 2 10.1 3.9 10.1 8.4 0 6.5-8.5 7.5-14 7.5s-12.5-1.5-16-3.5L135 70c5.5 2 13.5 3.5 20 3.5 15.5 0 32-4.5 32-22.5 0-19.5-25.5-16.5-25.5-25.5 0-5.5 5.5-6.5 12.5-6.5a35 35 0 0 1 14.5 3l4-13.5c-4.5-2-12-3-20-3Zm-131 2h-22l-14 65H22l9-45h.5l13.5 45h21.5l14-65H64l-9 45h-.5l-13-45Zm63 0h-18l-13 65h17l6-28H117l-5.5 28H129l13.5-65H125L119.5 32h-20l5-24.5Z" />
+      </svg>
+      <a class="nhsuk-header__service-name" href="/mpr">Manage patient registrations</a>
+    </div>
+    <span class="nhsuk-header__account-item nhsuk-u-font-size-14">Name Here: Clerical Worker, NHS ENGLAND - X26 (X26)</span>
+  </div>
+  <nav class="nhsuk-header__navigation" aria-label="Menu">
+    <div class="nhsuk-header__navigation-container nhsuk-width-container">
+      <ul class="nhsuk-header__navigation-list">
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="find-patient.html">Find patient</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Give feedback</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Log out</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+{% endblock %}
+
+{% set pageName = "Maria May - GP portal - NHS" %}
+
+{% block beforeContent %}
+<a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+{{ backLink({
+  href: "registrations-to-be-matched.html",
+  text: "Back to registrations that need matching"
+}) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    <h1 class="nhsuk-heading-l">Maria May</h1>
+
+    <p class="nhsuk-u-margin-bottom-0">NHS number</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ mariaAllocatedNumber if mariaAllocatedNumber else "Unknown" }}</p>
+    <p class="nhsuk-u-margin-bottom-0">Age</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">35 years</p>
+    <p class="nhsuk-u-margin-bottom-0">Date of birth</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">1 January 1990</p>
+    <p class="nhsuk-u-margin-bottom-0">Sex</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">Female</p>
+    <p class="nhsuk-u-margin-bottom-0">Postcode</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">ZZ99 3CZ</p>
+    <p class="nhsuk-u-margin-bottom-0">Branch site</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">Spa Surgery, ZZ99 6PY</p>
+
+    <p>Approving this registration will update the patient's NHS record on the Spine.</p>
+
+    <div class="nhsuk-button-group">
+      <form action="approve/maria" method="post">
+        {{ button({ text: "Approve" }) }}
+      </form>
+      {{ button({ text: "Place under review", type: "button", classes: "nhsuk-button--secondary" }) }}
+    </div>
+    <p><a class="nhsuk-link" href="#">Reject this registration</a></p>
+
+    <div class="nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-3">
+      <button class="nhsuk-button nhsuk-button--secondary nhsuk-u-margin-bottom-0" id="expandCollapseAll" type="button" data-module="nhsuk-button">
+        Expand all
+      </button>
+    </div>
+
+    <details class="nhsuk-details nhsuk-expander">
+      <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Registration information</span></summary>
+      <div class="nhsuk-details__text">
+        <dl class="nhsuk-summary-list">
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration reference number</dt><dd class="nhsuk-summary-list__value">GPR-12345678</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration type</dt><dd class="nhsuk-summary-list__value">First acceptance registration</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date registration submitted</dt><dd class="nhsuk-summary-list__value">12 November 2026</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">PDS match status</dt><dd class="nhsuk-summary-list__value">Could not be matched to an NHS patient record{% if mariaAllocatedNumber %}; example NHS number allocated in this prototype{% endif %}</dd></div>
+        </dl>
+      </div>
+    </details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Contact details</span></summary><div class="nhsuk-details__text"><dl class="nhsuk-summary-list"><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Telephone number</dt><dd class="nhsuk-summary-list__value">Not provided</dd></div><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Email address</dt><dd class="nhsuk-summary-list__value">Not provided</dd></div></dl></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Home address</span></summary><div class="nhsuk-details__text"><dl class="nhsuk-summary-list"><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Address</dt><dd class="nhsuk-summary-list__value">ZZ99 3CZ</dd></div></dl></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Safeguarding flags</span></summary><div class="nhsuk-details__text"><p>No safeguarding flags provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Nominated pharmacy</span></summary><div class="nhsuk-details__text"><p>No nominated pharmacy provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Previous GP surgery</span></summary><div class="nhsuk-details__text"><p>No previous GP surgery provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Ethnicity</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Place of birth</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Health authority</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Patient previous address</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Recently moved to the UK</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Armed Forces</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Emergency contact</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Education</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">European health insurance card details</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Patient health</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Dispensing patient</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
+
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Registration completed by</span></summary><div class="nhsuk-details__text"><dl class="nhsuk-summary-list"><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">First name</dt><dd class="nhsuk-summary-list__value">Sam</dd></div><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Last name</dt><dd class="nhsuk-summary-list__value">Smith</dd></div><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">1 January 1990</dd></div></dl></div></details>
+  </div>
+</div>
+{% endblock %}
