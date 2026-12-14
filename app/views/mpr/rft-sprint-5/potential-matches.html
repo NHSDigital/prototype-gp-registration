@@ -56,6 +56,13 @@
       { label: "Postcode", registration: "ZZ99 3CZ", first: "ZZ99 3CZ", second: "ZZ99 4CZ", firstStatus: "Matches", secondStatus: "Does not match" },
       { label: "Address", registration: "ZZ99 3CZ", first: "ZZ99 3CZ", second: "ZZ99 4CZ", firstStatus: "Matches", secondStatus: "Does not match" }
     ] %}
+    <form action="confirm-potential-match" method="post">
+      <div class="nhsuk-form-group{% if matchSelectionError %} nhsuk-form-group--error{% endif %}">
+        <fieldset class="nhsuk-fieldset"{% if matchSelectionError %} aria-describedby="potential-match-error"{% endif %}>
+          <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--m">Select a potential match</legend>
+          {% if matchSelectionError %}
+          <p class="nhsuk-error-message" id="potential-match-error"><span class="nhsuk-u-visually-hidden">Error:</span> Select a potential match</p>
+          {% endif %}
     {% for match in [1, 2] %}
     <div class="nhsuk-card nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-4">
       <div class="nhsuk-card__content nhsuk-u-padding-4">
@@ -82,14 +89,21 @@
             {% endfor %}
           </tbody>
         </table>
-        <form action="confirm-potential-match" method="post" class="nhsuk-u-margin-top-4">
-          <button class="nhsuk-button nhsuk-u-margin-bottom-0" type="submit" id="potential-match-{{ match }}" name="potential-match" value="{{ match }}" aria-label="Match this patient: {{ 'Joe Johnson' if match == 1 else 'Joseph Johnson' }}, potential match {{ match }}">Match this patient</button>
-        </form>
+        <div class="nhsuk-radios nhsuk-u-margin-top-4">
+          <div class="nhsuk-radios__item">
+            <input class="nhsuk-radios__input" type="radio" id="potential-match-{{ match }}" name="potential-match" value="{{ match }}">
+            <label class="nhsuk-label nhsuk-radios__label" for="potential-match-{{ match }}">Select potential match {{ match }}: {{ 'Joe Johnson' if match == 1 else 'Joseph Johnson' }}</label>
+          </div>
+        </div>
       </div>
     </div>
     {% endfor %}
+        </fieldset>
+      </div>
+      {{ button({ text: "Match this patient" }) }}
+    </form>
 
-    <p class="nhsuk-u-margin-bottom-0"><a href="no-matching-patient-found.html">Contact patient and continue later</a></p>
+    <p class="nhsuk-u-margin-bottom-0"><a href="no-matching-patient-found.html?patient=joe">Contact patient and continue later</a></p>
   </div>
 </div>
 {% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'mpr/rft-sprint-5/confirm-under-review.html' %}
+
+{% block pageTitle %}Refer Sam Smith to National Back Office team - GP registrations portal - NHS{% endblock %}
+
+{% block beforeContent %}
+<a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+{{ backLink({ href: "confirm-under-review.html", text: "Back" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    {% if nboReferralError %}
+    <div class="nhsuk-error-summary" role="alert" tabindex="-1" aria-labelledby="nbo-error-title" data-module="nhsuk-error-summary">
+      <h2 class="nhsuk-error-summary__title" id="nbo-error-title">There is a problem</h2>
+      <div class="nhsuk-error-summary__body">
+        <ul class="nhsuk-list nhsuk-error-summary__list">
+          <li><a href="#nbo-referral-reason">Enter a reason for the referral</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="nhsuk-heading-l">Refer Sam Smith to National Back Office team</h1>
+    <p>You are referring this registration request to the National Back Office Team for assessment and resolution.</p>
+
+    <h2 class="nhsuk-heading-m">Patient and registration details</h2>
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Name</dt><dd class="nhsuk-summary-list__value">Sam Smith</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">1 January 1990</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">NHS number</dt><dd class="nhsuk-summary-list__value">{{ patient.number if patient.number else "Unknown" }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration reference number</dt><dd class="nhsuk-summary-list__value">GPR-12345678</dd></div>
+    </dl>
+
+    <form action="refer-to-nbo" method="post">
+      <div class="nhsuk-form-group{% if nboReferralError %} nhsuk-form-group--error{% endif %}">
+        <label class="nhsuk-label nhsuk-label--m" for="nbo-referral-reason">Reason for referral</label>
+        <div class="nhsuk-hint" id="nbo-referral-reason-hint">Include the relevant details the team needs to assess the registration.</div>
+        {% if nboReferralError %}
+        <p class="nhsuk-error-message" id="nbo-referral-reason-error"><span class="nhsuk-u-visually-hidden">Error:</span> Enter a reason for the referral</p>
+        {% endif %}
+        <textarea class="nhsuk-textarea{% if nboReferralError %} nhsuk-textarea--error{% endif %}" id="nbo-referral-reason" name="nbo-referral-reason" rows="5" aria-describedby="nbo-referral-reason-hint{% if nboReferralError %} nbo-referral-reason-error{% endif %}">{{ nboReferralReason }}</textarea>
+      </div>
+
+      <h2 class="nhsuk-heading-m">What happens next</h2>
+      <p>The National Back Office team will assess the referral. Follow your local guidance for response times and any further action.</p>
+      
+
+      <div class="nhsuk-button-group">
+        {{ button({ text: "Confirm referral" }) }}
+        <a class="nhsuk-link" href="confirm-under-review.html">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

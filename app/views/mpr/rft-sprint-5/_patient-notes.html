@@ -1,0 +1,6 @@
+{% if registrationNotes and registrationNotes.length %}
+<h2 class="nhsuk-heading-m">Registration notes</h2>
+{% for note in registrationNotes %}
+<div class="nhsuk-inset-text"><p style="white-space: pre-wrap">{{ note }}</p></div>
+{% endfor %}
+{% endif %}

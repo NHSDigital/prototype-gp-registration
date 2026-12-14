@@ -55,12 +55,12 @@
 
     <p>Approving this registration will update the patient's NHS record on the Spine.</p>
 
-    <div class="nhsuk-button-group">
-      <form action="approve/maria" method="post">
+    <form action="approve/maria" method="post">
+      <div class="nhsuk-button-group">
         {{ button({ text: "Approve" }) }}
-      </form>
-      {{ button({ text: "Place under review", type: "button", classes: "nhsuk-button--secondary" }) }}
-    </div>
+        {{ button({ text: "Place under review", type: "button", classes: "nhsuk-button--secondary" }) }}
+      </div>
+    </form>
     <p><a class="nhsuk-link" href="#">Reject this registration</a></p>
 
     <div class="nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-3">

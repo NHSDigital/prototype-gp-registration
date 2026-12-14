@@ -112,23 +112,24 @@
                   value: data['current-address-postcode'] or 'ZZ99 3CZ'
               }) }}
 
-              {{ input({
+              {% set townOptions = [{ value: "", text: "Select a town or city" }] %}
+              {% if (data['current-address-postcode'] or 'ZZ99 3CZ') | replace(" ", "") | upper == 'ZZ993CZ' %}
+                {% set townOptions = [
+                  { value: "", text: "Select a town or city" },
+                  { value: "Harrogate", text: "Harrogate", selected: data['current-address-town'] == "Harrogate" },
+                  { value: "Knaresborough", text: "Knaresborough", selected: data['current-address-town'] == "Knaresborough" },
+                  { value: "Ripon", text: "Ripon", selected: data['current-address-town'] == "Ripon" }
+                ] %}
+              {% endif %}
+              {{ select({
                 label: {
                   "text": "Town or city"
-                },
-                hint: {
-                  "text": "Start typing to find your town or city"
                 },
                 "classes": "nhsuk-u-width-two-thirds",
                 "id": "current-address-town",
                 "name": "current-address-town",
-                "attributes": {
-                  "list": "town-suggestions"
-                }
+                "items": townOptions
               }) }}
-
-              <datalist id="town-suggestions"></datalist>
-              <p id="town-suggestions-status" class="nhsuk-u-visually-hidden" role="status"></p>
 
               <details class="nhsuk-details">
                 <summary class="nhsuk-details__summary">
@@ -224,8 +225,6 @@
     var postcode = document.getElementById('current-address-postcode')
     var town = document.getElementById('current-address-town')
     var manualTown = document.getElementById('current-address-town-manual')
-    var suggestions = document.getElementById('town-suggestions')
-    var status = document.getElementById('town-suggestions-status')
     var form = document.getElementById('address-form')
     var summary = document.getElementById('address-error-summary')
     var errorList = summary.querySelector('.nhsuk-error-summary__list')
@@ -235,27 +234,27 @@
     function updateSuggestions() {
       var hasSuggestions = postcode.value.replace(/\s+/g, '').toUpperCase() === 'ZZ993CZ'
       var towns = hasSuggestions ? ['Harrogate', 'Knaresborough', 'Ripon'] : []
-      suggestions.replaceChildren()
+      var selectedTown = town.value
+      var placeholder = document.createElement('option')
+      placeholder.value = ''
+      placeholder.textContent = 'Select a town or city'
+      town.replaceChildren(placeholder)
       towns.forEach(function (name) {
         var option = document.createElement('option')
         option.value = name
-        suggestions.appendChild(option)
+        option.textContent = name
+        town.appendChild(option)
       })
-      status.textContent = hasSuggestions ? '3 example town suggestions available.' : ''
+      town.value = towns.includes(selectedTown) ? selectedTown : ''
     }
 
     postcode.addEventListener('input', updateSuggestions)
-    town.addEventListener('click', function () {
-      if (suggestions.options.length && typeof town.showPicker === 'function') {
-        town.showPicker()
-      }
-    })
 
     form.addEventListener('submit', function (event) {
       var fields = [
         { element: addressLine, missing: !addressLine.value.trim(), message: 'Enter address line 1' },
         { element: postcode, missing: !postcode.value.trim(), message: 'Enter a postcode' },
-        { element: town, missing: !town.value.trim() && !manualTown.value.trim(), message: 'Enter a town or city' },
+        { element: town, missing: !town.value && !manualTown.value.trim(), message: 'Select or enter a town or city' },
         { element: country, missing: !country.value, message: 'Select a country' }
       ]
 
