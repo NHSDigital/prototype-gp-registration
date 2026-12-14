@@ -29,51 +29,96 @@
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
-{{ backLink({ href: "potential-match.html", text: "Back to potential match" }) }}
+{{ backLink({ href: patient.detailPage, text: "Back to registration" }) }}
 {% endblock %}
 
 {% block content %}
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-full">
+    {% if noteError %}
+    <div class="nhsuk-error-summary" role="alert" tabindex="-1" aria-labelledby="note-error-title" data-module="nhsuk-error-summary">
+      <h2 class="nhsuk-error-summary__title" id="note-error-title">There is a problem</h2>
+      <div class="nhsuk-error-summary__body">
+        <ul class="nhsuk-list nhsuk-error-summary__list"><li><a href="#patient-note">Enter a note</a></li></ul>
+      </div>
+    </div>
+    {% endif %}
+    {% if noteSaved %}
+    <div class="nhsuk-inset-text" id="note-saved" role="status"><p>Note added to {{ patient.name }}'s registration.</p></div>
+    {% endif %}
+    <div id="note-reset-error" role="alert" hidden>
+      <p class="nhsuk-error-message">Notes could not be cleared. Try reloading the page again.</p>
+    </div>
     <h1 class="nhsuk-heading-l">No matching patient record found</h1>
 
-    <div class="nhsuk-warning-callout nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-6">
-      <h2 class="nhsuk-warning-callout__label">Patient details need verification</h2>
-      <p>If you could not match this patient to a record you will need to contact them to confirm their details. You may need to confirm:</p>
-      <ul>
-        <li>full name</li>
-        <li>date of birth</li>
-        <li>current address</li>
-        <li>previous address</li>
-        <li>NHS number (if known)</li>
-      </ul>
-    </div>
+    <h2 class="nhsuk-heading-m">Patient details need verification</h2>
+    <p>If you could not match this patient to a record you will need to contact them to confirm their details. You may need to confirm:</p>
+    <ul class="nhsuk-list nhsuk-list--bullet">
+      <li>full name</li>
+      <li>date of birth</li>
+      <li>current address</li>
+      <li>previous address</li>
+      <li>NHS number (if known)</li>
+    </ul>
 
-    <details class="nhsuk-details nhsuk-expander">
-      <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Registration details</span></summary>
-      <div class="nhsuk-details__text">
-        <dl class="nhsuk-summary-list">
-          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration reference number</dt><dd class="nhsuk-summary-list__value">GPR-12345678</dd></div>
-          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration type</dt><dd class="nhsuk-summary-list__value">First acceptance registration</dd></div>
-          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date registration submitted</dt><dd class="nhsuk-summary-list__value">12 November 2026</dd></div>
-          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">PDS match status</dt><dd class="nhsuk-summary-list__value">Could not be matched to an NHS patient record</dd></div>
-        </dl>
-      </div>
-    </details>
     <details class="nhsuk-details nhsuk-expander">
       <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Contact details</span></summary>
       <div class="nhsuk-details__text">
         <dl class="nhsuk-summary-list">
-          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Telephone number</dt><dd class="nhsuk-summary-list__value">Not provided</dd></div>
-          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Email address</dt><dd class="nhsuk-summary-list__value">Not provided</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Telephone number</dt><dd class="nhsuk-summary-list__value">{{ patient.telephone }}</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Email address</dt><dd class="nhsuk-summary-list__value">{{ patient.email }}</dd></div>
         </dl>
       </div>
     </details>
 
-    <div class="nhsuk-button-group nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-3">
-      {{ button({ text: "Place under review", classes: "nhsuk-button--secondary", href: "under-review-reason.html" }) }}
-      <a class="nhsuk-link" href="registrations-to-be-matched.html">Return to registration</a>
-    </div>
+    {% set registrationNotes = patientNotes[patient.id] %}
+    <div id="registration-notes">{% include 'mpr/rft-sprint-5/_patient-notes.html' %}</div>
+
+    <form id="patient-note-form" action="save-patient-note" method="post" class="nhsuk-u-margin-top-4">
+      <input type="hidden" name="patient" value="{{ patient.id }}">
+      <div class="nhsuk-form-group{% if noteError %} nhsuk-form-group--error{% endif %}">
+        <label class="nhsuk-label nhsuk-label--m" for="patient-note">Add a note to {{ patient.name }}'s registration</label>
+        <div class="nhsuk-hint" id="patient-note-hint">For example, explain if you could not contact the patient.</div>
+        {% if noteError %}
+        <p class="nhsuk-error-message" id="patient-note-error"><span class="nhsuk-u-visually-hidden">Error:</span> Enter a note</p>
+        {% endif %}
+        <textarea class="nhsuk-textarea{% if noteError %} nhsuk-textarea--error{% endif %}" id="patient-note" name="patient-note" rows="4" aria-describedby="patient-note-hint{% if noteError %} patient-note-error{% endif %}">{{ noteValue }}</textarea>
+      </div>
+      <div class="nhsuk-button-group">
+        {{ button({ text: "Save note" }) }}
+        {% if patient.id == 'sam' %}<a class="nhsuk-link" href="refer-to-nbo.html">Refer to NBO</a>{% endif %}
+      </div>
+    </form>
   </div>
 </div>
+{% endblock %}
+
+{% block pageScripts %}
+<script>
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) return
+    var navigation = window.performance.getEntriesByType('navigation')[0]
+    var reloaded = navigation ? navigation.type === 'reload' : window.performance.navigation && window.performance.navigation.type === 1
+    if (!reloaded) return
+
+    var form = document.getElementById('patient-note-form')
+    var button = form.querySelector('button[type="submit"]')
+    form.reset()
+    button.disabled = true
+    fetch('reset-patient-notes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ patient: form.elements.patient.value })
+    }).then(function (response) {
+      if (!response.ok) throw new Error('Unable to reset notes')
+      document.getElementById('registration-notes').replaceChildren()
+      var savedMessage = document.getElementById('note-saved')
+      if (savedMessage) savedMessage.remove()
+    }).catch(function () {
+      document.getElementById('note-reset-error').hidden = false
+    }).finally(function () {
+      button.disabled = false
+    })
+  })
+</script>
 {% endblock %}

@@ -9,6 +9,8 @@ router.use('/:sprint', (req, res, next) => {
     if (!req.session.rftSprint5State) {
       req.session.rftSprint5State = { startedAt: new Date().toISOString().slice(0, 10), matched: [], approved: [], underReview: [] };
     }
+    res.locals.patientNotes = req.session.rftSprint5State.patientNotes || {};
+    res.locals.patientContacts = { sam: getNotePatient('sam'), joe: getNotePatient('joe') };
   }
   next();
 });
@@ -77,6 +79,13 @@ function getQueueRegistrations(registrations, id) {
 }
 
 router.get('/rft-sprint-5/dashboard.html', (req, res) => {
+  const state = req.session.rftSprint5State;
+  state.matched = [];
+  state.approved = [];
+  state.underReview = [];
+  delete state.mariaAwaitingAllocation;
+  delete state.joeSelectedMatch;
+  delete req.session.mariaAllocatedNumber;
   const registrations = getRegistrations(req);
   const queues = registrationQueues.map((queue) => {
     const patients = getQueueRegistrations(registrations, queue.id);
@@ -106,6 +115,49 @@ function addToState(state, field, patientId) {
   if (!state[field].includes(patientId)) state[field].push(patientId);
 }
 
+function getNotePatient(id) {
+  if (id === 'sam') return { id: 'sam', name: 'Sam Smith', detailPage: 'patient-detail-sam-smith.html', matchPage: 'potential-match.html', telephone: '07700 900077', email: 'sam.smith@example.com' };
+  if (id === 'joe') return { id: 'joe', name: 'Joe Johnson', detailPage: 'patient-detail-joe-johnson.html', matchPage: 'potential-matches.html', telephone: '07700 900078', email: 'joe.johnson@example.com' };
+}
+
+router.get(['/rft-sprint-5/no-matching-patient-found', '/rft-sprint-5/no-matching-patient-found.html'], (req, res) => {
+  const patient = getNotePatient(req.query.patient || 'sam');
+  if (!patient) return res.status(400).send('Select a valid registration.');
+  const noteSaved = req.session.rftSprint5State.noteSavedFor === patient.id;
+  delete req.session.rftSprint5State.noteSavedFor;
+  return res.render('mpr/rft-sprint-5/no-matching-patient-found', { patient, noteSaved });
+});
+
+router.post('/rft-sprint-5/save-patient-note', (req, res) => {
+  const patient = getNotePatient(req.body.patient);
+  if (!patient) return res.status(400).send('Select a valid registration.');
+  const note = typeof req.body['patient-note'] === 'string' ? req.body['patient-note'].trim() : '';
+  if (!note) {
+    return res.status(400).render('mpr/rft-sprint-5/no-matching-patient-found', {
+      patient,
+      noteError: true,
+      noteValue: note
+    });
+  }
+  const state = req.session.rftSprint5State;
+  if (!state.patientNotes) state.patientNotes = {};
+  if (!state.patientNotes[patient.id]) state.patientNotes[patient.id] = [];
+  state.patientNotes[patient.id].push(note);
+  if (req.session.data) delete req.session.data['patient-note'];
+  state.noteSavedFor = patient.id;
+  return res.redirect(`no-matching-patient-found.html?patient=${patient.id}`);
+});
+
+router.post('/rft-sprint-5/reset-patient-notes', (req, res) => {
+  const patient = getNotePatient(req.body.patient);
+  if (!patient) return res.status(400).send('Select a valid registration.');
+  const state = req.session.rftSprint5State;
+  if (state.patientNotes) delete state.patientNotes[patient.id];
+  if (req.session.data) delete req.session.data['patient-note'];
+  if (state.noteSavedFor === patient.id) delete state.noteSavedFor;
+  return res.status(204).end();
+});
+
 router.post('/rft-sprint-5/match-sam', (req, res) => {
   addToState(req.session.rftSprint5State, 'matched', 'sam');
   return res.redirect('patient-record-matched-sam-smith.html');
@@ -125,6 +177,31 @@ router.post('/rft-sprint-5/approve/:patient', (req, res) => {
 router.post('/rft-sprint-5/confirm-under-review.html', (req, res) => {
   addToState(req.session.rftSprint5State, 'underReview', 'sam');
   return res.render('mpr/rft-sprint-5/confirm-under-review');
+});
+
+router.get('/rft-sprint-5/refer-to-nbo.html', (req, res) => {
+  const patient = getRegistrations(req).find((registration) => registration.id === 'sam');
+  return res.render('mpr/rft-sprint-5/refer-to-nbo', { patient });
+});
+
+router.post('/rft-sprint-5/refer-to-nbo', (req, res) => {
+  const reason = typeof req.body['nbo-referral-reason'] === 'string' ? req.body['nbo-referral-reason'].trim() : '';
+  if (!reason) {
+    const patient = getRegistrations(req).find((registration) => registration.id === 'sam');
+    return res.status(400).render('mpr/rft-sprint-5/refer-to-nbo', {
+      patient,
+      nboReferralError: true,
+      nboReferralReason: reason
+    });
+  }
+  req.session.rftSprint5State.samNboReferralReason = reason;
+  return res.redirect('nbo-referral-confirmation.html');
+});
+
+router.get('/rft-sprint-5/nbo-referral-confirmation.html', (req, res) => {
+  const reason = req.session.rftSprint5State.samNboReferralReason;
+  if (!reason) return res.status(400).send('Enter a referral reason before continuing.');
+  return res.render('mpr/rft-sprint-5/nbo-referral-confirmation', { nboReferralReason: reason });
 });
 
 router.get('/rft-sprint-5/search-patient', (req, res) => {

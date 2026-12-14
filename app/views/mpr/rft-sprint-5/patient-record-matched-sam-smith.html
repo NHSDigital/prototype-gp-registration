@@ -55,13 +55,13 @@
 
     <p class="nhsuk-body">Approving this registration will update the patient's NHS record on the Spine.</p>
 
-    <div class="nhsuk-button-group nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-3">
-      <form action="{{ 'approve/joe' if matchedPatient else 'approve/sam' }}" method="post">
+    <form action="{{ 'approve/joe' if matchedPatient else 'approve/sam' }}" method="post">
+      <div class="nhsuk-button-group nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-3">
         {% if matchedPatient %}<input type="hidden" name="match" value="{{ selectedMatch }}">{% endif %}
         {{ button({ text: "Approve" }) }}
-      </form>
-      {{ button({ text: "Place under review", classes: "nhsuk-button--secondary", href: "#" }) }}
-    </div>
+        {{ button({ text: "Place under review", classes: "nhsuk-button--secondary", href: "#" }) }}
+      </div>
+    </form>
     <p class="nhsuk-u-margin-bottom-0"><a href="#">Reject this registration</a></p>
   </div>
 </div>

@@ -66,6 +66,9 @@
       <a class="nhsuk-link" href="#">Reject this registration</a>
     </div>
 
+    {% set registrationNotes = patientNotes.sam %}
+    {% include 'mpr/rft-sprint-5/_patient-notes.html' %}
+
     <div class="nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-3">
       <button class="nhsuk-button nhsuk-button--secondary nhsuk-u-margin-bottom-0" id="expandCollapseAll" type="button" data-module="nhsuk-button">
         Expand all
@@ -84,7 +87,7 @@
       </div>
     </details>
 
-    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Contact details</span></summary><div class="nhsuk-details__text"><dl class="nhsuk-summary-list"><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Telephone number</dt><dd class="nhsuk-summary-list__value">Not provided</dd></div><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Email address</dt><dd class="nhsuk-summary-list__value">Not provided</dd></div></dl></div></details>
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Contact details</span></summary><div class="nhsuk-details__text"><dl class="nhsuk-summary-list"><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Telephone number</dt><dd class="nhsuk-summary-list__value">{{ patientContacts.sam.telephone }}</dd></div><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Email address</dt><dd class="nhsuk-summary-list__value">{{ patientContacts.sam.email }}</dd></div></dl></div></details>
 
     <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Home address</span></summary><div class="nhsuk-details__text"><dl class="nhsuk-summary-list"><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Address</dt><dd class="nhsuk-summary-list__value">ZZ99 3CZ</dd></div></dl></div></details>
 
