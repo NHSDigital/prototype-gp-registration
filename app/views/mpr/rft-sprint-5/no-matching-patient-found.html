@@ -25,17 +25,17 @@
 </header>
 {% endblock %}
 
-{% set pageName = "No matching patient record found - GP portal - NHS" %}
+{% set pageName = "Verify patient - GP portal - NHS" %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
-{{ backLink({ href: patient.detailPage, text: "Back to registration" }) }}
+{{ backLink({ href: patient.matchPage, text: "Back to match results" }) }}
 {% endblock %}
 
 {% block content %}
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-full">
-    <h1 class="nhsuk-heading-l">No matching patient record found</h1>
+    <h1 class="nhsuk-heading-l">Verify patient</h1>
 
     <h2 class="nhsuk-heading-m">{{ patient.name }}'s details need verification</h2>
     <p>If you could not match this patient to a record you will need to contact them to confirm their details. You may need to confirm:</p>

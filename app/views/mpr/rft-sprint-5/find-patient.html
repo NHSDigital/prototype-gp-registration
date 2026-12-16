@@ -31,7 +31,7 @@
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
 {{ backLink({
-  href: "patient-detail-xia-zhang.html" if searchPatientId == "xia" else ("patient-detail-parvati-srivastava.html" if searchPatientId == "parvati" else ("patient-detail-chana-wofsheimer.html" if searchPatientId == "chana" else "javascript:history.go(-1)")),
+  href: "patient-detail-xia-zhang.html" if searchPatientId == "xia" else ("patient-detail-parvati-srivastava.html" if searchPatientId == "parvati" else ("patient-detail-chana-wofsheimer.html" if searchPatientId == "chana" else "dashboard.html")),
   text: "Back to patient details"
 }) }}
 {% endblock %}
