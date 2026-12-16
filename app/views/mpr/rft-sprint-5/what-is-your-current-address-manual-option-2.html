@@ -1,0 +1,37 @@
+{% extends 'mpr/rft-sprint-5/what-is-your-current-address-manual.html' %}
+
+{% block postcodeField %}{% endblock %}
+
+{% block townField %}
+{{ input({
+  label: {
+    "text": "Town or city"
+  },
+  hint: {
+    "text": "Enter your town or city if it is not listed"
+  },
+  "classes": "nhsuk-u-width-two-thirds",
+  "id": "current-address-town",
+  "name": "current-address-town",
+  "value": data['current-address-town'],
+  "attributes": {
+    "list": "town-suggestions"
+  }
+}) }}
+<datalist id="town-suggestions">
+  {% for option in townOptions %}
+  {% if option.value %}<option value="{{ option.value }}"></option>{% endif %}
+  {% endfor %}
+</datalist>
+{{ input({
+  label: {
+    "text": "Postcode"
+  },
+  "classes": "nhsuk-input--width-10",
+  "id": "current-address-postcode",
+  "name": "current-address-postcode",
+  value: data['current-address-postcode'] or 'ZZ99 3CZ'
+}) }}
+{% endblock %}
+
+{% block townError %}Enter a town or city{% endblock %}

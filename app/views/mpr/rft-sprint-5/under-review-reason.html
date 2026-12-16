@@ -43,15 +43,15 @@
   service name is needed. You can also reuse this variable
   within the <h1>, where they are the same.
 -->
-{% set pageName = "Sam Smith - GP registrations portal - NHS" %}
+{% set pageName = "Place " + patient.name + " under review - GP registrations portal - NHS" %}
 
 <!-- For adding a breadcrumb or back link -->
 <!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
 {% block beforeContent %}
   <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
   {{ backLink({
-    href: "patient-detail-new",
-    text: "Back to patient details"
+    href: "no-matching-patient-found.html?patient=" + patient.id,
+    text: "Back to No matching patient record found"
   })
 }}
 {% endblock %}
@@ -65,10 +65,11 @@
 
     
             <form action="confirm-under-review.html" method="post" autocomplete="off">
+            <input type="hidden" name="patient" value="{{ patient.id }}">
 
             {% call fieldset({
                 legend: {
-                  text: "Why are you placing Sam Smith under review?",
+                  text: "Why are you placing " + patient.name + " under review?",
                   classes: "nhsuk-fieldset__legend--l",
                   isPageHeading: true
                 }
@@ -85,18 +86,13 @@
             {% endcall %}
 
             {{ button({
-              "text": "Continue"
+              "text": "Place under review"
             }) }}
 
           </form>
     
           </div>
         </div>
-
-        </div>
-      </div>
-
-
 
 {% endblock %}
 

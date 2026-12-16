@@ -25,7 +25,7 @@
 </header>
 {% endblock %}
 
-{% set pageName = "Maria May - GP portal - NHS" %}
+{% set pageName = "Xia Zhang - GP portal - NHS" %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
@@ -38,7 +38,7 @@
 {% block content %}
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-full">
-    <h1 class="nhsuk-heading-l">Maria May</h1>
+    <h1 class="nhsuk-heading-l">Xia Zhang</h1>
 
     <p class="nhsuk-u-margin-bottom-0">NHS number</p>
     <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ mariaAllocatedNumber if mariaAllocatedNumber else "Unknown" }}</p>
@@ -49,11 +49,11 @@
     <p class="nhsuk-u-margin-bottom-0">Sex</p>
     <p class="nhsuk-heading-s nhsuk-u-padding-top-0">Female</p>
     <p class="nhsuk-u-margin-bottom-0">Postcode</p>
-    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">ZZ99 3CZ</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">SW4 8RE</p>
     <p class="nhsuk-u-margin-bottom-0">Branch site</p>
     <p class="nhsuk-heading-s nhsuk-u-padding-top-0">Spa Surgery, ZZ99 6PY</p>
 
-    <p>Approving this registration will update the patient's NHS record on the Spine.</p>
+    <p>Approving this registration will update the patient's NHS record on the Spine. This will include the NHS number you allocated.</p>
 
     <form action="approve/maria" method="post">
       <div class="nhsuk-button-group">
@@ -74,7 +74,7 @@
       <div class="nhsuk-details__text">
         <dl class="nhsuk-summary-list">
           <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration reference number</dt><dd class="nhsuk-summary-list__value">GPR-12345678</dd></div>
-          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration type</dt><dd class="nhsuk-summary-list__value">First acceptance registration</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration type</dt><dd class="nhsuk-summary-list__value">Visitor or migrant registration</dd></div>
           <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date registration submitted</dt><dd class="nhsuk-summary-list__value">12 November 2026</dd></div>
           <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">PDS match status</dt><dd class="nhsuk-summary-list__value">Could not be matched to an NHS patient record{% if mariaAllocatedNumber %}; example NHS number allocated in this prototype{% endif %}</dd></div>
         </dl>
@@ -83,7 +83,7 @@
 
     <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Contact details</span></summary><div class="nhsuk-details__text"><dl class="nhsuk-summary-list"><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Telephone number</dt><dd class="nhsuk-summary-list__value">Not provided</dd></div><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Email address</dt><dd class="nhsuk-summary-list__value">Not provided</dd></div></dl></div></details>
 
-    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Home address</span></summary><div class="nhsuk-details__text"><dl class="nhsuk-summary-list"><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Address</dt><dd class="nhsuk-summary-list__value">ZZ99 3CZ</dd></div></dl></div></details>
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Home address</span></summary><div class="nhsuk-details__text"><dl class="nhsuk-summary-list"><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Address</dt><dd class="nhsuk-summary-list__value">SW4 8RE</dd></div></dl></div></details>
 
     <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Safeguarding flags</span></summary><div class="nhsuk-details__text"><p>No safeguarding flags provided.</p></div></details>
 
@@ -113,7 +113,7 @@
 
     <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Dispensing patient</span></summary><div class="nhsuk-details__text"><p>Not provided.</p></div></details>
 
-    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Registration completed by</span></summary><div class="nhsuk-details__text"><dl class="nhsuk-summary-list"><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">First name</dt><dd class="nhsuk-summary-list__value">Sam</dd></div><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Last name</dt><dd class="nhsuk-summary-list__value">Smith</dd></div><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">1 January 1990</dd></div></dl></div></details>
+    <details class="nhsuk-details nhsuk-expander"><summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Registration completed by</span></summary><div class="nhsuk-details__text"><dl class="nhsuk-summary-list"><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">First name</dt><dd class="nhsuk-summary-list__value">Chana</dd></div><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Last name</dt><dd class="nhsuk-summary-list__value">Wofsheimer</dd></div><div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">1 February 1990</dd></div></dl></div></details>
   </div>
 </div>
 {% endblock %}

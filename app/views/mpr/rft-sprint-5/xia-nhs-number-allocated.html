@@ -35,13 +35,13 @@
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
     <h1 class="nhsuk-heading-l">NHS number allocated</h1>
-    <p>An NHS number has been allocated to Maria May.</p>
-    <p class="nhsuk-heading-m">{{ mariaAllocatedNumber }}</p>
+    <p>An NHS number has been allocated to {{ allocationName if allocationName else "Xia Zhang" }}.</p>
+    <p class="nhsuk-heading-m">{{ allocatedNumber if allocatedNumber else mariaAllocatedNumber }}</p>
     <div class="nhsuk-inset-text">
       <span class="nhsuk-u-visually-hidden">Information: </span>
-      <p>No NHS number has been allocated on the Spine.</p>
+      <p>{% if allocationName %}This is a prototype. No NHS number has been allocated on the Spine.{% else %}No NHS number will be allocated on the Spine until the registration is complete.{% endif %}</p>
     </div>
-    {{ button({ text: "Return to Maria May's registration", href: "patient-detail-nhs-number-allocated.html" }) }}
+    {{ button({ text: "Return to registration", href: registrationPage if registrationPage else "patient-detail-nhs-number-allocated.html" }) }}
   </div>
 </div>
 {% endblock %}

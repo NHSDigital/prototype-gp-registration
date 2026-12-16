@@ -1,10 +1,10 @@
 {% extends 'mpr/rft-sprint-5/confirm-under-review.html' %}
 
-{% block pageTitle %}Refer Sam Smith to National Back Office team - GP registrations portal - NHS{% endblock %}
+{% block pageTitle %}Refer {{ patient.name }} to National Back Office team - GP registrations portal - NHS{% endblock %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
-{{ backLink({ href: "confirm-under-review.html", text: "Back" }) }}
+{{ backLink({ href: "no-matching-patient-found.html?patient=joe" if patient.id == "joe" else "confirm-under-review.html", text: "Back" }) }}
 {% endblock %}
 
 {% block content %}
@@ -21,18 +21,19 @@
     </div>
     {% endif %}
 
-    <h1 class="nhsuk-heading-l">Refer Sam Smith to National Back Office team</h1>
+    <h1 class="nhsuk-heading-l">Refer {{ patient.name }} to National Back Office team</h1>
     <p>You are referring this registration request to the National Back Office Team for assessment and resolution.</p>
 
     <h2 class="nhsuk-heading-m">Patient and registration details</h2>
     <dl class="nhsuk-summary-list">
-      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Name</dt><dd class="nhsuk-summary-list__value">Sam Smith</dd></div>
-      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">1 January 1990</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Name</dt><dd class="nhsuk-summary-list__value">{{ patient.name }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">{{ patient.dateOfBirth }}</dd></div>
       <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">NHS number</dt><dd class="nhsuk-summary-list__value">{{ patient.number if patient.number else "Unknown" }}</dd></div>
       <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration reference number</dt><dd class="nhsuk-summary-list__value">GPR-12345678</dd></div>
     </dl>
 
     <form action="refer-to-nbo" method="post">
+      <input type="hidden" name="patient" value="{{ patient.id }}">
       <div class="nhsuk-form-group{% if nboReferralError %} nhsuk-form-group--error{% endif %}">
         <label class="nhsuk-label nhsuk-label--m" for="nbo-referral-reason">Reason for referral</label>
         <div class="nhsuk-hint" id="nbo-referral-reason-hint">Include the relevant details the team needs to assess the registration.</div>
@@ -48,7 +49,7 @@
 
       <div class="nhsuk-button-group">
         {{ button({ text: "Confirm referral" }) }}
-        <a class="nhsuk-link" href="confirm-under-review.html">Cancel</a>
+        <a class="nhsuk-link" href="{{ 'no-matching-patient-found.html?patient=joe' if patient.id == 'joe' else 'confirm-under-review.html' }}">Cancel</a>
       </div>
     </form>
   </div>

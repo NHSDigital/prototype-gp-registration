@@ -47,7 +47,7 @@
   service name is needed. You can also reuse this variable
   within the <h1>, where they are the same.
 -->
-{% set pageName = "Sam Smith on hold - GP registrations portal - NHS" %}
+{% set pageName = (patient.name if patient else "Chana Wofsheimer") + " on hold - GP registrations portal - NHS" %}
 
 <!-- For adding a breadcrumb or back link -->
 <!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
@@ -60,12 +60,12 @@
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-two-thirds">
 
-<h1 class="nhsuk-heading-l">Sam Smith has been placed under review</h1>
+<h1 class="nhsuk-heading-l">{{ patient.name if patient else "Chana Wofsheimer" }} has been placed under review</h1>
 <p class="nhsuk-body nhsuk-u-margin-bottom-2"><strong>Placed under review</strong> by Gary Sanchez, Friday 20 March 2026</p>
 <!-- Reason -->
-{% if data['under-review-reason'] and data['under-review-reason'] | trim %}
+{% if underReviewReason %}
   {% set insetTextHtml %}
-    <p>{{ data['under-review-reason'] }}</p>
+    <p>{{ underReviewReason }}</p>
   {% endset %}
 
   {{ insetText({
@@ -79,9 +79,11 @@
     Registrations under review
   </a>
 
-  <a class="nhsuk-button nhsuk-button--secondary" href="refer-to-nbo.html" role="button" draggable="false">
+  {% if not patient or patient.id == 'sam' or patient.id == 'joe' %}
+  <a class="nhsuk-button nhsuk-button--secondary" href="refer-to-nbo.html{% if patient %}?patient={{ patient.id }}{% endif %}" role="button" draggable="false">
     Refer to NBO
   </a>
+  {% endif %}
 </div>
 
     </div>

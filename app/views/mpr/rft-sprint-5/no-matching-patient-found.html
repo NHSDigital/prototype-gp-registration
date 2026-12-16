@@ -35,23 +35,9 @@
 {% block content %}
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-full">
-    {% if noteError %}
-    <div class="nhsuk-error-summary" role="alert" tabindex="-1" aria-labelledby="note-error-title" data-module="nhsuk-error-summary">
-      <h2 class="nhsuk-error-summary__title" id="note-error-title">There is a problem</h2>
-      <div class="nhsuk-error-summary__body">
-        <ul class="nhsuk-list nhsuk-error-summary__list"><li><a href="#patient-note">Enter a note</a></li></ul>
-      </div>
-    </div>
-    {% endif %}
-    {% if noteSaved %}
-    <div class="nhsuk-inset-text" id="note-saved" role="status"><p>Note added to {{ patient.name }}'s registration.</p></div>
-    {% endif %}
-    <div id="note-reset-error" role="alert" hidden>
-      <p class="nhsuk-error-message">Notes could not be cleared. Try reloading the page again.</p>
-    </div>
     <h1 class="nhsuk-heading-l">No matching patient record found</h1>
 
-    <h2 class="nhsuk-heading-m">Patient details need verification</h2>
+    <h2 class="nhsuk-heading-m">{{ patient.name }}'s details need verification</h2>
     <p>If you could not match this patient to a record you will need to contact them to confirm their details. You may need to confirm:</p>
     <ul class="nhsuk-list nhsuk-list--bullet">
       <li>full name</li>
@@ -71,54 +57,20 @@
       </div>
     </details>
 
-    {% set registrationNotes = patientNotes[patient.id] %}
-    <div id="registration-notes">{% include 'mpr/rft-sprint-5/_patient-notes.html' %}</div>
+    {% if patient.id == 'sam' and canAllocateChana %}
+    <p>If you have confirmed the patient has no matching record or existing NHS number, you can allocate an NHS number.</p>
+    {% endif %}
 
-    <form id="patient-note-form" action="save-patient-note" method="post" class="nhsuk-u-margin-top-4">
-      <input type="hidden" name="patient" value="{{ patient.id }}">
-      <div class="nhsuk-form-group{% if noteError %} nhsuk-form-group--error{% endif %}">
-        <label class="nhsuk-label nhsuk-label--m" for="patient-note">Add a note to {{ patient.name }}'s registration</label>
-        <div class="nhsuk-hint" id="patient-note-hint">For example, explain if you could not contact the patient.</div>
-        {% if noteError %}
-        <p class="nhsuk-error-message" id="patient-note-error"><span class="nhsuk-u-visually-hidden">Error:</span> Enter a note</p>
-        {% endif %}
-        <textarea class="nhsuk-textarea{% if noteError %} nhsuk-textarea--error{% endif %}" id="patient-note" name="patient-note" rows="4" aria-describedby="patient-note-hint{% if noteError %} patient-note-error{% endif %}">{{ noteValue }}</textarea>
-      </div>
-      <div class="nhsuk-button-group">
-        {{ button({ text: "Save note" }) }}
-        {% if patient.id == 'sam' %}<a class="nhsuk-link" href="refer-to-nbo.html">Refer to NBO</a>{% endif %}
-      </div>
-    </form>
+    <div class="nhsuk-button-group">
+      {% if patient.id == 'sam' and canAllocateChana %}
+      {{ button({ text: "Allocate an NHS number", href: "check-chana-details.html" }) }}
+      {{ button({ text: "Place under review", href: "under-review-reason.html?patient=" + patient.id, classes: "nhsuk-button--secondary" }) }}
+      {% else %}
+      {{ button({ text: "Place under review", href: "under-review-reason.html?patient=" + patient.id }) }}
+      {% endif %}
+      {% if patient.id == 'joe' %}<a class="nhsuk-link" href="refer-to-nbo.html?patient={{ patient.id }}">Refer to NBO</a>{% endif %}
+    </div>
+    {% if patient.id == 'sam' %}<p><a class="nhsuk-link" href="refer-to-nbo.html?patient={{ patient.id }}">Refer to NBO</a></p>{% endif %}
   </div>
 </div>
-{% endblock %}
-
-{% block pageScripts %}
-<script>
-  window.addEventListener('pageshow', function (event) {
-    if (event.persisted) return
-    var navigation = window.performance.getEntriesByType('navigation')[0]
-    var reloaded = navigation ? navigation.type === 'reload' : window.performance.navigation && window.performance.navigation.type === 1
-    if (!reloaded) return
-
-    var form = document.getElementById('patient-note-form')
-    var button = form.querySelector('button[type="submit"]')
-    form.reset()
-    button.disabled = true
-    fetch('reset-patient-notes', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ patient: form.elements.patient.value })
-    }).then(function (response) {
-      if (!response.ok) throw new Error('Unable to reset notes')
-      document.getElementById('registration-notes').replaceChildren()
-      var savedMessage = document.getElementById('note-saved')
-      if (savedMessage) savedMessage.remove()
-    }).catch(function () {
-      document.getElementById('note-reset-error').hidden = false
-    }).finally(function () {
-      button.disabled = false
-    })
-  })
-</script>
 {% endblock %}
