@@ -29,7 +29,7 @@
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
-{{ backLink({ href: "find-patient.html", text: "Back to search results" }) }}
+{{ backLink({ href: "find-patient.html?patient=chana" if isChana else "find-patient.html?patient=parvati", text: "Back to search results" }) }}
 {% endblock %}
 
 {% block content %}
@@ -48,15 +48,27 @@
     <h1 class="nhsuk-heading-l nhsuk-u-margin-bottom-1">Potential matches found</h1>
     <p class="nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-4">We found 2 patients that may match the registration.</p>
 
+    {% if isChana %}
     {% set comparisonRows = [
-      { label: "Name", registration: "Joe Johnson", first: "Joe Johnson", second: "Joseph Johnson", firstStatus: "Matches", secondStatus: "Does not match" },
-      { label: "NHS number", registration: "Unknown", first: "987654321", second: "987654322", firstStatus: "No NHS number provided", secondStatus: "No NHS number provided" },
-      { label: "Date of birth", registration: "1 January 1990", first: "1 January 1990", second: "1 January 1990", firstStatus: "Matches", secondStatus: "Matches" },
-      { label: "Gender", registration: "Male", first: "Male", second: "Male", firstStatus: "Matches", secondStatus: "Matches" },
-      { label: "Postcode", registration: "ZZ99 3CZ", first: "ZZ99 3CZ", second: "ZZ99 4CZ", firstStatus: "Matches", secondStatus: "Does not match" },
-      { label: "Address", registration: "ZZ99 3CZ", first: "ZZ99 3CZ", second: "ZZ99 4CZ", firstStatus: "Matches", secondStatus: "Does not match" }
+      { label: "Name", registration: "Chana Wofsheimer", first: "Chana Wofsheimer", second: "Channa Wofsheimer", firstStatus: "Matches", secondStatus: "Does not match" },
+      { label: "NHS number", registration: "Unknown", first: "Unknown", second: "Unknown", firstStatus: "Not provided", secondStatus: "Not provided" },
+      { label: "Date of birth", registration: "01/02/1990", first: "02/01/1990", second: "02/01/1990", firstStatus: "Does not match", secondStatus: "Does not match" },
+      { label: "Gender", registration: "Female", first: "Female", second: "Female", firstStatus: "Matches", secondStatus: "Matches" },
+      { label: "Postcode", registration: "CW10 6EP", first: "CW10 6EP", second: "CW10 6EP", firstStatus: "Matches", secondStatus: "Matches" },
+      { label: "Address", registration: "CW10 6EP", first: "CW10 6EP", second: "CW10 6EP", firstStatus: "Matches", secondStatus: "Matches" }
     ] %}
+    {% else %}
+    {% set comparisonRows = [
+      { label: "Name", registration: "Parvati Srivastava", firstRegistration: "Parvathi Srivastava", first: "Parvati Srivastava", second: "Parvathi Srivastava", firstStatus: "Does not match", secondStatus: "Does not match" },
+      { label: "NHS number", registration: "987654321", first: "987654321", second: "987654322", firstStatus: "Matches", secondStatus: "Does not match" },
+      { label: "Date of birth", registration: "1 January 1990", first: "1 January 1990", second: "1 January 1990", firstStatus: "Matches", secondStatus: "Matches" },
+      { label: "Gender", registration: "Female", first: "Female", second: "Male", firstStatus: "Matches", secondStatus: "Does not match" },
+      { label: "Postcode", registration: "E8 7UW", first: "E8 7UW", second: "ZZ99 4CZ", firstStatus: "Matches", secondStatus: "Does not match" },
+      { label: "Address", registration: "E8 7UW", first: "E8 7UW", second: "ZZ99 4CZ", firstStatus: "Matches", secondStatus: "Does not match" }
+    ] %}
+    {% endif %}
     <form action="confirm-potential-match" method="post">
+      {% if isChana %}<input type="hidden" name="patient" value="chana">{% endif %}
       <div class="nhsuk-form-group{% if matchSelectionError %} nhsuk-form-group--error{% endif %}">
         <fieldset class="nhsuk-fieldset"{% if matchSelectionError %} aria-describedby="potential-match-error"{% endif %}>
           <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--m">Select a potential match</legend>
@@ -80,7 +92,7 @@
             {% for row in comparisonRows %}
             <tr class="nhsuk-table__row nhsuk-u-margin-bottom-2">
               <th class="nhsuk-table__header nhsuk-u-padding-top-2 nhsuk-u-padding-bottom-2" scope="row">{{ row.label }}</th>
-              <td class="nhsuk-table__cell nhsuk-u-padding-top-2 nhsuk-u-padding-bottom-2"><span class="nhsuk-table-responsive__heading" aria-hidden="true">Registration details</span>{{ row.registration }}</td>
+              <td class="nhsuk-table__cell nhsuk-u-padding-top-2 nhsuk-u-padding-bottom-2"><span class="nhsuk-table-responsive__heading" aria-hidden="true">Registration details</span>{{ row.firstRegistration if match == 1 and row.firstRegistration else row.registration }}</td>
               <td class="nhsuk-table__cell nhsuk-u-padding-top-2 nhsuk-u-padding-bottom-2">
                 <span class="nhsuk-table-responsive__heading" aria-hidden="true">Patient record</span>
                 <span>{{ row.first if match == 1 else row.second }} <span class="nhsuk-u-font-size-16">({{ row.firstStatus if match == 1 else row.secondStatus }})</span></span>
@@ -92,7 +104,7 @@
         <div class="nhsuk-radios nhsuk-u-margin-top-4">
           <div class="nhsuk-radios__item">
             <input class="nhsuk-radios__input" type="radio" id="potential-match-{{ match }}" name="potential-match" value="{{ match }}">
-            <label class="nhsuk-label nhsuk-radios__label" for="potential-match-{{ match }}">Select potential match {{ match }}: {{ 'Joe Johnson' if match == 1 else 'Joseph Johnson' }}</label>
+            <label class="nhsuk-label nhsuk-radios__label" for="potential-match-{{ match }}">Select potential match {{ match }}: {% if isChana %}{{ 'Chana Wofsheimer' if match == 1 else 'Channa Wofsheimer' }} (02/01/1990){% else %}{{ 'Parvati Srivastava' if match == 1 else 'Parvathi Srivastava' }}{% endif %}</label>
           </div>
         </div>
       </div>
@@ -103,7 +115,7 @@
       {{ button({ text: "Match this patient" }) }}
     </form>
 
-    <p class="nhsuk-u-margin-bottom-0"><a href="no-matching-patient-found.html?patient=joe">Contact patient and continue later</a></p>
+    <p class="nhsuk-u-margin-bottom-0"><a href="no-matching-patient-found.html?patient={{ 'sam' if isChana else 'joe' }}">Contact patient and continue later</a></p>
   </div>
 </div>
 {% endblock %}

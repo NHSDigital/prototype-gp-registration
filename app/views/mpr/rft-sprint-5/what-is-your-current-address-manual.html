@@ -102,6 +102,7 @@
                 value: data['current-address-line-2']
               }) }}
 
+              {% block postcodeField %}
               {{ input({
                   label: {
                     "text": "Postcode"
@@ -111,6 +112,7 @@
                   "name": "current-address-postcode",
                   value: data['current-address-postcode'] or 'ZZ99 3CZ'
               }) }}
+              {% endblock %}
 
               {% set townOptions = [{ value: "", text: "Select a town or city" }] %}
               {% if (data['current-address-postcode'] or 'ZZ99 3CZ') | replace(" ", "") | upper == 'ZZ993CZ' %}
@@ -121,6 +123,7 @@
                   { value: "Ripon", text: "Ripon", selected: data['current-address-town'] == "Ripon" }
                 ] %}
               {% endif %}
+              {% block townField %}
               {{ select({
                 label: {
                   "text": "Town or city"
@@ -147,6 +150,7 @@
                   }) }}
                 </div>
               </details>
+              {% endblock %}
 
               {{ select({
               "id": "current-address-country",
@@ -224,6 +228,7 @@
   (function () {
     var postcode = document.getElementById('current-address-postcode')
     var town = document.getElementById('current-address-town')
+    var suggestions = document.getElementById('town-suggestions')
     var manualTown = document.getElementById('current-address-town-manual')
     var form = document.getElementById('address-form')
     var summary = document.getElementById('address-error-summary')
@@ -234,6 +239,15 @@
     function updateSuggestions() {
       var hasSuggestions = postcode.value.replace(/\s+/g, '').toUpperCase() === 'ZZ993CZ'
       var towns = hasSuggestions ? ['Harrogate', 'Knaresborough', 'Ripon'] : []
+      if (suggestions) {
+        suggestions.replaceChildren()
+        towns.forEach(function (name) {
+          var option = document.createElement('option')
+          option.value = name
+          suggestions.appendChild(option)
+        })
+        return
+      }
       var selectedTown = town.value
       var placeholder = document.createElement('option')
       placeholder.value = ''
@@ -254,9 +268,12 @@
       var fields = [
         { element: addressLine, missing: !addressLine.value.trim(), message: 'Enter address line 1' },
         { element: postcode, missing: !postcode.value.trim(), message: 'Enter a postcode' },
-        { element: town, missing: !town.value && !manualTown.value.trim(), message: 'Select or enter a town or city' },
+        { element: town, missing: !town.value.trim() && !(manualTown && manualTown.value.trim()), message: '{% block townError %}Select or enter a town or city{% endblock %}' },
         { element: country, missing: !country.value, message: 'Select a country' }
       ]
+      fields.sort(function (a, b) {
+        return a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+      })
 
       errorList.replaceChildren()
       summary.hidden = true

@@ -29,7 +29,7 @@
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
-{{ backLink({ href: "patient-detail-joe-johnson.html" if matchedPatient else "patient-detail-sam-smith.html", text: "Back to patient details" }) }}
+{{ backLink({ href: "patient-detail-xia-zhang.html" if isXia else ("patient-detail-parvati-srivastava.html" if matchedPatient and not isChana else "patient-detail-chana-wofsheimer.html"), text: "Back to patient details" }) }}
 {% endblock %}
 
 {% block content %}
@@ -46,18 +46,18 @@
 
     <table class="nhsuk-table nhsuk-u-margin-bottom-6" style="max-width: 660px;">
       <tbody class="nhsuk-table__body">
-        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell nhsuk-u-width-one-half"><strong>Name</strong></td><td class="nhsuk-table__cell">{{ matchedPatient.name if matchedPatient else "Sam Smith" }}</td></tr>
-        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell"><strong>NHS number</strong></td><td class="nhsuk-table__cell">{{ matchedPatient.nhsNumber if matchedPatient else "123456789" }}</td></tr>
-        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell"><strong>Date of birth</strong></td><td class="nhsuk-table__cell">1 January 1990</td></tr>
-        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell"><strong>Postcode</strong></td><td class="nhsuk-table__cell">{{ matchedPatient.postcode if matchedPatient else "ZZ99 3CZ" }}</td></tr>
+        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell nhsuk-u-width-one-half"><strong>Name</strong></td><td class="nhsuk-table__cell">{{ matchedPatient.name if matchedPatient else "Chana Wofsheimer" }}</td></tr>
+        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell"><strong>NHS number</strong></td><td class="nhsuk-table__cell">{{ (matchedPatient.nhsNumber or "Unknown") if matchedPatient else "123456789" }}</td></tr>
+        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell"><strong>Date of birth</strong></td><td class="nhsuk-table__cell">{{ matchedPatient.dateOfBirth if isChana else ("1 January 1990" if isXia else "1 February 1990") }}</td></tr>
+        <tr class="nhsuk-table__row"><td class="nhsuk-table__cell"><strong>Postcode</strong></td><td class="nhsuk-table__cell">{{ matchedPatient.postcode if matchedPatient else "CW10 6EP" }}</td></tr>
       </tbody>
     </table>
 
     <p class="nhsuk-body">Approving this registration will update the patient's NHS record on the Spine.</p>
 
-    <form action="{{ 'approve/joe' if matchedPatient else 'approve/sam' }}" method="post">
+    <form action="{{ 'approve/maria' if isXia else ('approve/joe' if matchedPatient and not isChana else 'approve/sam') }}" method="post">
       <div class="nhsuk-button-group nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-3">
-        {% if matchedPatient %}<input type="hidden" name="match" value="{{ selectedMatch }}">{% endif %}
+        {% if matchedPatient and not isXia and not isChana %}<input type="hidden" name="match" value="{{ selectedMatch }}">{% endif %}
         {{ button({ text: "Approve" }) }}
         {{ button({ text: "Place under review", classes: "nhsuk-button--secondary", href: "#" }) }}
       </div>

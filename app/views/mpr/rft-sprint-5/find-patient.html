@@ -31,7 +31,7 @@
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
 {{ backLink({
-  href: "javascript:history.go(-1)",
+  href: "patient-detail-xia-zhang.html" if searchPatientId == "xia" else ("patient-detail-parvati-srivastava.html" if searchPatientId == "parvati" else ("patient-detail-chana-wofsheimer.html" if searchPatientId == "chana" else "javascript:history.go(-1)")),
   text: "Back to patient details"
 }) }}
 {% endblock %}
@@ -50,11 +50,12 @@
     </div>
 
     <form id="find-patient-form" action="search-patient" method="get">
+      {% if searchPatient %}<input type="hidden" name="patient" value="{{ searchPatientId }}">{% endif %}
       <fieldset class="nhsuk-fieldset nhsuk-u-margin-top-5">
         <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--s">Gender</legend>
         <div class="nhsuk-radios nhsuk-radios--inline">
           <div class="nhsuk-radios__item">
-            <input class="nhsuk-radios__input" id="gender-female" name="gender" type="radio" value="Female">
+            <input class="nhsuk-radios__input" id="gender-female" name="gender" type="radio" value="Female"{% if searchPatient and searchPatient.gender == 'Female' %} checked{% endif %}>
             <label class="nhsuk-label nhsuk-radios__label" for="gender-female">Female</label>
           </div>
           <div class="nhsuk-radios__item">
@@ -69,14 +70,14 @@
       </fieldset>
 
       <div class="nhsuk-u-margin-top-5">
-        {{ input({ label: { text: "First name" }, id: "first-name", name: "firstName", classes: "nhsuk-u-width-two-thirds" }) }}
+        {{ input({ label: { text: "First name" }, id: "first-name", name: "firstName", value: searchPatient.firstName if searchPatient else "", classes: "nhsuk-u-width-two-thirds" }) }}
       </div>
       <div class="nhsuk-u-margin-top-4">
-        {{ input({ label: { text: "Last name" }, id: "last-name", name: "lastName", classes: "nhsuk-u-width-two-thirds" }) }}
+        {{ input({ label: { text: "Last name" }, id: "last-name", name: "lastName", value: searchPatient.lastName if searchPatient else "", classes: "nhsuk-u-width-two-thirds" }) }}
       </div>
 
       <div class="nhsuk-u-margin-top-5">
-        {{ input({ label: { text: "Enter a patient's NHS number" }, hint: { text: "For example, 123 456 7890" }, id: "nhs-number", name: "nhsNumber", classes: "nhsuk-u-width-two-thirds" }) }}
+        {{ input({ label: { text: "Enter a patient's NHS number" }, hint: { text: "For example, 123 456 7890" }, id: "nhs-number", name: "nhsNumber", value: searchPatient.nhsNumber or "" if searchPatient else "", classes: "nhsuk-u-width-two-thirds" }) }}
       </div>
 
       <div class="nhsuk-u-margin-top-4">
@@ -88,19 +89,19 @@
               <div class="nhsuk-date-input__item">
                 <div class="nhsuk-form-group">
                   <label class="nhsuk-label nhsuk-date-input__label" for="date-of-birth-day">Day</label>
-                  <input class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2" id="date-of-birth-day" name="dateOfBirthDay" type="text" inputmode="numeric">
+                  <input class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2" id="date-of-birth-day" name="dateOfBirthDay" type="text" inputmode="numeric" value="{{ searchPatient.dateOfBirthDay if searchPatient else '' }}">
                 </div>
               </div>
               <div class="nhsuk-date-input__item">
                 <div class="nhsuk-form-group">
                   <label class="nhsuk-label nhsuk-date-input__label" for="date-of-birth-month">Month</label>
-                  <input class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2" id="date-of-birth-month" name="dateOfBirthMonth" type="text" inputmode="numeric">
+                  <input class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-2" id="date-of-birth-month" name="dateOfBirthMonth" type="text" inputmode="numeric" value="{{ searchPatient.dateOfBirthMonth if searchPatient else '' }}">
                 </div>
               </div>
               <div class="nhsuk-date-input__item">
                 <div class="nhsuk-form-group">
                   <label class="nhsuk-label nhsuk-date-input__label" for="date-of-birth-year">Year</label>
-                  <input class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-4" id="date-of-birth-year" name="dateOfBirthYear" type="text" inputmode="numeric">
+                  <input class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-4" id="date-of-birth-year" name="dateOfBirthYear" type="text" inputmode="numeric" value="{{ searchPatient.dateOfBirthYear if searchPatient else '' }}">
                 </div>
               </div>
             </div>
@@ -114,6 +115,7 @@
           hint: { text: "For example, LS1 2AA" },
           id: "postcode",
           name: "postcode",
+          value: searchPatient.postcode if searchPatient else "",
           classes: "nhsuk-input--width-10 nhsuk-u-width-one-half",
           autocomplete: "postal-code"
         }) }}

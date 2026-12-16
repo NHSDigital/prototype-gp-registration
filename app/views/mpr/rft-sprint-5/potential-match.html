@@ -29,23 +29,34 @@
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
-{{ backLink({ href: "find-patient.html", text: "Back to search results" }) }}
+{{ backLink({ href: "find-patient.html?patient=xia" if xiaRegistration else ("find-patient.html?patient=chana" if searchPatientId == "chana" else "find-patient.html"), text: "Back to search results" }) }}
 {% endblock %}
 
 {% block content %}
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-full">
-    <h1 class="nhsuk-heading-l nhsuk-u-margin-bottom-1">Potential match found</h1>
+    <h1 class="nhsuk-heading-l nhsuk-u-margin-bottom-1">{{ "Match Found" if xiaRegistration else "Potential match found" }}</h1>
     <p class="nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-4">We found 1 patient that may match the registration.</p>
 
+    {% if xiaRegistration %}
     {% set comparisonRows = [
-      { label: "Name", registration: "Sam Smith", patient: "Sam Smith", status: "Matches" },
-      { label: "NHS number", registration: "Unknown", patient: "123456789", status: "No NHS number provided" },
+      { label: "Name", registration: xiaMatch.name, patient: xiaMatch.name, status: "Matches" },
+      { label: "NHS number", registration: "Unknown", patient: xiaMatch.nhsNumber, status: "No NHS number provided" },
       { label: "Date of birth", registration: "1 January 1990", patient: "1 January 1990", status: "Matches" },
-      { label: "Gender", registration: "Male", patient: "Male", status: "Matches" },
-      { label: "Postcode", registration: "LS1 2AA", patient: "LS1 2AA", status: "Matches" },
-      { label: "Address", registration: "1 High Street, Leeds", patient: "1 High Street, Leeds", status: "Matches" }
+      { label: "Gender", registration: xiaRegistration.gender, patient: xiaRegistration.gender, status: "Matches" },
+      { label: "Postcode", registration: xiaRegistration.postcode, patient: xiaMatch.postcode, status: "Matches" },
+      { label: "Address", registration: xiaRegistration.postcode, patient: xiaMatch.postcode, status: "Matches" }
     ] %}
+    {% else %}
+    {% set comparisonRows = [
+      { label: "Name", registration: "Chana Wofsheimer", patient: "Chana Wofsheimer", status: "Matches" },
+      { label: "NHS number", registration: "Unknown", patient: "123456789", status: "No NHS number provided" },
+      { label: "Date of birth", registration: "1 February 1990", patient: "1 February 1990", status: "Matches" },
+      { label: "Gender", registration: "Female", patient: "Female", status: "Matches" },
+      { label: "Postcode", registration: "CW10 6EP", patient: "CW10 6EP", status: "Matches" },
+      { label: "Address", registration: "CW10 6EP", patient: "CW10 6EP", status: "Matches" }
+    ] %}
+    {% endif %}
     <div class="nhsuk-card nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-4">
       <div class="nhsuk-card__content nhsuk-u-padding-4">
         <h2 class="nhsuk-card__heading nhsuk-heading-m nhsuk-u-margin-bottom-1" id="match-heading">Potential match</h2>
@@ -71,13 +82,13 @@
             {% endfor %}
           </tbody>
         </table>
-        <form action="match-sam" method="post" class="nhsuk-u-margin-top-4">
+        <form action="{{ 'match-xia' if xiaRegistration else 'match-sam' }}" method="post" class="nhsuk-u-margin-top-4">
           {{ button({ text: "Match this patient", classes: "nhsuk-u-margin-bottom-0" }) }}
         </form>
       </div>
     </div>
 
-    <p class="nhsuk-u-margin-bottom-0"><a href="no-matching-patient-found.html?patient=sam">Contact patient and continue later</a></p>
+    <p class="nhsuk-u-margin-bottom-0"><a href="no-matching-patient-found.html?patient={{ 'maria' if xiaRegistration else 'sam' }}">Contact patient and continue later</a></p>
   </div>
 </div>
 {% endblock %}
