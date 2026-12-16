@@ -259,7 +259,13 @@
         option.textContent = name
         town.appendChild(option)
       })
-      town.value = towns.includes(selectedTown) ? selectedTown : ''
+      if (town.dataset.allowOther === 'true') {
+        var other = document.createElement('option')
+        other.value = '__other__'
+        other.textContent = 'Town not listed'
+        town.appendChild(other)
+      }
+      town.value = towns.includes(selectedTown) || (town.dataset.allowOther === 'true' && selectedTown === '__other__') ? selectedTown : ''
     }
 
     postcode.addEventListener('input', updateSuggestions)
@@ -271,6 +277,9 @@
         { element: town, missing: !town.value.trim() && !(manualTown && manualTown.value.trim()), message: '{% block townError %}Select or enter a town or city{% endblock %}' },
         { element: country, missing: !country.value, message: 'Select a country' }
       ]
+      if (town.dataset.allowOther === 'true') {
+        fields.push({ element: manualTown, missing: town.value === '__other__' && !manualTown.value.trim(), message: 'Enter a town or city' })
+      }
       fields.sort(function (a, b) {
         return a.element.compareDocumentPosition(b.element) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
       })
