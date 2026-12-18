@@ -83,9 +83,10 @@ const potentialMatches = {
   '2': { name: 'Parvathi Srivastava', nhsNumber: '987654322', postcode: 'ZZ99 4CZ' }
 };
 
+// Both records differ from the registration by one detail, so neither is an obvious choice
 const sprint6ParvatiMatches = {
-  '1': { name: 'Parvathi Srivastava', nhsNumber: '987654321', dateOfBirth: '1 January 1990', gender: 'Female', address: '27 Maple Road', postcode: 'E8 7UW' },
-  '2': { name: 'Parvati Srivastava', nhsNumber: '987654322', dateOfBirth: '1 January 1975', gender: 'Female', address: '27 Maple Road', postcode: 'E8 7UW' }
+  '1': { name: 'Parvathi Srivastava', nhsNumber: '900 000 0068', dateOfBirth: '1 January 1990', gender: 'Female', address: '27 Maple Road', postcode: 'E8 7UW' },
+  '2': { name: 'Parvati Srivastava', nhsNumber: '900 000 0076', dateOfBirth: '1 January 1990', gender: 'Female', address: '41 Sandringham Road', postcode: 'E8 2LL' }
 };
 
 const chanaRegistration = {
@@ -105,8 +106,8 @@ const chanaMatches = {
 };
 
 const sprint6ChanaMatches = {
-  '1': { ...chanaMatches['1'], nhsNumber: '900 000 0033', address: '12 Willow Close' },
-  '2': { ...chanaMatches['2'], nhsNumber: '900 000 0041', address: '12 Willow Close' }
+  '1': { ...chanaMatches['1'], dateOfBirth: chanaRegistration.dateOfBirth, gender: 'Female', nhsNumber: '900 000 0033', address: '12 Willow Close' },
+  '2': { ...chanaMatches['2'], dateOfBirth: chanaRegistration.dateOfBirth, gender: 'Female', nhsNumber: '900 000 0041', address: '12 Willow Close' }
 };
 
 const sprint6ParvatiRegistration = {
@@ -118,6 +119,8 @@ const sprint6ParvatiRegistration = {
   dateOfBirthYear: '1990',
   postcode: 'E8 7UW'
 };
+
+const sprint6ParvatiDetails = { ...sprint6ParvatiRegistration, dateOfBirth: '1 January 1990' };
 
 const parvatiRegistration = { ...sprint6ParvatiRegistration, nhsNumber: '987654321' };
 
@@ -149,13 +152,14 @@ const registrationQueues = [
 function getRegistrations(req) {
   const state = req.session.rftSprint5State;
   const examples = [
-    { id: 'sam', name: `${chanaRegistration.firstName} ${chanaRegistration.lastName}`, dateOfBirth: chanaRegistration.dateOfBirth, postcode: chanaRegistration.postcode, daysAgo: 0, number: '', href: 'patient-detail-chana-wofsheimer.html' },
-    { id: 'joe', name: `${parvatiRegistration.firstName} ${parvatiRegistration.lastName}`, dateOfBirth: '1 January 1990', postcode: parvatiRegistration.postcode, daysAgo: 1, number: req.isRftSprint6 ? '' : parvatiRegistration.nhsNumber, href: 'patient-detail-parvati-srivastava.html' },
+    { id: 'sam', name: `${chanaRegistration.firstName} ${chanaRegistration.lastName}`, dateOfBirth: chanaRegistration.dateOfBirth, postcode: chanaRegistration.postcode, daysAgo: 0, sprint6Submitted: '2026-11-13', number: '', href: 'patient-detail-chana-wofsheimer.html' },
+    { id: 'joe', name: `${parvatiRegistration.firstName} ${parvatiRegistration.lastName}`, dateOfBirth: '1 January 1990', postcode: parvatiRegistration.postcode, daysAgo: 1, sprint6Submitted: '2026-11-12', number: req.isRftSprint6 ? '' : parvatiRegistration.nhsNumber, href: 'patient-detail-parvati-srivastava.html' },
     { id: 'maria', name: `${xiaRegistration.firstName} ${xiaRegistration.lastName}`, postcode: xiaRegistration.postcode, daysAgo: 2, number: '', href: 'patient-detail-xia-zhang.html' }
   ];
   return examples.filter((patient) => !(req.isRftSprint6 && patient.id === 'maria')).map((patient) => {
     const submitted = new Date(`${state.startedAt}T00:00:00Z`);
     submitted.setUTCDate(submitted.getUTCDate() - patient.daysAgo);
+    if (req.isRftSprint6 && patient.sprint6Submitted) submitted.setTime(Date.parse(`${patient.sprint6Submitted}T00:00:00Z`));
     const matched = state.matched.includes(patient.id) || (patient.id === 'sam' && !!state.chanaAllocatedNumber) || (req.isRftSprint6 && patient.id === 'joe' && !!state.parvatiAllocatedNumber) || (patient.id === 'maria' && !!req.session.mariaAllocatedNumber);
     const number = patient.id === 'sam' && state.chanaAllocatedNumber
       ? state.chanaAllocatedNumber
@@ -193,7 +197,7 @@ router.get(['/rft-sprint-5/patient-detail-xia-zhang', '/rft-sprint-5/patient-det
 
 router.get(['/rft-sprint-5/patient-detail-parvati-srivastava', '/rft-sprint-5/patient-detail-parvati-srivastava.html'], (req, res) => {
   return res.render('mpr/rft-sprint-5/patient-detail-parvati-srivastava', {
-    parvatiRegistration: req.isRftSprint6 ? sprint6ParvatiRegistration : parvatiRegistration,
+    parvatiRegistration: req.isRftSprint6 ? sprint6ParvatiDetails : parvatiRegistration,
     parvatiAllocatedNumber: req.isRftSprint6 ? req.session.rftSprint5State.parvatiAllocatedNumber : undefined
   });
 });
@@ -368,8 +372,11 @@ router.post('/rft-sprint-5/approve/:patient', (req, res) => {
 router.get('/rft-sprint-5/confirm-approved.html', (req, res, next) => {
   if (!req.isRftSprint6) return next();
   const state = req.session.rftSprint5State;
+  const nhsNumberAllocated = state.approved.includes('sam') && Boolean(state.chanaAllocatedNumber);
   return res.render('mpr/rft-sprint-6/confirm-approved', {
-    nhsNumberAllocated: state.approved.includes('sam') && Boolean(state.chanaAllocatedNumber)
+    matchedPatient: !nhsNumberAllocated && state.chanaSelectedMatch ? sprint6ChanaMatches[state.chanaSelectedMatch] : undefined,
+    nhsNumberAllocated,
+    allocatedNumber: nhsNumberAllocated ? state.chanaAllocatedNumber : undefined
   });
 });
 
@@ -381,7 +388,8 @@ router.get('/rft-sprint-5/confirm-approved-parvati', (req, res, next) => {
   }
   return res.render('mpr/rft-sprint-6/confirm-approved', {
     matchedPatient: { name: `${parvatiRegistration.firstName} ${parvatiRegistration.lastName}` },
-    nhsNumberAllocated: true
+    nhsNumberAllocated: true,
+    allocatedNumber: state.parvatiAllocatedNumber
   });
 });
 
@@ -482,6 +490,11 @@ router.post('/rft-sprint-5/allocate-chana-nhs-number', (req, res) => {
     return res.status(400).render('mpr/rft-sprint-5/check-chana-details', { chanaRegistration, allocationDeclarationError: true });
   }
   req.session.rftSprint5State.chanaAllocatedNumber = '900 000 0017';
+  if (req.isRftSprint6) {
+    // Sprint 6: allocating the NHS number also approves the registration
+    addToState(req.session.rftSprint5State, 'approved', 'sam');
+    return res.redirect('confirm-approved.html');
+  }
   return res.redirect('chana-nhs-number-allocated.html');
 });
 
@@ -489,7 +502,7 @@ router.get('/rft-sprint-5/check-parvati-details.html', (req, res, next) => {
   if (!req.isRftSprint6) return next();
   if (req.session.rftSprint5State.parvatiAllocatedNumber) return res.redirect('parvati-nhs-number-allocated.html');
   if (!res.locals.canAllocateParvati) return res.status(400).send('This registration has already been matched or approved.');
-  return res.render('mpr/rft-sprint-6/check-chana-details', { parvatiRegistration: sprint6ParvatiRegistration, isParvati: true });
+  return res.render('mpr/rft-sprint-6/check-chana-details', { parvatiRegistration: sprint6ParvatiDetails, isParvati: true });
 });
 
 router.post('/rft-sprint-5/allocate-parvati-nhs-number', (req, res, next) => {
@@ -498,10 +511,12 @@ router.post('/rft-sprint-5/allocate-parvati-nhs-number', (req, res, next) => {
   if (!res.locals.canAllocateParvati) return res.status(400).send('This registration has already been matched or approved.');
   const declaration = req.body['allocation-declaration'];
   if (declaration !== 'yes' && !(Array.isArray(declaration) && declaration.includes('yes'))) {
-    return res.status(400).render('mpr/rft-sprint-6/check-chana-details', { parvatiRegistration: sprint6ParvatiRegistration, isParvati: true, allocationDeclarationError: true });
+    return res.status(400).render('mpr/rft-sprint-6/check-chana-details', { parvatiRegistration: sprint6ParvatiDetails, isParvati: true, allocationDeclarationError: true });
   }
   req.session.rftSprint5State.parvatiAllocatedNumber = '900 000 0025';
-  return res.redirect('parvati-nhs-number-allocated.html');
+  // Allocating the NHS number also approves the registration
+  addToState(req.session.rftSprint5State, 'approved', 'joe');
+  return res.redirect('confirm-approved-parvati');
 });
 
 router.get('/rft-sprint-5/parvati-nhs-number-allocated.html', (req, res, next) => {

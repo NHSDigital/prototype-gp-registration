@@ -1,6 +1,6 @@
 {% extends 'mpr/rft-sprint-6/confirm-under-review.html' %}
 
-{% block pageTitle %}NBO referral recorded - GP registrations portal - NHS{% endblock %}
+{% block pageTitle %}Referred to National Back Office - Manage patient registrations - NHS{% endblock %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
@@ -10,10 +10,9 @@
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
     <div class="nhsuk-panel nhsuk-panel--confirmation">
-      <h1 class="nhsuk-heading-l">Referral recorded</h1>
-      <p class="nhsuk-body-l">{{ patient.name }}'s referral has been recorded in this prototype.</p>
+      <h1 class="nhsuk-heading-l">Referral sent</h1>
+      <p class="nhsuk-body-l">{{ patient.name }}'s registration has been referred to the National Back Office team.</p>
     </div>
-    <p>No referral has been sent to the National Back Office team.</p>
     <h2 class="nhsuk-heading-m">Reason for referral</h2>
     <p>{{ nboReferralReason }}</p>
     {{ button({ text: "Registrations under review", href: "queue/under-review" }) }}

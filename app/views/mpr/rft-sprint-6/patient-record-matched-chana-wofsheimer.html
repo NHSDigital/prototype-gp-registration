@@ -24,7 +24,7 @@
 </header>
 {% endblock %}
 
-{% set pageName = "Patient record matched - GP portal - NHS" %}
+{% set pageName = "Patient record matched" %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
@@ -58,7 +58,7 @@
       <div class="nhsuk-button-group nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-3">
         {% if matchedPatient and not isChana %}<input type="hidden" name="match" value="{{ selectedMatch }}">{% endif %}
         {{ button({ text: "Approve" }) }}
-        {{ button({ text: "Place under review", classes: "nhsuk-button--secondary", href: "#" }) }}
+        {{ button({ text: "Place under review", classes: "nhsuk-button--secondary", href: "under-review-reason.html?patient=sam" }) }}
       </div>
     </form>
     <p class="nhsuk-u-margin-bottom-0"><a href="#">Reject this registration</a></p>
