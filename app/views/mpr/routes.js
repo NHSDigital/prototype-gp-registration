@@ -83,10 +83,10 @@ const potentialMatches = {
   '2': { name: 'Parvathi Srivastava', nhsNumber: '987654322', postcode: 'ZZ99 4CZ' }
 };
 
-// Both records differ from the registration by one detail, so neither is an obvious choice
+// Match 1 differs only by first name spelling; match 2 is an older Parvati in the same household
 const sprint6ParvatiMatches = {
   '1': { name: 'Parvathi Srivastava', nhsNumber: '900 000 0068', dateOfBirth: '1 January 1990', gender: 'Female', address: '27 Maple Road', postcode: 'E8 7UW' },
-  '2': { name: 'Parvati Srivastava', nhsNumber: '900 000 0076', dateOfBirth: '1 January 1990', gender: 'Female', address: '41 Sandringham Road', postcode: 'E8 2LL' }
+  '2': { name: 'Parvati Srivastava', nhsNumber: '900 000 0076', dateOfBirth: '1 January 1980', gender: 'Female', address: '27 Maple Road', postcode: 'E8 7UW' }
 };
 
 const chanaRegistration = {
