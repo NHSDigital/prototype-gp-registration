@@ -24,7 +24,7 @@
 </header>
 {% endblock %}
 
-{% set pageName = parvatiRegistration.firstName + " " + parvatiRegistration.lastName + " - GP portal - NHS" %}
+{% set pageName = parvatiRegistration.firstName + " " + parvatiRegistration.lastName %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
@@ -52,28 +52,25 @@
     <p class="nhsuk-u-margin-bottom-0">NHS number</p>
     <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ parvatiAllocatedNumber if parvatiAllocatedNumber else "Unknown" }}</p>
     <p class="nhsuk-u-margin-bottom-0">Age</p>
-    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">35 years</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">36 years</p>
     <p class="nhsuk-u-margin-bottom-0">Date of birth</p>
-    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ parvatiRegistration.dateOfBirthDay }} January {{ parvatiRegistration.dateOfBirthYear }}</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ parvatiRegistration.dateOfBirth }}</p>
     <p class="nhsuk-u-margin-bottom-0">Sex</p>
     <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ parvatiRegistration.gender }}</p>
     <p class="nhsuk-u-margin-bottom-0">Address</p>
     <p class="nhsuk-heading-s nhsuk-u-padding-top-0">27 Maple Road<br>{{ parvatiRegistration.postcode }}</p>
 
     {% if parvatiAllocatedNumber %}
-    <p>Approving this registration will update the patient's NHS record on the Spine. This will include the NHS number you allocated.</p>
-    <form action="approve/joe" method="post">
-    {% endif %}
+    <div class="nhsuk-inset-text">
+      <span class="nhsuk-u-visually-hidden">Information: </span>
+      <p>A new NHS number has been allocated and this registration has been approved.</p>
+    </div>
+    {% else %}
     <div class="nhsuk-button-group">
-      {% if parvatiAllocatedNumber %}
-      {{ button({ text: "Approve" }) }}
-      {{ button({ text: "Place under review", href: "under-review-reason.html?patient=joe", classes: "nhsuk-button--secondary" }) }}
-      {% else %}
       {{ button({ text: "Find patient", href: "potential-matches.html?patient=parvati" }) }}
       <a class="nhsuk-link" href="#">Reject this registration</a>
-      {% endif %}
     </div>
-    {% if parvatiAllocatedNumber %}</form>{% endif %}
+    {% endif %}
 
     {% set registrationNotes = patientNotes.joe %}
     {% include 'mpr/rft-sprint-6/_patient-notes.html' %}

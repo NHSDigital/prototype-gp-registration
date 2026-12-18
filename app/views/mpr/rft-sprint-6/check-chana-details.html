@@ -1,6 +1,6 @@
 {% extends 'mpr/_layout.html' %}
 
-{% set pageName = "Check patient details - GP portal - NHS" %}
+{% set pageName = "Check patient details" %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
@@ -23,6 +23,7 @@
 
     <h1 class="nhsuk-heading-l">Check patient details</h1>
     <p>Before allocating a new NHS number, confirm the patient's details are correct.</p>
+    <p>Allocating an NHS number will also approve this registration and add the patient to your list.</p>
 
     <h2 class="nhsuk-heading-m">Patient details</h2>
     <p class="nhsuk-u-margin-bottom-0">Name</p>
@@ -30,9 +31,9 @@
     <p class="nhsuk-u-margin-bottom-0">NHS number</p>
     <p class="nhsuk-heading-s nhsuk-u-padding-top-0">Unknown</p>
     <p class="nhsuk-u-margin-bottom-0">Age</p>
-    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">35 years</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">36 years</p>
     <p class="nhsuk-u-margin-bottom-0">Date of birth</p>
-    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ "1 January 1990" if isParvati else chanaRegistration.dateOfBirth }}</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ parvatiRegistration.dateOfBirth if isParvati else chanaRegistration.dateOfBirth }}</p>
     <p class="nhsuk-u-margin-bottom-0">Sex</p>
     <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ parvatiRegistration.gender if isParvati else chanaRegistration.gender }}</p>
     <p class="nhsuk-u-margin-bottom-0">Address</p>
@@ -54,7 +55,7 @@
         </fieldset>
       </div>
       <div class="nhsuk-button-group">
-        {{ button({ text: "Approve" }) }}
+        {{ button({ text: "Allocate and approve" }) }}
         <a class="nhsuk-link" href="no-matching-patient-found.html?patient={{ 'joe' if isParvati else 'sam' }}">Cancel</a>
       </div>
     </form>
