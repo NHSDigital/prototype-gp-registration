@@ -338,14 +338,14 @@ test('Sprint 6 Parvati matches use the correct patient record details', async (t
   const queue = await (await fetch(base + 'queue/awaiting-match')).json();
   assert.equal(queue.patients.find((patient) => patient.id === 'joe').number, '');
   const page = await (await fetch(base + 'potential-matches.html?patient=parvati')).json();
-  // Each record differs from the registration by one detail: name spelling or address
+  // Match 1 differs only by first name spelling; match 2 is an older Parvati at the same address
   assert.deepEqual(page.parvatiMatches['1'], {
     name: 'Parvathi Srivastava', nhsNumber: '900 000 0068', dateOfBirth: '1 January 1990',
     gender: 'Female', address: '27 Maple Road', postcode: 'E8 7UW'
   });
   assert.deepEqual(page.parvatiMatches['2'], {
-    name: 'Parvati Srivastava', nhsNumber: '900 000 0076', dateOfBirth: '1 January 1990',
-    gender: 'Female', address: '41 Sandringham Road', postcode: 'E8 2LL'
+    name: 'Parvati Srivastava', nhsNumber: '900 000 0076', dateOfBirth: '1 January 1980',
+    gender: 'Female', address: '27 Maple Road', postcode: 'E8 7UW'
   });
   for (const match of ['1', '2']) {
     const record = await (await fetch(base + `patient-record-matched-parvati-srivastava.html?match=${match}`)).json();
