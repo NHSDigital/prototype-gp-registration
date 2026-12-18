@@ -24,7 +24,7 @@
 </header>
 {% endblock %}
 
-{% set pageName = "Verify patient - GP portal - NHS" %}
+{% set pageName = "Verify patient" %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
@@ -68,7 +68,7 @@
       {{ button({ text: "Place under review", href: "under-review-reason.html?patient=" + patient.id }) }}
       {% endif %}
     </div>
-    <p><a class="nhsuk-link" href="refer-to-nbo.html?patient={{ patient.id }}">Refer to NBO</a></p>
+    <p><a class="nhsuk-link" href="refer-to-nbo.html?patient={{ patient.id }}">Refer to National Back Office (NBO)</a></p>
   </div>
 </div>
 {% endblock %}
