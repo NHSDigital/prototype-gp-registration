@@ -1,0 +1,69 @@
+{% extends 'mpr/_layout.html' %}
+
+{% set pageName = "Check patient details - GP portal - NHS" %}
+
+{% block beforeContent %}
+<a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+{{ backLink({ href: "no-matching-patient-found.html?patient=joe" if isParvati else "no-matching-patient-found.html?patient=sam", text: "Back to Verify patient" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    {% if allocationDeclarationError %}
+    <div class="nhsuk-error-summary" role="alert" tabindex="-1" aria-labelledby="declaration-error-title" data-module="nhsuk-error-summary">
+      <h2 class="nhsuk-error-summary__title" id="declaration-error-title">There is a problem</h2>
+      <div class="nhsuk-error-summary__body">
+        <ul class="nhsuk-list nhsuk-error-summary__list">
+          <li><a href="#allocation-declaration">Confirm you have checked the patient's details</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="nhsuk-heading-l">Check patient details</h1>
+    <p>Before allocating a new NHS number, confirm the patient's details are correct.</p>
+
+    <h2 class="nhsuk-heading-m">Patient details</h2>
+    <p class="nhsuk-u-margin-bottom-0">Name</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ parvatiRegistration.firstName + " " + parvatiRegistration.lastName if isParvati else chanaRegistration.firstName + " " + chanaRegistration.lastName }}</p>
+    <p class="nhsuk-u-margin-bottom-0">NHS number</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">Unknown</p>
+    <p class="nhsuk-u-margin-bottom-0">Age</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">35 years</p>
+    <p class="nhsuk-u-margin-bottom-0">Date of birth</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ "1 January 1990" if isParvati else chanaRegistration.dateOfBirth }}</p>
+    <p class="nhsuk-u-margin-bottom-0">Sex</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{{ parvatiRegistration.gender if isParvati else chanaRegistration.gender }}</p>
+    <p class="nhsuk-u-margin-bottom-0">Address</p>
+    <p class="nhsuk-heading-s nhsuk-u-padding-top-0">{% if isParvati %}27 Maple Road<br>{{ parvatiRegistration.postcode }}{% else %}14 Willow Close<br>{{ chanaRegistration.postcode }}{% endif %}</p>
+
+    <form action="{{ 'allocate-parvati-nhs-number' if isParvati else 'allocate-chana-nhs-number' }}" method="post">
+      <div class="nhsuk-form-group{% if allocationDeclarationError %} nhsuk-form-group--error{% endif %}">
+        <fieldset class="nhsuk-fieldset"{% if allocationDeclarationError %} aria-describedby="allocation-declaration-error"{% endif %}>
+          <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--m">Declaration</legend>
+          {% if allocationDeclarationError %}
+          <p class="nhsuk-error-message" id="allocation-declaration-error"><span class="nhsuk-u-visually-hidden">Error:</span> Confirm you have checked the patient's details</p>
+          {% endif %}
+          <div class="nhsuk-checkboxes">
+            <div class="nhsuk-checkboxes__item">
+              <input class="nhsuk-checkboxes__input" id="allocation-declaration" name="allocation-declaration" type="checkbox" value="yes">
+              <label class="nhsuk-label nhsuk-checkboxes__label" for="allocation-declaration">I have checked the patient's details and could not find a match or existing NHS number.</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <div class="nhsuk-button-group">
+        {{ button({ text: "Approve" }) }}
+        <a class="nhsuk-link" href="no-matching-patient-found.html?patient={{ 'joe' if isParvati else 'sam' }}">Cancel</a>
+      </div>
+    </form>
+
+    {% if isParvati %}
+      {% include 'mpr/rft-sprint-6/_parvati-registration-details.html' %}
+    {% else %}
+      {% include 'mpr/rft-sprint-6/_chana-registration-details.html' %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
