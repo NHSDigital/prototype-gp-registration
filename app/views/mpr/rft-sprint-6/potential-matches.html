@@ -1,0 +1,120 @@
+{% extends 'mpr/_layout.html' %}
+
+{% block header %}
+<header class="nhsuk-header" data-module="nhsuk-header" role="banner">
+  <div class="nhsuk-header__container nhsuk-width-container">
+    <div class="nhsuk-header__service">
+      <svg class="nhsuk-header__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" height="40" width="100" focusable="false" role="img" aria-label="NHS">
+        <title>NHS</title>
+        <path fill="currentcolor" d="M200 0v80H0V0h200Zm-27.5 5.5c-14.5 0-29 5-29 22 0 10.2 7.7 13.5 14.7 16.3l.7.3c5.4 2 10.1 3.9 10.1 8.4 0 6.5-8.5 7.5-14 7.5s-12.5-1.5-16-3.5L135 70c5.5 2 13.5 3.5 20 3.5 15.5 0 32-4.5 32-22.5 0-19.5-25.5-16.5-25.5-25.5 0-5.5 5.5-6.5 12.5-6.5a35 35 0 0 1 14.5 3l4-13.5c-4.5-2-12-3-20-3Zm-131 2h-22l-14 65H22l9-45h.5l13.5 45h21.5l14-65H64l-9 45h-.5l-13-45Zm63 0h-18l-13 65h17l6-28H117l-5.5 28H129l13.5-65H125L119.5 32h-20l5-24.5Z" />
+      </svg>
+      <a class="nhsuk-header__service-name" href="/mpr">Manage patient registrations</a>
+    </div>
+    <span class="nhsuk-header__account-item nhsuk-u-font-size-14">Name Here: Clerical Worker, NHS ENGLAND - X26 (X26)</span>
+  </div>
+  <nav class="nhsuk-header__navigation" aria-label="Menu">
+    <div class="nhsuk-header__navigation-container nhsuk-width-container">
+      <ul class="nhsuk-header__navigation-list">
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="dashboard.html">Dashboard</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Give feedback</a></li>
+        <li class="nhsuk-header__navigation-item"><a class="nhsuk-header__navigation-link" href="#">Log out</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+{% endblock %}
+
+{% set pageName = "Potential matches found - GP portal - NHS" %}
+
+{% block beforeContent %}
+<a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+{{ backLink({ href: "patient-detail-chana-wofsheimer.html" if isChana else "patient-detail-parvati-srivastava.html", text: "Back to Chana Wofsheimer" if isChana else "Back to Parvati Srivastava" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    {% if matchSelectionError %}
+    <div class="nhsuk-error-summary" role="alert" tabindex="-1" aria-labelledby="match-error-title" data-module="nhsuk-error-summary">
+      <h2 class="nhsuk-error-summary__title" id="match-error-title">There is a problem</h2>
+      <div class="nhsuk-error-summary__body">
+        <ul class="nhsuk-list nhsuk-error-summary__list">
+          <li><a href="#potential-match-1">Select a potential match</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+    <h1 class="nhsuk-heading-l nhsuk-u-margin-bottom-1">Potential matches found</h1>
+    <p class="nhsuk-u-margin-top-2 nhsuk-u-margin-bottom-4">We found 2 patients that may match the registration.</p>
+
+    {% if isChana %}
+    {% set comparisonRows = [
+      { label: "Name", registration: "Chana Wofsheimer", first: "Chana Wofsheimer", second: "Channa Wofsheimer", firstStatus: "Matches", secondStatus: "Does not match" },
+      { label: "NHS number", registration: "Unknown", first: chanaMatches["1"].nhsNumber, second: chanaMatches["2"].nhsNumber, firstStatus: "Not provided", secondStatus: "Not provided" },
+      { label: "Date of birth", registration: "01/02/1990", first: "02/01/1990", second: "02/01/1990", firstStatus: "Does not match", secondStatus: "Does not match" },
+      { label: "Gender", registration: "Female", first: "Female", second: "Female", firstStatus: "Matches", secondStatus: "Matches" },
+      { label: "Postcode", registration: "CW10 6EP", first: "CW10 6EP", second: "CW10 6EP", firstStatus: "Matches", secondStatus: "Matches" },
+      { label: "Address", registration: "14 Willow Close, CW10 6EP", first: chanaMatches["1"].address + ", " + chanaMatches["1"].postcode, second: chanaMatches["2"].address + ", " + chanaMatches["2"].postcode, firstStatus: "Does not match", secondStatus: "Does not match" }
+    ] %}
+    {% else %}
+    {% set comparisonRows = [
+      { label: "Name", registration: "Parvati Srivastava", first: parvatiMatches["1"].name, second: parvatiMatches["2"].name, firstStatus: "Does not match", secondStatus: "Matches" },
+      { label: "NHS number", registration: "Unknown", first: parvatiMatches["1"].nhsNumber, second: parvatiMatches["2"].nhsNumber, firstStatus: "Not provided", secondStatus: "Not provided" },
+      { label: "Date of birth", registration: "1 January 1990", first: parvatiMatches["1"].dateOfBirth, second: parvatiMatches["2"].dateOfBirth, firstStatus: "Matches", secondStatus: "Does not match" },
+      { label: "Gender", registration: "Female", first: parvatiMatches["1"].gender, second: parvatiMatches["2"].gender, firstStatus: "Matches", secondStatus: "Matches" },
+      { label: "Postcode", registration: "E8 7UW", first: parvatiMatches["1"].postcode, second: parvatiMatches["2"].postcode, firstStatus: "Matches", secondStatus: "Matches" },
+      { label: "Address", registration: "27 Maple Road, E8 7UW", first: parvatiMatches["1"].address + ", " + parvatiMatches["1"].postcode, second: parvatiMatches["2"].address + ", " + parvatiMatches["2"].postcode, firstStatus: "Matches", secondStatus: "Matches" }
+    ] %}
+    {% endif %}
+    <form action="confirm-potential-match" method="post">
+      {% if isChana %}<input type="hidden" name="patient" value="chana">{% endif %}
+      <div class="nhsuk-form-group{% if matchSelectionError %} nhsuk-form-group--error{% endif %}">
+        <fieldset class="nhsuk-fieldset"{% if matchSelectionError %} aria-describedby="potential-match-error"{% endif %}>
+          <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--m">Select a potential match</legend>
+          {% if matchSelectionError %}
+          <p class="nhsuk-error-message" id="potential-match-error"><span class="nhsuk-u-visually-hidden">Error:</span> Select a potential match</p>
+          {% endif %}
+    {% for match in [1, 2] %}
+    <div class="nhsuk-card nhsuk-u-margin-top-4 nhsuk-u-margin-bottom-4">
+      <div class="nhsuk-card__content nhsuk-u-padding-4">
+        <h2 class="nhsuk-card__heading nhsuk-heading-m nhsuk-u-margin-bottom-1" id="match-{{ match }}-heading">Potential match {{ match }}</h2>
+        <p class="nhsuk-u-margin-bottom-2">Patient record from the Spine</p>
+        <table class="nhsuk-table-responsive nhsuk-u-margin-bottom-0" aria-labelledby="match-{{ match }}-heading">
+          <thead class="nhsuk-table__head">
+            <tr class="nhsuk-table__row">
+              <th class="nhsuk-table__header" scope="col">Detail</th>
+              <th class="nhsuk-table__header" scope="col">Registration details</th>
+              <th class="nhsuk-table__header" scope="col">Patient record</th>
+            </tr>
+          </thead>
+          <tbody class="nhsuk-table__body">
+            {% for row in comparisonRows %}
+            <tr class="nhsuk-table__row nhsuk-u-margin-bottom-2">
+              <th class="nhsuk-table__header nhsuk-u-padding-top-2 nhsuk-u-padding-bottom-2" scope="row">{{ row.label }}</th>
+              <td class="nhsuk-table__cell nhsuk-u-padding-top-2 nhsuk-u-padding-bottom-2"><span class="nhsuk-table-responsive__heading" aria-hidden="true">Registration details</span>{{ row.registration }}</td>
+              <td class="nhsuk-table__cell nhsuk-u-padding-top-2 nhsuk-u-padding-bottom-2">
+                <span class="nhsuk-table-responsive__heading" aria-hidden="true">Patient record</span>
+                <span>{{ row.first if match == 1 else row.second }} <span class="nhsuk-u-font-size-16">({{ row.firstStatus if match == 1 else row.secondStatus }})</span></span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <div class="nhsuk-radios nhsuk-u-margin-top-4">
+          <div class="nhsuk-radios__item">
+            <input class="nhsuk-radios__input" type="radio" id="potential-match-{{ match }}" name="potential-match" value="{{ match }}">
+            <label class="nhsuk-label nhsuk-radios__label" for="potential-match-{{ match }}">Select potential match {{ match }}: {% if isChana %}{{ 'Chana Wofsheimer' if match == 1 else 'Channa Wofsheimer' }} (02/01/1990){% else %}{{ parvatiMatches["1"].name if match == 1 else parvatiMatches["2"].name }}{% endif %}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+        </fieldset>
+      </div>
+      {{ button({ text: "Match this patient" }) }}
+    </form>
+
+    <p class="nhsuk-u-margin-bottom-0"><a href="no-matching-patient-found.html?patient={{ 'sam' if isChana else 'joe' }}">Contact patient to verify</a></p>
+  </div>
+</div>
+{% endblock %}

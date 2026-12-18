@@ -1,0 +1,18 @@
+{% extends 'mpr/rft-sprint-6/dashboard.html' %}
+
+{% block pageTitle %}NHS number allocated - GP portal - NHS{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    <h1 class="nhsuk-heading-l">NHS number allocated</h1>
+    <p>An NHS number has been allocated to {{ allocationName }}.</p>
+    <p class="nhsuk-heading-m">{{ allocatedNumber }}</p>
+    <div class="nhsuk-inset-text">
+      <span class="nhsuk-u-visually-hidden">Information: </span>
+      <p>This is a prototype. No NHS number has been allocated on the Spine.</p>
+    </div>
+    {{ button({ text: "Return to registration", href: registrationPage }) }}
+  </div>
+</div>
+{% endblock %}

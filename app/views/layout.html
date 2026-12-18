@@ -113,12 +113,14 @@
   {{ super() }}
   {% include "includes/scripts.html" %}
   {% block pageScripts %}{% endblock %}
+  <script src="/assets/javascript/rft-sprint-6-back-links.js"></script>
   <script>
     (function () {
-      if (!window.location.pathname.startsWith('/mpr/rft-sprint-5/')) return
+      var sprintPath = /^\/mpr\/rft-sprint-5\//
+      if (!sprintPath.test(window.location.pathname)) return
 
       var previousPage = document.referrer ? new URL(document.referrer) : null
-      if (previousPage && previousPage.origin === window.location.origin && previousPage.pathname.startsWith('/mpr/rft-sprint-5/')) {
+      if (previousPage && previousPage.origin === window.location.origin && sprintPath.test(previousPage.pathname)) {
         document.querySelectorAll('a.nhsuk-back-link').forEach(function (link) {
           link.href = previousPage.href
         })

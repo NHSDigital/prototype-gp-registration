@@ -1,0 +1,63 @@
+<details class="nhsuk-details nhsuk-expander">
+  <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Registration information</span></summary>
+  <div class="nhsuk-details__text">
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration reference number</dt><dd class="nhsuk-summary-list__value">GPR-12345678</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration type</dt><dd class="nhsuk-summary-list__value">Visitor and migrant registration</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date registration submitted</dt><dd class="nhsuk-summary-list__value">12 November 2026</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">PDS match status</dt><dd class="nhsuk-summary-list__value">{% if chanaAllocatedNumber %}NHS number allocated in this prototype{% else %}Could not be matched to an NHS patient record{% endif %}</dd></div>
+    </dl>
+  </div>
+</details>
+
+<details class="nhsuk-details nhsuk-expander">
+  <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Contact details</span></summary>
+  <div class="nhsuk-details__text">
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Telephone number</dt><dd class="nhsuk-summary-list__value">{{ patientContacts.sam.telephone }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Email address</dt><dd class="nhsuk-summary-list__value">{{ patientContacts.sam.email }}</dd></div>
+    </dl>
+  </div>
+</details>
+
+<details class="nhsuk-details nhsuk-expander">
+  <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Home address</span></summary>
+  <div class="nhsuk-details__text">
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Address</dt><dd class="nhsuk-summary-list__value">14 Willow Close<br>{{ chanaRegistration.postcode }}</dd></div>
+    </dl>
+  </div>
+</details>
+
+{% for item in [
+  { title: "Safeguarding flags", text: "No safeguarding flags provided." },
+  { title: "Nominated pharmacy", text: "No nominated pharmacy provided." },
+  { title: "Previous GP surgery", text: "No previous GP surgery provided." },
+  { title: "Ethnicity", text: "Not provided." },
+  { title: "Place of birth", text: "Not provided." },
+  { title: "Health authority", text: "Not provided." },
+  { title: "Patient previous address", text: "Not provided." },
+  { title: "Recently moved to the UK", text: "Not provided." },
+  { title: "Armed Forces", text: "Not provided." },
+  { title: "Emergency contact", text: "Not provided." },
+  { title: "Education", text: "Not provided." },
+  { title: "European health insurance card details", text: "Not provided." },
+  { title: "Patient health", text: "Not provided." },
+  { title: "Dispensing patient", text: "Not provided." }
+] %}
+<details class="nhsuk-details nhsuk-expander">
+  <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">{{ item.title }}</span></summary>
+  <div class="nhsuk-details__text"><p>{{ item.text }}</p></div>
+</details>
+{% endfor %}
+
+<details class="nhsuk-details nhsuk-expander">
+  <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Registration completed by</span></summary>
+  <div class="nhsuk-details__text">
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">First name</dt><dd class="nhsuk-summary-list__value">{{ chanaRegistration.firstName }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Last name</dt><dd class="nhsuk-summary-list__value">{{ chanaRegistration.lastName }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">{{ chanaRegistration.dateOfBirth }}</dd></div>
+    </dl>
+  </div>
+</details>

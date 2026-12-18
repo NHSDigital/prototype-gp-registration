@@ -12,6 +12,7 @@ test('queues and totals follow the registration journeys', async (t) => {
     res.render = (view, data) => res.json({ view, ...data });
     next();
   });
+
   app.use('/mpr', routes);
   const server = app.listen(0, '127.0.0.1');
   await new Promise((resolve) => server.once('listening', resolve));
@@ -247,4 +248,205 @@ test('queues and totals follow the registration journeys', async (t) => {
   assert.equal(confirmation.underReviewReason, 'Unable to contact patient');
   assert.deepEqual((await get('queue/under-review')).patients.map((patient) => patient.id), ['joe']);
   assert.equal((await post('confirm-under-review.html', 'patient=unknown')).status, 400);
+});
+
+test('Sprint 6 removes patient search while preserving both match journeys', async (t) => {
+  const app = express();
+  app.use((req, res, next) => {
+    req.session = {};
+    res.render = (view, data) => res.json({ view, ...data });
+    next();
+  });
+  app.use('/mpr', routes);
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const base = `http://127.0.0.1:${server.address().port}/mpr/`;
+
+  for (const path of ['find-patient', 'find-patient.html?patient=chana', 'search-patient?patient=parvati']) {
+    assert.equal((await fetch(base + 'rft-sprint-6/' + path)).status, 404, path);
+  }
+  for (const [patient, isChana] of [['chana', true], ['parvati', false]]) {
+    const response = await fetch(base + `rft-sprint-6/potential-matches.html?patient=${patient}`);
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.equal(result.view, 'mpr/rft-sprint-6/potential-matches');
+    assert.equal(result.isChana, isChana);
+  }
+  const previousSprint = await fetch(base + 'rft-sprint-5/find-patient.html?patient=parvati');
+  assert.equal(previousSprint.status, 200);
+  assert.equal((await previousSprint.json()).searchPatientId, 'parvati');
+});
+
+test('Sprint 6 approval identifies a number allocated for Chana only', async (t) => {
+  const app = express();
+  const session = {};
+  app.use(express.urlencoded({ extended: false }));
+  app.use((req, res, next) => {
+    req.session = session;
+    res.render = (view, data) => res.json({ view, ...data });
+    next();
+  });
+  app.use('/mpr', routes);
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const base = `http://127.0.0.1:${server.address().port}/mpr/rft-sprint-6/`;
+  const post = (path, body = '') => fetch(base + path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body,
+    redirect: 'manual'
+  });
+
+  assert.equal((await post('approve/sam')).status, 302);
+  assert.equal((await (await fetch(base + 'confirm-approved.html')).json()).nhsNumberAllocated, false);
+
+  session.rftSprint5State.approved = [];
+  assert.equal((await post('allocate-chana-nhs-number', 'allocation-declaration=yes')).status, 302);
+  const allocation = await (await fetch(base + 'chana-nhs-number-allocated.html')).json();
+  assert.equal(allocation.view, 'mpr/rft-sprint-6/chana-nhs-number-allocated');
+  assert.equal(allocation.allocatedNumber, '900 000 0017');
+  assert.equal((await post('approve/sam')).status, 302);
+  assert.equal((await (await fetch(base + 'confirm-approved.html')).json()).nhsNumberAllocated, true);
+
+  assert.equal((await post('approve/joe', 'match=1')).status, 302);
+  const parvati = await (await fetch(base + 'confirm-approved-joe?match=1')).json();
+  assert.equal(parvati.matchedPatient.name, 'Parvathi Srivastava');
+  assert.equal(parvati.nhsNumberAllocated, undefined);
+});
+
+test('Sprint 6 Parvati matches use the correct patient record details', async (t) => {
+  const app = express();
+  const session = {};
+  app.use(express.urlencoded({ extended: false }));
+  app.use((req, res, next) => {
+    req.session = session;
+    res.render = (view, data) => res.json({ view, ...data });
+    next();
+  });
+  app.use('/mpr', routes);
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const base = `http://127.0.0.1:${server.address().port}/mpr/rft-sprint-6/`;
+  const registration = await (await fetch(base + 'patient-detail-parvati-srivastava.html')).json();
+  assert.equal(registration.parvatiRegistration.nhsNumber, undefined);
+  const queue = await (await fetch(base + 'queue/awaiting-match')).json();
+  assert.equal(queue.patients.find((patient) => patient.id === 'joe').number, '');
+  const page = await (await fetch(base + 'potential-matches.html?patient=parvati')).json();
+  assert.deepEqual(page.parvatiMatches['1'], {
+    name: 'Parvathi Srivastava', nhsNumber: '987654321', dateOfBirth: '1 January 1990',
+    gender: 'Female', address: '27 Maple Road', postcode: 'E8 7UW'
+  });
+  assert.deepEqual(page.parvatiMatches['2'], {
+    name: 'Parvati Srivastava', nhsNumber: '987654322', dateOfBirth: '1 January 1975',
+    gender: 'Female', address: '27 Maple Road', postcode: 'E8 7UW'
+  });
+  for (const match of ['1', '2']) {
+    const record = await (await fetch(base + `patient-record-matched-parvati-srivastava.html?match=${match}`)).json();
+    assert.deepEqual(record.matchedPatient, page.parvatiMatches[match]);
+  }
+});
+
+test('Sprint 6 Chana matches retain their patient record numbers', async (t) => {
+  const app = express();
+  const session = {};
+  app.use(express.urlencoded({ extended: false }));
+  app.use((req, res, next) => {
+    req.session = session;
+    res.render = (view, data) => res.json({ view, ...data });
+    next();
+  });
+  app.use('/mpr', routes);
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const base = `http://127.0.0.1:${server.address().port}/mpr/rft-sprint-6/`;
+  const page = await (await fetch(base + 'potential-matches.html?patient=chana')).json();
+  for (const [match, number] of [['1', '900 000 0033'], ['2', '900 000 0041']]) {
+    assert.equal(page.chanaMatches[match].address, '12 Willow Close');
+    assert.equal(page.chanaMatches[match].nhsNumber, number);
+    await fetch(base + 'confirm-potential-match', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: `patient=chana&potential-match=${match}`,
+      redirect: 'manual'
+    });
+    const record = await (await fetch(base + `patient-record-matched-chana-wofsheimer.html?match=${match}`)).json();
+    assert.equal(record.matchedPatient.nhsNumber, number);
+    const queue = await (await fetch(base + 'queue/awaiting-review')).json();
+    assert.equal(queue.patients.find((patient) => patient.id === 'sam').number, number);
+  }
+});
+
+test('Sprint 6 allocates and approves Parvati without affecting matching or Sprint 5', async (t) => {
+  const app = express();
+  const session = {};
+  app.use(express.urlencoded({ extended: false }));
+  app.use((req, res, next) => {
+    req.session = session;
+    res.render = (view, data) => res.json({ view, ...res.locals, ...data });
+    next();
+  });
+  app.use('/mpr', routes);
+  const server = app.listen(0, '127.0.0.1');
+  await new Promise((resolve) => server.once('listening', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const root = `http://127.0.0.1:${server.address().port}/mpr/`;
+  const base = root + 'rft-sprint-6/';
+  const get = (path) => fetch(base + path, { redirect: 'manual' });
+  const post = (path, body = '') => fetch(base + path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body,
+    redirect: 'manual'
+  });
+
+  for (const id of ['sam', 'joe']) {
+    const page = await (await get(`no-matching-patient-found.html?patient=${id}`)).json();
+    assert.equal(page[id === 'sam' ? 'canAllocateChana' : 'canAllocateParvati'], true);
+  }
+  assert.equal((await get('parvati-nhs-number-allocated.html')).status, 400);
+  const check = await (await get('check-parvati-details.html')).json();
+  assert.equal(check.parvatiRegistration.firstName, 'Parvati');
+  assert.equal(check.isParvati, true);
+  const missingDeclaration = await post('allocate-parvati-nhs-number', 'allocation-declaration=_unchecked');
+  assert.equal(missingDeclaration.status, 400);
+  assert.equal((await missingDeclaration.json()).allocationDeclarationError, true);
+  assert.equal(session.rftSprint5State.parvatiAllocatedNumber, undefined);
+
+  const allocation = await post('allocate-parvati-nhs-number', 'allocation-declaration=yes&allocation-declaration=_unchecked');
+  assert.equal(allocation.headers.get('location'), 'parvati-nhs-number-allocated.html');
+  const confirmation = await (await get('parvati-nhs-number-allocated.html')).json();
+  assert.equal(confirmation.allocationName, 'Parvati Srivastava');
+  assert.equal(confirmation.allocatedNumber, '900 000 0025');
+  assert.equal((await (await get('patient-detail-parvati-srivastava.html')).json()).parvatiAllocatedNumber, confirmation.allocatedNumber);
+  const queue = await (await get('queue/awaiting-review')).json();
+  assert.equal(queue.patients.find((patient) => patient.id === 'joe').number, confirmation.allocatedNumber);
+  assert.equal(queue.patients.find((patient) => patient.id === 'joe').href, 'patient-detail-parvati-srivastava.html');
+  assert.equal((await (await get('refer-to-nbo.html?patient=joe')).json()).patient.number, confirmation.allocatedNumber);
+  assert.equal((await (await get('no-matching-patient-found.html?patient=joe')).json()).canAllocateParvati, false);
+  assert.equal((await post('confirm-potential-match', 'potential-match=1')).status, 400);
+  assert.equal((await post('approve/joe', 'match=1')).status, 400);
+  assert.equal((await post('allocate-parvati-nhs-number', 'allocation-declaration=yes')).headers.get('location'), 'parvati-nhs-number-allocated.html');
+  assert.equal((await get('confirm-approved-parvati')).status, 400);
+  assert.equal((await post('approve/joe')).headers.get('location'), '../confirm-approved-parvati');
+  const approved = await (await get('confirm-approved-parvati')).json();
+  assert.equal(approved.matchedPatient.name, 'Parvati Srivastava');
+  assert.equal(approved.nhsNumberAllocated, true);
+
+  const sprint5 = await (await fetch(root + 'rft-sprint-5/patient-detail-parvati-srivastava.html')).json();
+  assert.equal(sprint5.parvatiAllocatedNumber, undefined);
+  const sprint5Approval = await fetch(root + 'rft-sprint-5/approve/joe', { method: 'POST', redirect: 'manual' });
+  assert.equal(sprint5Approval.status, 400);
+
+  await get('dashboard.html');
+  assert.equal(session.rftSprint5State.parvatiAllocatedNumber, undefined);
+  assert.equal((await post('confirm-potential-match', 'potential-match=1')).status, 302);
+  assert.equal((await get('check-parvati-details.html')).status, 400);
+  assert.equal((await post('allocate-parvati-nhs-number', 'allocation-declaration=yes')).status, 400);
+  assert.equal((await post('approve/joe', 'match=1')).headers.get('location'), '../confirm-approved-joe?match=1');
+  const matchedApproval = await (await get('confirm-approved-joe?match=1')).json();
+  assert.equal(matchedApproval.nhsNumberAllocated, undefined);
 });
