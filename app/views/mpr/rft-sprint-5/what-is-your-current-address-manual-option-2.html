@@ -1,6 +1,8 @@
 {% extends 'mpr/rft-sprint-5/what-is-your-current-address-manual.html' %}
 
-{% block postcodeField %}
+{% block postcodeBeforeTown %}{% endblock %}
+
+{% block postcodeAfterTown %}
 {{ input({
   label: {
     "text": "Postcode"
