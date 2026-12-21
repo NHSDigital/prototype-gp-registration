@@ -1,0 +1,21 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% set pageName = patient.name + " placed under review" %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    <div class="nhsuk-panel nhsuk-panel--confirmation">
+      <h1 class="nhsuk-heading-xl">Placed under review</h1>
+      <p class="nhsuk-body-l nhsuk-u-margin-bottom-0">{{ patient.name }}</p>
+    </div>
+    <h2 class="nhsuk-heading-m">Reason</h2>
+    <p>{{ patient.underReviewReason }}</p>
+    <h2 class="nhsuk-heading-l">What happens next</h2>
+    <p>You can find this registration in Under review on the dashboard. Anyone at your surgery can pick it up from there.</p>
+    <div class="nhsuk-button-group">
+      {{ button({ text: "Back to new registrations", href: base + "/registrations-new" }) }}
+      {{ button({ text: "Back to dashboard", classes: "nhsuk-button--secondary", href: base + "/dashboard" }) }}
+    </div>
+  </div>
+</div>
+{% endblock %}

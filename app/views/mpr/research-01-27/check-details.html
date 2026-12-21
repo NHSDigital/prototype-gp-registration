@@ -1,0 +1,49 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% set pageName = ("Error: " if declarationError else "") + "Create a new NHS number" %}
+{% set back = { href: patient.href + "/cant-find", text: "Back" } %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    {% if declarationError %}
+    <div class="nhsuk-error-summary" role="alert" tabindex="-1" aria-labelledby="error-summary-title" data-module="nhsuk-error-summary">
+      <h2 class="nhsuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="nhsuk-error-summary__body">
+        <ul class="nhsuk-list nhsuk-error-summary__list"><li><a href="#declaration">Confirm you have checked the patient's details</a></li></ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <span class="nhsuk-caption-l">{{ patient.name }}</span>
+    <h1 class="nhsuk-heading-l">Create a new NHS number</h1>
+    <p>Check these details are correct. They will be used to create the patient's NHS record.</p>
+    <p>Creating an NHS number will also approve this registration and add the patient to your list.</p>
+
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Name</dt><dd class="nhsuk-summary-list__value">{{ patient.name }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">{{ patient.dateOfBirthLabel }} ({{ patient.age }})</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Sex</dt><dd class="nhsuk-summary-list__value">{{ patient.sex }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Address</dt><dd class="nhsuk-summary-list__value">{{ patient.address | replace(", ", "<br>") | safe }}<br>{{ patient.postcode }}</dd></div>
+    </dl>
+
+    <form action="{{ patient.href }}/new-nhs-number" method="post" novalidate>
+      <div class="nhsuk-form-group{% if declarationError %} nhsuk-form-group--error{% endif %}">
+        <fieldset class="nhsuk-fieldset"{% if declarationError %} aria-describedby="declaration-error"{% endif %}>
+          <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--m">Declaration</legend>
+          {% if declarationError %}<span class="nhsuk-error-message" id="declaration-error"><span class="nhsuk-u-visually-hidden">Error:</span> Confirm you have checked the patient's details</span>{% endif %}
+          <div class="nhsuk-checkboxes">
+            <div class="nhsuk-checkboxes__item">
+              <input class="nhsuk-checkboxes__input" id="declaration" name="declaration" type="checkbox" value="yes">
+              <label class="nhsuk-label nhsuk-checkboxes__label" for="declaration">I have checked the patient's details and could not find an existing NHS number</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <div class="nhsuk-button-group">
+        {{ button({ text: "Create NHS number and approve" }) }}
+        <a class="nhsuk-link" href="{{ patient.href }}/cant-find">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

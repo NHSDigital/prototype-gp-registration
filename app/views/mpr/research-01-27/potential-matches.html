@@ -1,0 +1,56 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% from 'mpr/research-01-27/_status.html' import compareRows, detailsPanel %}
+{% set pageName = ("Search results" if fromSearch else "Potential matches") + " for " + patient.name %}
+{% set back = { href: (patient.href + "/search") if fromSearch else patient.href, text: "Back to " + ("Search" if fromSearch else patient.name) } %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    <span class="nhsuk-caption-l">{{ patient.name }}</span>
+    <h1 class="nhsuk-heading-l nhsuk-u-margin-bottom-3">{{ "Search results" if fromSearch else "Find the right patient record" }}</h1>
+    <p>We found <strong>{{ matches.length }} {{ "record" if matches.length == 1 else "records" }}</strong> close to {{ "the details you searched with" if fromSearch else "the registration details" }}. Compare each record and choose the one that is this patient.</p>
+    <ul class="r0127-key" aria-label="Key">
+      <li><span class="r0127-status r0127-status--match" style="margin-left:0">Matches</span> same as {{ "your search" if fromSearch else "registration" }}</li>
+      <li><span class="r0127-status r0127-status--similar" style="margin-left:0">Similar</span> close but not the same</li>
+      <li><span class="r0127-status r0127-status--different" style="margin-left:0">Different</span> does not match</li>
+    </ul>
+  </div>
+</div>
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-one-third">
+    <div class="r0127-sticky">
+      {{ detailsPanel(compared, fromSearch, patient, base) }}
+    </div>
+  </div>
+
+  <div class="nhsuk-grid-column-two-thirds">
+    {% for record in matches %}
+    <div class="nhsuk-card r0127-match-card nhsuk-u-margin-bottom-4">
+      <div class="nhsuk-card__content">
+        <h2 class="nhsuk-heading-m nhsuk-u-margin-bottom-1" id="record-{{ record.id }}">{{ record.name }}</h2>
+        <p class="nhsuk-u-secondary-text-color nhsuk-u-margin-bottom-3">Record {{ loop.index }} of {{ matches.length }} &bull; NHS number {{ record.nhsNumber }}</p>
+        <table class="nhsuk-table r0127-compare nhsuk-u-margin-bottom-3" aria-labelledby="record-{{ record.id }}">
+          <tbody class="nhsuk-table__body">
+            {{ compareRows(record) }}
+          </tbody>
+        </table>
+        <form action="{{ patient.href }}/match" method="post" class="nhsuk-u-margin-bottom-0">
+          <input type="hidden" name="record" value="{{ record.id }}">
+          {% if fromSearch %}<input type="hidden" name="source" value="search">{% endif %}
+          <button class="nhsuk-button nhsuk-u-margin-bottom-0" data-module="nhsuk-button" type="submit">This is the patient<span class="nhsuk-u-visually-hidden">: {{ record.name }}, born {{ record.dateOfBirthLabel }}</span></button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+
+    <div class="nhsuk-card nhsuk-card--secondary nhsuk-u-margin-top-6">
+      <div class="nhsuk-card__content">
+        <h2 class="nhsuk-heading-m">None of these are the patient?</h2>
+        <p>You can contact the patient to check their details, search again with different details, or create a new NHS number.</p>
+        {{ button({ text: "I can't find this patient", classes: "nhsuk-button--secondary nhsuk-u-margin-bottom-0", href: patient.href + "/cant-find" + ("?source=search" if fromSearch else "") }) }}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
