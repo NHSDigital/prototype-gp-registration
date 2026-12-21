@@ -1,0 +1,38 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% set pageName = "What do you want to do next?" %}
+{% set back = { href: patient.href + "/matches" + ("?source=search" if fromSearch else ""), text: "Back to " + ("Search results" if fromSearch else "potential matches") } %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    <span class="nhsuk-caption-l">{{ patient.name }}</span>
+    <h1 class="nhsuk-heading-l">What do you want to do next?</h1>
+    <p>If none of the records are {{ patient.firstName }}, they may have an NHS record under different details, for example a previous name or address. Or they may not have an NHS number yet.</p>
+
+    <h2 class="nhsuk-heading-m">1. Contact the patient</h2>
+    <p>Check the details they gave. Ask if they have been known by another name or lived at another address.</p>
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Mobile telephone</dt><dd class="nhsuk-summary-list__value">{{ patient.telephone }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Email address</dt><dd class="nhsuk-summary-list__value">{{ patient.email }}</dd></div>
+    </dl>
+    <p>You may need to confirm their:</p>
+    <ul>
+      <li>full name, and any previous names</li>
+      <li>date of birth</li>
+      <li>current address and any previous addresses</li>
+      <li>NHS number, if they know it</li>
+    </ul>
+
+    <h2 class="nhsuk-heading-m">2. Search with different details</h2>
+    <p>Search again using the details the patient gives you.</p>
+    {{ button({ text: "Search with different details", href: patient.href + "/search" }) }}
+
+    <h2 class="nhsuk-heading-m">3. Create a new NHS number</h2>
+    <p>Only do this if you are sure the patient does not already have an NHS number.</p>
+    {{ button({ text: "Create a new NHS number", classes: "nhsuk-button--secondary", href: patient.href + "/new-nhs-number" }) }}
+
+    <hr class="nhsuk-section-break nhsuk-section-break--m nhsuk-section-break--visible">
+    <p>If you are waiting to hear back from the patient, you can <a href="{{ patient.href }}/under-review">place this registration under review</a>.</p>
+  </div>
+</div>
+{% endblock %}
