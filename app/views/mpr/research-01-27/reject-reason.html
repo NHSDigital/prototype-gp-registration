@@ -1,0 +1,27 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% set pageName = ("Error: " if error else "") + "Why are you rejecting this registration?" %}
+{% set back = { href: patient.href, text: "Back to " + patient.name } %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="nhsuk-error-summary" role="alert" tabindex="-1" aria-labelledby="error-summary-title" data-module="nhsuk-error-summary">
+      <h2 class="nhsuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="nhsuk-error-summary__body"><ul class="nhsuk-list nhsuk-error-summary__list"><li><a href="#reason">Enter why you are rejecting this registration</a></li></ul></div>
+    </div>
+    {% endif %}
+    <form action="{{ patient.href }}/reject" method="post" novalidate>
+      <div class="nhsuk-form-group{% if error %} nhsuk-form-group--error{% endif %}">
+        <h1 class="nhsuk-label-wrapper">
+          <label class="nhsuk-label nhsuk-label--l" for="reason"><span class="nhsuk-caption-l">{{ patient.name }}</span>Why are you rejecting this registration?</label>
+        </h1>
+        <div class="nhsuk-hint" id="reason-hint">For example, the patient lives outside your practice boundary. The patient will be told their registration was not accepted.</div>
+        {% if error %}<span class="nhsuk-error-message" id="reason-error"><span class="nhsuk-u-visually-hidden">Error:</span> Enter why you are rejecting this registration</span>{% endif %}
+        <textarea class="nhsuk-textarea{% if error %} nhsuk-textarea--error{% endif %}" id="reason" name="reason" rows="4" aria-describedby="reason-hint{% if error %} reason-error{% endif %}">{{ reason }}</textarea>
+      </div>
+      {{ button({ text: "Reject registration", classes: "nhsuk-button--warning" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

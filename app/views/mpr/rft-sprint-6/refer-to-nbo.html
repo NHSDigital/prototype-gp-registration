@@ -1,6 +1,6 @@
 {% extends 'mpr/rft-sprint-6/confirm-under-review.html' %}
 
-{% block pageTitle %}Refer {{ patient.name }} to National Back Office team - GP registrations portal - NHS{% endblock %}
+{% block pageTitle %}Refer {{ patient.name }} to National Back Office team - Manage patient registrations - NHS{% endblock %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
@@ -29,7 +29,7 @@
       <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Name</dt><dd class="nhsuk-summary-list__value">{{ patient.name }}</dd></div>
       <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">{{ patient.dateOfBirth }}</dd></div>
       <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">NHS number</dt><dd class="nhsuk-summary-list__value">{{ patient.number if patient.number else "Unknown" }}</dd></div>
-      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration reference number</dt><dd class="nhsuk-summary-list__value">GPR-12345678</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration reference number</dt><dd class="nhsuk-summary-list__value">{{ 'GPR-12345679' if patient.id == 'sam' else 'GPR-12345678' }}</dd></div>
     </dl>
 
     <form action="refer-to-nbo" method="post">

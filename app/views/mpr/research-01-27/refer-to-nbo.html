@@ -1,0 +1,44 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% set pageName = ("Error: " if error else "") + "Refer " + patient.name + " to the National Back Office team" %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    {% if error %}
+    <div class="nhsuk-error-summary" role="alert" tabindex="-1" aria-labelledby="error-summary-title" data-module="nhsuk-error-summary">
+      <h2 class="nhsuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="nhsuk-error-summary__body"><ul class="nhsuk-list nhsuk-error-summary__list"><li><a href="#reason">Enter a reason for the referral</a></li></ul></div>
+    </div>
+    {% endif %}
+
+    <span class="nhsuk-caption-l">{{ patient.name }}</span>
+    <h1 class="nhsuk-heading-l">Refer to the National Back Office team</h1>
+    <p>The National Back Office (NBO) team will try to confirm who the patient is and whether they already have an NHS number.</p>
+
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Name</dt><dd class="nhsuk-summary-list__value">{{ patient.name }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">{{ patient.dateOfBirthLabel }} ({{ patient.age }})</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">NHS number</dt><dd class="nhsuk-summary-list__value">{{ patient.nhsNumber or "Unknown" }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration reference number</dt><dd class="nhsuk-summary-list__value">{{ patient.reference }}</dd></div>
+    </dl>
+
+    <form action="{{ patient.href }}/refer-to-nbo" method="post" novalidate>
+      <input type="hidden" name="back" value="{{ back.href }}">
+      <div class="nhsuk-form-group{% if error %} nhsuk-form-group--error{% endif %}">
+        <h2 class="nhsuk-label-wrapper"><label class="nhsuk-label nhsuk-label--m" for="reason">Reason for referral</label></h2>
+        <div class="nhsuk-hint" id="reason-hint">Include what you have checked and how you tried to contact the patient.</div>
+        {% if error %}<span class="nhsuk-error-message" id="reason-error"><span class="nhsuk-u-visually-hidden">Error:</span> Enter a reason for the referral</span>{% endif %}
+        <textarea class="nhsuk-textarea{% if error %} nhsuk-textarea--error{% endif %}" id="reason" name="reason" rows="5" aria-describedby="reason-hint{% if error %} reason-error{% endif %}">{{ reason }}</textarea>
+      </div>
+
+      <h2 class="nhsuk-heading-m">What happens next</h2>
+      <p>The registration will be placed under review until the NBO team respond. Follow your local guidance on response times.</p>
+
+      <div class="nhsuk-button-group">
+        {{ button({ text: "Confirm referral" }) }}
+        <a class="nhsuk-link" href="{{ back.href }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

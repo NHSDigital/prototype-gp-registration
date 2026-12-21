@@ -1,0 +1,77 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% set pageName = ("Error: " if errors else "") + "Search for a patient record" %}
+{% set back = { href: patient.href + "/cant-find", text: "Back" } %}
+
+{% macro textInput(name, label, value, hint, error, width) %}
+<div class="nhsuk-form-group{% if error %} nhsuk-form-group--error{% endif %}">
+  <label class="nhsuk-label" for="{{ name }}">{{ label }}</label>
+  {% if hint %}<div class="nhsuk-hint" id="{{ name }}-hint">{{ hint }}</div>{% endif %}
+  {% if error %}<span class="nhsuk-error-message" id="{{ name }}-error"><span class="nhsuk-u-visually-hidden">Error:</span> {{ error }}</span>{% endif %}
+  <input class="nhsuk-input{% if width %} nhsuk-input--width-{{ width }}{% endif %}{% if error %} nhsuk-input--error{% endif %}" id="{{ name }}" name="{{ name }}" type="text" value="{{ value }}" autocomplete="off"{% if hint or error %} aria-describedby="{% if hint %}{{ name }}-hint{% endif %}{% if error %} {{ name }}-error{% endif %}"{% endif %}>
+</div>
+{% endmacro %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    {% if errors %}
+    <div class="nhsuk-error-summary" role="alert" tabindex="-1" aria-labelledby="error-summary-title" data-module="nhsuk-error-summary">
+      <h2 class="nhsuk-error-summary__title" id="error-summary-title">There is a problem</h2>
+      <div class="nhsuk-error-summary__body">
+        <ul class="nhsuk-list nhsuk-error-summary__list">
+          {% if errors.lastName %}<li><a href="#lastName">{{ errors.lastName }}</a></li>{% endif %}
+          {% if errors.dateOfBirth %}<li><a href="#day">{{ errors.dateOfBirth }}</a></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <span class="nhsuk-caption-l">{{ patient.name }}</span>
+    <h1 class="nhsuk-heading-l">Search for a patient record</h1>
+    <p>We have filled in the details from the registration. Change anything the patient tells you is different, such as a previous name or address.</p>
+
+    <form action="{{ patient.href }}/search" method="post" novalidate>
+      {{ textInput("firstName", "First name", values.firstName, "", "", 20) }}
+      {{ textInput("lastName", "Last name", values.lastName, "", errors.lastName if errors, 20) }}
+      {{ textInput("previousLastName", "Previous last name (optional)", values.previousLastName, "For example, a name used before marriage", "", 20) }}
+
+      <div class="nhsuk-form-group{% if errors and errors.dateOfBirth %} nhsuk-form-group--error{% endif %}">
+        <fieldset class="nhsuk-fieldset" role="group" aria-describedby="dob-hint{% if errors and errors.dateOfBirth %} dob-error{% endif %}">
+          <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--s">Date of birth</legend>
+          <div class="nhsuk-hint" id="dob-hint">For example, 15 3 1984</div>
+          {% if errors and errors.dateOfBirth %}<span class="nhsuk-error-message" id="dob-error"><span class="nhsuk-u-visually-hidden">Error:</span> {{ errors.dateOfBirth }}</span>{% endif %}
+          <div class="nhsuk-date-input">
+            {% for part in [{ name: "day", label: "Day", width: 2 }, { name: "month", label: "Month", width: 2 }, { name: "year", label: "Year", width: 4 }] %}
+            <div class="nhsuk-date-input__item">
+              <div class="nhsuk-form-group">
+                <label class="nhsuk-label nhsuk-date-input__label" for="{{ part.name }}">{{ part.label }}</label>
+                <input class="nhsuk-input nhsuk-date-input__input nhsuk-input--width-{{ part.width }}{% if errors and errors.dateOfBirth %} nhsuk-input--error{% endif %}" id="{{ part.name }}" name="{{ part.name }}" type="text" inputmode="numeric" value="{{ values[part.name] }}">
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="nhsuk-form-group">
+        <fieldset class="nhsuk-fieldset">
+          <legend class="nhsuk-fieldset__legend nhsuk-fieldset__legend--s">Sex</legend>
+          <div class="nhsuk-radios nhsuk-radios--inline">
+            {% for option in ["Female", "Male", "Not known"] %}
+            <div class="nhsuk-radios__item">
+              <input class="nhsuk-radios__input" id="sex-{{ loop.index }}" name="sex" type="radio" value="{{ option }}"{% if values.sex == option %} checked{% endif %}>
+              <label class="nhsuk-label nhsuk-radios__label" for="sex-{{ loop.index }}">{{ option }}</label>
+            </div>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </div>
+
+      {{ textInput("address", "Address (optional)", values.address, "First line of the address is enough", "", "") }}
+      {{ textInput("postcode", "Postcode (optional)", values.postcode, "", "", 10) }}
+
+      {{ button({ text: "Search" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -24,7 +24,7 @@
 </header>
 {% endblock %}
 
-{% set pageName = (matchedPatient.name if matchedPatient else "Chana Wofsheimer") + " accepted - GP registrations portal - NHS" %}
+{% set pageName = (matchedPatient.name if matchedPatient else "Chana Wofsheimer") + " approved" %}
 
 {% block beforeContent %}
 <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
@@ -36,11 +36,14 @@
     <div class="nhsuk-panel nhsuk-panel--confirmation">
       <h1 class="nhsuk-heading-xl">Approved</h1>
       <p class="nhsuk-body-l">{{ matchedPatient.name if matchedPatient else "Chana Wofsheimer" }} has been added to your patient list</p>
+      {% if allocatedNumber %}
+      <p class="nhsuk-body-l nhsuk-u-margin-bottom-0">New NHS number: <strong>{{ allocatedNumber }}</strong></p>
+      {% endif %}
     </div>
 
     <h2 class="nhsuk-heading-l">What happens next</h2>
     <p class="nhsuk-body">A record will be created for the patient in your clinical systems. This usually takes about 10 minutes.</p>
-    <p class="nhsuk-body">The patient's NHS record on the Spine will be updated.{% if nhsNumberAllocated %} This will include the NHS number you allocated.{% endif %}</p>
+    <p class="nhsuk-body">The patient's NHS record on the Spine will be updated.{% if nhsNumberAllocated %} This will include the new NHS number.{% endif %}</p>
     <p class="nhsuk-body">Follow your surgery's guidance for managing newly registered patients.</p>
 
     <div class="nhsuk-button-group">
