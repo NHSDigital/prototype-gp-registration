@@ -1,0 +1,21 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% set pageName = patient.name + " referred to the National Back Office team" %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    <div class="nhsuk-panel nhsuk-panel--confirmation">
+      <h1 class="nhsuk-heading-xl">Referral sent</h1>
+      <p class="nhsuk-body-l nhsuk-u-margin-bottom-0">{{ patient.name }}'s registration has been referred to the National Back Office team</p>
+    </div>
+    <h2 class="nhsuk-heading-m">Reason for referral</h2>
+    <p>{{ patient.nboReason }}</p>
+    <h2 class="nhsuk-heading-l">What happens next</h2>
+    <p>The registration is now in Under review. The NBO team will contact your surgery when they have an answer.</p>
+    <div class="nhsuk-button-group">
+      {{ button({ text: "Registrations under review", href: base + "/registrations-under-review" }) }}
+      {{ button({ text: "Back to dashboard", classes: "nhsuk-button--secondary", href: base + "/dashboard" }) }}
+    </div>
+  </div>
+</div>
+{% endblock %}

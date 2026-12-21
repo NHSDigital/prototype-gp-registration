@@ -1,0 +1,20 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% set pageName = "No patients found" %}
+{% set back = { href: patient.href + "/search", text: "Back to Search" } %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    <span class="nhsuk-caption-l">{{ patient.name }}</span>
+    <h1 class="nhsuk-heading-l">No patients found</h1>
+    <p>We could not find any NHS records for {{ compared.name }}, born {{ compared.dateOfBirthLabel }}{% if compared.postcode %}, {{ compared.postcode }}{% endif %}.</p>
+    <div class="nhsuk-button-group">
+      {{ button({ text: "Change search", href: patient.href + "/search" }) }}
+      {{ button({ text: "Create a new NHS number", classes: "nhsuk-button--secondary", href: patient.href + "/new-nhs-number" }) }}
+    </div>
+    <p>Contact {{ patient.firstName }} on {{ patient.telephone }} or {{ patient.email }} to check their details.</p>
+    <p>If you are waiting to hear back from the patient, you can <a href="{{ patient.href }}/under-review">place this registration under review</a>.</p>
+    <p>If you cannot get hold of the patient, you can <a href="{{ patient.href }}/refer-to-nbo">refer this registration to the National Back Office team</a>.</p>
+  </div>
+</div>
+{% endblock %}

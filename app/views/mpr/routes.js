@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
 
+// Post-review version for research in January 2027 (self-contained)
+router.use('/research-01-27', require('./research-01-27/routes'));
+
 router.use((req, res, next) => {
   if (!req.url.startsWith('/rft-sprint-6/')) return next();
 

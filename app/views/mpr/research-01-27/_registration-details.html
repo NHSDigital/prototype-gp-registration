@@ -1,0 +1,60 @@
+<div class="nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-3">
+  <button class="nhsuk-button nhsuk-button--secondary nhsuk-u-margin-bottom-0" id="expandCollapseAll" type="button" data-module="nhsuk-button">Expand all</button>
+</div>
+
+<details class="nhsuk-details nhsuk-expander">
+  <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Registration information</span></summary>
+  <div class="nhsuk-details__text">
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration reference number</dt><dd class="nhsuk-summary-list__value">{{ patient.reference }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Registration type</dt><dd class="nhsuk-summary-list__value">{{ patient.type }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date registration submitted</dt><dd class="nhsuk-summary-list__value">{{ patient.submittedDateLabel }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">PDS match status</dt><dd class="nhsuk-summary-list__value">{% if patient.matched %}Matched to NHS number {{ patient.nhsNumber }}{% elif patient.allocated %}New NHS number {{ patient.nhsNumber }} allocated{% elif patient.matchedRecord %}Matched by you to NHS number {{ patient.nhsNumber }}{% else %}Could not be matched to an NHS patient record{% endif %}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Catchment area</dt><dd class="nhsuk-summary-list__value">{{ "This patient is inside your catchment area" if patient.catchment else "This patient is outside your catchment area" }}</dd></div>
+    </dl>
+  </div>
+</details>
+
+<details class="nhsuk-details nhsuk-expander">
+  <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Contact details</span></summary>
+  <div class="nhsuk-details__text">
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Mobile telephone</dt><dd class="nhsuk-summary-list__value">{{ patient.telephone }}</dd></div>
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Email address</dt><dd class="nhsuk-summary-list__value">{{ patient.email }}</dd></div>
+    </dl>
+  </div>
+</details>
+
+<details class="nhsuk-details nhsuk-expander">
+  <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">Home address</span></summary>
+  <div class="nhsuk-details__text">
+    <dl class="nhsuk-summary-list">
+      <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Address</dt><dd class="nhsuk-summary-list__value">{{ patient.address | replace(", ", "<br>") | safe }}<br>{{ patient.postcode }}</dd></div>
+    </dl>
+  </div>
+</details>
+
+{% for section in ["Patient previous address", "Previous GP surgery", "Safeguarding flags", "Nominated pharmacy", "Armed Forces", "Emergency contact", "Patient health"] %}
+<details class="nhsuk-details nhsuk-expander">
+  <summary class="nhsuk-details__summary"><span class="nhsuk-details__summary-text">{{ section }}</span></summary>
+  <div class="nhsuk-details__text"><p>Not provided.</p></div>
+</details>
+{% endfor %}
+
+<script>
+  // Expand all / Collapse all for the sections above
+  (function () {
+    var button = document.getElementById('expandCollapseAll');
+    var expanders = Array.prototype.slice.call(document.querySelectorAll('.nhsuk-details.nhsuk-expander'));
+    if (!button || !expanders.length) return;
+    function allOpen() { return expanders.every(function (e) { return e.open; }); }
+    function update() { button.textContent = allOpen() ? 'Collapse all' : 'Expand all'; }
+    button.addEventListener('click', function () {
+      var open = !allOpen();
+      expanders.forEach(function (e) { e.open = open; });
+      update();
+    });
+    expanders.forEach(function (e) { e.addEventListener('toggle', update); });
+    update();
+  })();
+</script>
