@@ -272,7 +272,7 @@ router.get(['/dashboard', '/dashboard.html'], (req, res) => {
 
 const SORTS = {
   name: (p) => `${p.lastName} ${p.firstName}`.toLowerCase(),
-  matched: (p) => (p.matched ? 1 : 0),
+  matched: (p) => (p.matched || p.matchedRecord || p.allocated ? 1 : 0),
   age: (p) => p.ageDays,
   type: (p) => p.type,
   catchment: (p) => (p.catchment ? 1 : 0),

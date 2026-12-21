@@ -38,7 +38,7 @@
         {% for patient in patients %}
         <tr class="nhsuk-table__row">
           <td class="nhsuk-table__cell"><a class="nhsuk-link" href="{{ patient.href }}">{{ patient.name }}</a></td>
-          <td class="nhsuk-table__cell">{% if patient.matched %}Yes{% else %}<strong class="nhsuk-tag nhsuk-tag--orange">Not matched</strong>{% endif %}</td>
+          <td class="nhsuk-table__cell">{% if patient.matched or patient.matchedRecord or patient.allocated %}Yes{% else %}<strong class="nhsuk-tag nhsuk-tag--orange">Not matched</strong>{% endif %}</td>
           <td class="nhsuk-table__cell">{{ patient.age }}</td>
           <td class="nhsuk-table__cell">{{ patient.type }}</td>
           <td class="nhsuk-table__cell">{{ "In" if patient.catchment else "Out" }}</td>

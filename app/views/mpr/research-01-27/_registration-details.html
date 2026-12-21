@@ -40,3 +40,21 @@
   <div class="nhsuk-details__text"><p>Not provided.</p></div>
 </details>
 {% endfor %}
+
+<script>
+  // Expand all / Collapse all for the sections above
+  (function () {
+    var button = document.getElementById('expandCollapseAll');
+    var expanders = Array.prototype.slice.call(document.querySelectorAll('.nhsuk-details.nhsuk-expander'));
+    if (!button || !expanders.length) return;
+    function allOpen() { return expanders.every(function (e) { return e.open; }); }
+    function update() { button.textContent = allOpen() ? 'Collapse all' : 'Expand all'; }
+    button.addEventListener('click', function () {
+      var open = !allOpen();
+      expanders.forEach(function (e) { e.open = open; });
+      update();
+    });
+    expanders.forEach(function (e) { e.addEventListener('toggle', update); });
+    update();
+  })();
+</script>
