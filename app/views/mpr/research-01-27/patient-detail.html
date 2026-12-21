@@ -1,0 +1,77 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% set pageName = patient.name %}
+{% if patient.rejected %}
+  {% set back = { href: base + "/registrations-rejected", text: "Back to Rejected" } %}
+{% elif patient.approved %}
+  {% set back = { href: base + "/registrations-approved", text: "Back to Approved" } %}
+{% elif patient.underReview or patient.reason %}
+  {% set back = { href: base + "/registrations-under-review", text: "Back to Under review" } %}
+{% else %}
+  {% set back = { href: base + "/registrations-new", text: "Back to New registrations" } %}
+{% endif %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    <h1 class="nhsuk-heading-l">{{ patient.name }}</h1>
+
+    {% set needsMatch = not patient.matched and not patient.approved and not patient.rejected and not patient.allocated %}
+
+    {% if needsMatch %}
+    <div class="nhsuk-warning-callout nhsuk-u-margin-bottom-6">
+      <h2 class="nhsuk-warning-callout__label nhsuk-heading-m"><span>NHS number unknown</span></h2>
+      <p>We could not confidently match this patient to an NHS record using the details they gave.</p>
+      <p>Select Find patient to check the closest records we found.</p>
+    </div>
+    {% endif %}
+
+    {% if (patient.underReview or patient.reason) and not patient.approved and not patient.rejected %}
+    <div class="nhsuk-inset-text">
+      <span class="nhsuk-u-visually-hidden">Information: </span>
+      <p><strong>Under review:</strong> {{ patient.underReviewReason }}</p>
+    </div>
+    {% endif %}
+
+    <div class="nhsuk-grid-row">
+      <div class="nhsuk-grid-column-two-thirds">
+        <dl class="nhsuk-summary-list">
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">NHS number</dt><dd class="nhsuk-summary-list__value">{{ patient.nhsNumber or "Unknown" }}</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Name</dt><dd class="nhsuk-summary-list__value">{{ patient.name }}</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Date of birth</dt><dd class="nhsuk-summary-list__value">{{ patient.dateOfBirthLabel }} ({{ patient.age }})</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Sex</dt><dd class="nhsuk-summary-list__value">{{ patient.sex }}</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Address</dt><dd class="nhsuk-summary-list__value">{{ patient.address | replace(", ", "<br>") | safe }}<br>{{ patient.postcode }}</dd></div>
+          <div class="nhsuk-summary-list__row"><dt class="nhsuk-summary-list__key">Catchment</dt><dd class="nhsuk-summary-list__value">{{ patient.catchmentLabel }}</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    {% if patient.approved %}
+    <div class="nhsuk-inset-text">
+      <span class="nhsuk-u-visually-hidden">Information: </span>
+      <p>This registration has been approved{% if patient.allocated %} with a new NHS number{% endif %}.</p>
+    </div>
+    {% elif patient.rejected %}
+    <div class="nhsuk-inset-text">
+      <span class="nhsuk-u-visually-hidden">Information: </span>
+      <p><strong>Rejected:</strong> {{ patient.rejectReason }}</p>
+    </div>
+    {% elif needsMatch %}
+    <div class="nhsuk-button-group">
+      {{ button({ text: "Find patient", href: patient.href + "/matches" }) }}
+      <a class="nhsuk-link" href="{{ patient.href }}/reject">Reject this registration</a>
+    </div>
+    {% else %}
+    <p class="nhsuk-body">Approving this registration will update the patient's NHS record on the Spine.</p>
+    <form action="{{ patient.href }}/approve" method="post">
+      <div class="nhsuk-button-group">
+        {{ button({ text: "Approve" }) }}
+        {% if not (patient.underReview or patient.reason) %}{{ button({ text: "Place under review", classes: "nhsuk-button--secondary", href: patient.href + "/under-review" }) }}{% endif %}
+      </div>
+    </form>
+    <p class="nhsuk-body"><a href="{{ patient.href }}/reject">Reject this registration</a></p>
+    {% endif %}
+
+    {% include 'mpr/research-01-27/_registration-details.html' %}
+  </div>
+</div>
+{% endblock %}

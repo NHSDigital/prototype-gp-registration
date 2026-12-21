@@ -1,0 +1,85 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% set pageName = title %}
+{% set back = { href: base + "/dashboard", text: "Back to Patient registrations" } %}
+
+{# Server-side sortable table header, matching the NHS design system table (nhsuk-frontend 10.7+) #}
+{% macro sortHeader(key, label) %}
+  {% set isCurrent = (sort == key) %}
+  {% set nextOrder = ("desc" if order == "asc" else "asc") if isCurrent else "asc" %}
+  <th class="nhsuk-table__header" scope="col" data-sort{% if isCurrent %} aria-sort="{{ 'ascending' if order == 'asc' else 'descending' }}"{% endif %}>
+    <a class="nhsuk-link" href="{{ listPath }}?sort={{ key }}&order={{ nextOrder }}">{{ label }}</a>
+  </th>
+{% endmacro %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    <h1 class="nhsuk-heading-xl">{{ title }}</h1>
+    <p>{{ description }}</p>
+
+    {% if total == 0 %}
+      <p>There are no registrations here.</p>
+    {% else %}
+    <p class="nhsuk-u-margin-bottom-3" role="status">Showing <strong>{{ from }}</strong> to <strong>{{ to }}</strong> of <strong>{{ total }}</strong> registrations{% if sort == "submitted" %}, {{ "oldest" if order == "asc" else "newest" }} first{% endif %}</p>
+
+    <table class="nhsuk-table nhsuk-table--sortable">
+      <caption class="nhsuk-table__caption nhsuk-u-visually-hidden">{{ title }}<span class="nhsuk-u-visually-hidden"> (Column headers are sortable)</span></caption>
+      <thead class="nhsuk-table__head">
+        <tr class="nhsuk-table__row">
+          {{ sortHeader("name", "Name") }}
+          {{ sortHeader("matched", "Matched") }}
+          {{ sortHeader("age", "Age") }}
+          {{ sortHeader("type", "Registration type") }}
+          {{ sortHeader("catchment", "Catchment") }}
+          {{ sortHeader("submitted", "Submitted") }}
+        </tr>
+      </thead>
+      <tbody class="nhsuk-table__body">
+        {% for patient in patients %}
+        <tr class="nhsuk-table__row">
+          <td class="nhsuk-table__cell"><a class="nhsuk-link" href="{{ patient.href }}">{{ patient.name }}</a></td>
+          <td class="nhsuk-table__cell">{% if patient.matched %}Yes{% else %}<strong class="nhsuk-tag nhsuk-tag--orange">Not matched</strong>{% endif %}</td>
+          <td class="nhsuk-table__cell">{{ patient.age }}</td>
+          <td class="nhsuk-table__cell">{{ patient.type }}</td>
+          <td class="nhsuk-table__cell">{{ "In" if patient.catchment else "Out" }}</td>
+          <td class="nhsuk-table__cell">{{ patient.submitted }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if pages > 1 %}
+    {% set pageHref = listPath + "?sort=" + sort + "&order=" + order + "&page=" %}
+    <nav class="nhsuk-pagination nhsuk-pagination--numbered" role="navigation" aria-label="Pagination">
+      {% if page > 1 %}
+      <a href="{{ pageHref }}{{ page - 1 }}" class="nhsuk-pagination__previous" rel="prev">
+        <svg class="nhsuk-icon nhsuk-icon--arrow-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
+          <path d="M10.7 6.3c.4.4.4 1 0 1.4L7.4 11H19a1 1 0 0 1 0 2H7.4l3.3 3.3c.4.4.4 1 0 1.4a1 1 0 0 1-1.4 0l-5-5A1 1 0 0 1 4 12c0-.3.1-.5.3-.7l5-5a1 1 0 0 1 1.4 0Z"/>
+        </svg>
+        <span class="nhsuk-pagination__title">Previous<span class="nhsuk-u-visually-hidden"> page</span></span>
+      </a>
+      {% endif %}
+      <ul class="nhsuk-pagination__list">
+        {% for n in range(1, pages + 1) %}
+        <li class="nhsuk-pagination__item{% if n == page %} nhsuk-pagination__item--current{% endif %}">
+          <a class="nhsuk-pagination__link" href="{{ pageHref }}{{ n }}" aria-label="Page {{ n }}"{% if n == page %} aria-current="page"{% endif %}>{{ n }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% if page < pages %}
+      <a href="{{ pageHref }}{{ page + 1 }}" class="nhsuk-pagination__next" rel="next">
+        <span class="nhsuk-pagination__title">Next<span class="nhsuk-u-visually-hidden"> page</span></span>
+        <svg class="nhsuk-icon nhsuk-icon--arrow-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
+          <path d="m14.7 6.3 5 5c.2.2.3.4.3.7 0 .3-.1.5-.3.7l-5 5a1 1 0 0 1-1.4-1.4l3.3-3.3H5a1 1 0 0 1 0-2h11.6l-3.3-3.3a1 1 0 1 1 1.4-1.4Z"/>
+        </svg>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+    {% endif %}
+
+    <h2 class="nhsuk-heading-l nhsuk-u-padding-top-6">Get help using the service</h2>
+    <p><a href="{{ base }}/not-available" class="nhsuk-link">Raise a ServiceNow ticket</a> if you need help or have a question about the service.</p>
+  </div>
+</div>
+{% endblock %}

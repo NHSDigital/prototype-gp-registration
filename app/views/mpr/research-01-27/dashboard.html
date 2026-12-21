@@ -1,0 +1,57 @@
+{% extends 'mpr/research-01-27/_page.html' %}
+{% set pageName = "Patient registrations" %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    <span class="nhsuk-caption-m">In the last 90 days</span>
+    <h1 class="nhsuk-heading-xl">Patient registrations</h1>
+
+    {% set tiles = [
+      { count: counts.new, label: "New", href: base + "/registrations-new" },
+      { count: counts.underReview, label: "Under review", href: base + "/registrations-under-review" },
+      { count: counts.approved, label: "Approved", href: base + "/registrations-approved" },
+      { count: counts.rejected, label: "Rejected", href: base + "/registrations-rejected" }
+    ] %}
+    <ul class="nhsuk-grid-row nhsuk-card-group">
+      {% for tile in tiles %}
+      <li class="nhsuk-grid-column-one-quarter nhsuk-card-group__item">
+        <div class="nhsuk-card nhsuk-card--clickable">
+          <div class="nhsuk-card__content">
+            <p class="nhsuk-heading-xl nhsuk-u-font-size-64 nhsuk-u-margin-bottom-1">{{ tile.count }} <span class="nhsuk-u-visually-hidden">{{ tile.label }}</span></p>
+            <p><a href="{{ tile.href }}" class="nhsuk-card__link nhsuk-u-font-weight-normal nhsuk-u-font-size-19 nhsuk-link--no-visited-state">{{ tile.label }}</a></p>
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div style="margin-top: -16px;">
+      <p class="nhsuk-body nhsuk-u-margin-bottom-8"><strong><span class="nhsuk-tag nhsuk-u-margin-right-1">7</span> Auto registrations today</strong> &bull; 125 in the past 90 days</p>
+    </div>
+
+    <ul class="nhsuk-grid-row nhsuk-card-group">
+      <li class="nhsuk-grid-column-two-thirds nhsuk-card-group__item">
+        <div class="nhsuk-card nhsuk-card--secondary">
+          <div class="nhsuk-card__content">
+            <h2 class="nhsuk-card__heading nhsuk-heading-m">Latest service updates</h2>
+            <p>Get information about the <a href="{{ base }}/not-available" class="nhsuk-link">latest updates, fixes and features</a>.</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <ul class="nhsuk-grid-row nhsuk-card-group">
+      <li class="nhsuk-grid-column-two-thirds nhsuk-card-group__item">
+        <div class="nhsuk-card nhsuk-card--secondary">
+          <div class="nhsuk-card__content">
+            <h2 class="nhsuk-card__heading nhsuk-heading-m">Support and guidance</h2>
+            <p>Get guidance on <a href="{{ base }}/not-available">Manage patient registrations</a> and how it works.</p>
+            <p><a href="{{ base }}/not-available" class="nhsuk-link">Raise a ServiceNow ticket</a> if you need help or have a question about the service.</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+{% endblock %}
