@@ -31,6 +31,10 @@
     <p>Only do this if you are sure the patient does not already have an NHS number.</p>
     {{ button({ text: "Create a new NHS number", classes: "nhsuk-button--secondary", href: patient.href + "/new-nhs-number" }) }}
 
+    <h2 class="nhsuk-heading-m">4. Refer to the National Back Office</h2>
+    <p>If you cannot get hold of the patient to confirm who they are, refer the registration to the National Back Office team.</p>
+    {{ button({ text: "Refer to National Back Office", classes: "nhsuk-button--secondary", href: patient.href + "/refer-to-nbo" }) }}
+
     <hr class="nhsuk-section-break nhsuk-section-break--m nhsuk-section-break--visible">
     <p>If you are waiting to hear back from the patient, you can <a href="{{ patient.href }}/under-review">place this registration under review</a>.</p>
   </div>

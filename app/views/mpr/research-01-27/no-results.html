@@ -14,6 +14,7 @@
     </div>
     <p>Contact {{ patient.firstName }} on {{ patient.telephone }} or {{ patient.email }} to check their details.</p>
     <p>If you are waiting to hear back from the patient, you can <a href="{{ patient.href }}/under-review">place this registration under review</a>.</p>
+    <p>If you cannot get hold of the patient, you can <a href="{{ patient.href }}/refer-to-nbo">refer this registration to the National Back Office team</a>.</p>
   </div>
 </div>
 {% endblock %}

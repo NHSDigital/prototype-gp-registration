@@ -74,15 +74,17 @@ function decorate(patient, state) {
     rejected: Boolean(state.rejected[patient.id]) || patient.decision === 'rejected',
     rejectReason: state.rejected[patient.id] || patient.rejectReason,
     underReview: Boolean(state.underReview[patient.id]),
+    nboReason: state.nbo[patient.id] || '',
     underReviewReason: state.underReview[patient.id] || patient.reason
   };
 }
 
 function getState(req) {
   if (!req.session.research0127) {
-    req.session.research0127 = { approved: {}, rejected: {}, underReview: {}, matchedTo: {}, allocated: {}, searches: {}, nextNumber: 0 };
+    req.session.research0127 = { approved: {}, rejected: {}, nbo: {}, underReview: {}, matchedTo: {}, allocated: {}, searches: {}, nextNumber: 0 };
   }
   if (!req.session.research0127.rejected) req.session.research0127.rejected = {};
+  if (!req.session.research0127.nbo) req.session.research0127.nbo = {};
   return req.session.research0127;
 }
 
@@ -490,6 +492,35 @@ router.post('/patient/:id/under-review', loadPatient, onlyUndecided, (req, res) 
 router.get('/patient/:id/placed-under-review', loadPatient, (req, res) => {
   if (!req.patient.underReview) return res.redirect(req.patient.href);
   return res.render(`${VIEW}/confirm-under-review`);
+});
+
+// Refer to the National Back Office (NBO), for example when the patient
+// can't be contacted to confirm who they are. The registration goes under
+// review until NBO respond.
+function backFromReferer(req, fallback) {
+  const referer = req.get('Referer') || '';
+  const match = referer.match(/\/mpr\/research-01-27\/patient\/[^#]*/);
+  return match && !match[0].includes('/refer-to-nbo') ? match[0] : fallback;
+}
+
+router.get('/patient/:id/refer-to-nbo', loadPatient, onlyUndecided, (req, res) => {
+  const back = backFromReferer(req, req.patient.href);
+  return res.render(`${VIEW}/refer-to-nbo`, { error: false, reason: '', back: { href: back, text: 'Back' } });
+});
+
+router.post('/patient/:id/refer-to-nbo', loadPatient, onlyUndecided, (req, res) => {
+  const reason = req.body && typeof req.body.reason === 'string' ? req.body.reason.trim() : '';
+  const back = typeof req.body.back === 'string' && req.body.back.startsWith(BASE) ? req.body.back : req.patient.href;
+  if (!reason) return res.status(400).render(`${VIEW}/refer-to-nbo`, { error: true, reason, back: { href: back, text: 'Back' } });
+  const state = getState(req);
+  state.nbo[req.patient.id] = reason;
+  state.underReview[req.patient.id] = 'Referred to the National Back Office team';
+  return res.redirect(`${req.patient.href}/nbo-referral-sent`);
+});
+
+router.get('/patient/:id/nbo-referral-sent', loadPatient, (req, res) => {
+  if (!req.patient.nboReason) return res.redirect(req.patient.href);
+  return res.render(`${VIEW}/nbo-referral-sent`);
 });
 
 router.get('/patient/:id/reject', loadPatient, onlyUndecided, (req, res) => {

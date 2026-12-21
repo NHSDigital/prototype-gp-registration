@@ -29,6 +29,7 @@
     <div class="nhsuk-inset-text">
       <span class="nhsuk-u-visually-hidden">Information: </span>
       <p><strong>Under review:</strong> {{ patient.underReviewReason }}</p>
+      {% if patient.nboReason %}<p><strong>Reason for referral:</strong> {{ patient.nboReason }}</p>{% endif %}
     </div>
     {% endif %}
 
@@ -60,6 +61,9 @@
       {{ button({ text: "Find patient", href: patient.href + "/matches" }) }}
       <a class="nhsuk-link" href="{{ patient.href }}/reject">Reject this registration</a>
     </div>
+    {% if patient.underReview and not patient.nboReason %}
+    <p class="nhsuk-body">If you cannot get hold of the patient, you can <a href="{{ patient.href }}/refer-to-nbo">refer this registration to the National Back Office team</a>.</p>
+    {% endif %}
     {% else %}
     <p class="nhsuk-body">Approving this registration will update the patient's NHS record on the Spine.</p>
     <form action="{{ patient.href }}/approve" method="post">

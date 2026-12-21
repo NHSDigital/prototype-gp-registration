@@ -12,6 +12,9 @@
     <p>{{ patient.underReviewReason }}</p>
     <h2 class="nhsuk-heading-l">What happens next</h2>
     <p>You can find this registration in Under review on the dashboard. Anyone at your surgery can pick it up from there.</p>
+    {% if not patient.matched and not patient.nboReason %}
+    <p>If you cannot get hold of the patient, you can <a href="{{ patient.href }}/refer-to-nbo">refer this registration to the National Back Office team</a>.</p>
+    {% endif %}
     <div class="nhsuk-button-group">
       {{ button({ text: "Back to new registrations", href: base + "/registrations-new" }) }}
       {{ button({ text: "Back to dashboard", classes: "nhsuk-button--secondary", href: base + "/dashboard" }) }}
