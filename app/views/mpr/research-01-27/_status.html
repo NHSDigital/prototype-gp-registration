@@ -1,0 +1,43 @@
+{% macro status(value) %}{% if value == "match" %}<span class="r0127-status r0127-status--match">Matches</span>{% elif value == "similar" %}<span class="r0127-status r0127-status--similar">Similar</span>{% elif value == "different" %}<span class="r0127-status r0127-status--different">Different</span>{% endif %}{% endmacro %}
+
+{% macro compareRows(record) %}
+  {% set rows = [
+    { label: "First name", value: record.firstName, state: record.fields.firstName },
+    { label: "Last name", value: record.lastName, state: record.fields.lastName },
+    { label: "Date of birth", value: record.dateOfBirthLabel + " (" + record.age + ")", state: record.fields.dateOfBirth },
+    { label: "Sex", value: record.sex, state: record.fields.sex },
+    { label: "Address", value: record.address, state: record.fields.address },
+    { label: "Postcode", value: record.postcode, state: record.fields.postcode }
+  ] %}
+  {% for row in rows %}
+  <tr class="nhsuk-table__row">
+    <th class="nhsuk-table__header" scope="row" style="width: 30%; font-weight: 400;">{{ row.label }}</th>
+    <td class="nhsuk-table__cell r0127-{{ row.state }}"><strong>{{ row.value }}</strong>{{ status(row.state) }}</td>
+  </tr>
+  {% endfor %}
+{% endmacro %}
+
+{% macro detailsPanel(compared, fromSearch, patient, base) %}
+<div class="nhsuk-card nhsuk-u-margin-bottom-4" style="border-top: 4px solid #005eb8;">
+  <div class="nhsuk-card__content nhsuk-u-padding-4">
+    <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">{{ "Details you searched with" if fromSearch else "Registration details" }}</h2>
+    {% set panelRows = [
+      ["First name", compared.firstName or "Not given"],
+      ["Last name", compared.lastName + ((" (previously " + compared.previousLastName + ")") if compared.previousLastName else "")],
+      ["Date of birth", compared.dateOfBirthLabel],
+      ["Sex", compared.sex or "Not given"],
+      ["Address", compared.address or "Not given"],
+      ["Postcode", compared.postcode or "Not given"]
+    ] %}
+    <dl class="nhsuk-u-margin-bottom-3 nhsuk-u-font-size-16" style="margin-top:0">
+      {% for row in panelRows %}
+      <dt class="nhsuk-u-secondary-text-color" style="margin-top: 8px;">{{ row[0] }}</dt>
+      <dd style="margin:0; font-weight:600;">{{ row[1] }}</dd>
+      {% endfor %}
+    </dl>
+    <p class="nhsuk-u-font-size-16 nhsuk-u-margin-bottom-1"><strong>Contact {{ patient.firstName }}</strong></p>
+    <p class="nhsuk-u-font-size-16 nhsuk-u-margin-bottom-0">{{ patient.telephone }}<br>{{ patient.email }}</p>
+    <p class="nhsuk-u-font-size-16 nhsuk-u-margin-top-3 nhsuk-u-margin-bottom-0"><a href="{{ patient.href }}/search">{{ "Change search" if fromSearch else "Search with different details" }}</a></p>
+  </div>
+</div>
+{% endmacro %}
