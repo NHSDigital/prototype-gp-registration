@@ -4,9 +4,15 @@
 {% block content %}
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
-    <div class="nhsuk-panel nhsuk-panel--confirmation">
-      <h1 class="nhsuk-heading-xl">Referral sent</h1>
-      <p class="nhsuk-body-l nhsuk-u-margin-bottom-0">{{ patient.name }}'s registration has been referred to the National Back Office team</p>
+    {# Blue information banner, not the green confirmation panel: the registration is waiting on NBO #}
+    <div class="nhsuk-notification-banner" role="region" aria-labelledby="nbo-banner-title" data-module="nhsuk-notification-banner">
+      <div class="nhsuk-notification-banner__header">
+        <h2 class="nhsuk-notification-banner__title" id="nbo-banner-title">Referral sent</h2>
+      </div>
+      <div class="nhsuk-notification-banner__content">
+        <h1 class="nhsuk-notification-banner__heading">{{ patient.name }}'s registration has been referred to the National Back Office team</h1>
+        <p>It is now under review until the NBO team respond.</p>
+      </div>
     </div>
     <h2 class="nhsuk-heading-m">Reason for referral</h2>
     <p>{{ patient.nboReason }}</p>

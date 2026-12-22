@@ -17,11 +17,9 @@
   </div>
 </div>
 
-<div class="nhsuk-grid-row">
-  <div class="nhsuk-grid-column-one-third">
-    <div class="r0127-sticky">
-      {{ detailsPanel(compared, fromSearch, patient, base) }}
-    </div>
+<div class="nhsuk-grid-row r0127-compare-layout">
+  <div class="nhsuk-grid-column-one-third r0127-sticky">
+    {{ detailsPanel(compared, fromSearch, patient, base) }}
   </div>
 
   <div class="nhsuk-grid-column-two-thirds">
@@ -38,7 +36,7 @@
         <form action="{{ patient.href }}/match" method="post" class="nhsuk-u-margin-bottom-0">
           <input type="hidden" name="record" value="{{ record.id }}">
           {% if fromSearch %}<input type="hidden" name="source" value="search">{% endif %}
-          <button class="nhsuk-button nhsuk-u-margin-bottom-0" data-module="nhsuk-button" type="submit">This is the patient<span class="nhsuk-u-visually-hidden">: {{ record.name }}, born {{ record.dateOfBirthLabel }}</span></button>
+          <button class="nhsuk-button nhsuk-u-margin-bottom-0" data-module="nhsuk-button" type="submit">Match this patient<span class="nhsuk-u-visually-hidden">: {{ record.name }}, born {{ record.dateOfBirthLabel }}</span></button>
         </form>
       </div>
     </div>
