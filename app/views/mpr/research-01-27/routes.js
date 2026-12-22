@@ -333,7 +333,7 @@ router.get('/registrations-rejected', (req, res) => {
 });
 
 // Links to things outside the prototype (feedback, guidance, ServiceNow, log out)
-router.get('/not-available', (req, res) => {
+router.all('/not-available', (req, res) => {
   const referer = req.get('Referer') || '';
   const match = referer.match(/\/mpr\/research-01-27\/[^#]*/);
   const back = match && !match[0].includes('/not-available') ? match[0] : `${BASE}/dashboard`;
