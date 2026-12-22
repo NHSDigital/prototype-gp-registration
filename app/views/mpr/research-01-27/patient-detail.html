@@ -1,4 +1,5 @@
 {% extends 'mpr/research-01-27/_page.html' %}
+{% from 'mpr/research-01-27/_status.html' import compareRows %}
 {% set pageName = patient.name %}
 {% if patient.rejected %}
   {% set back = { href: base + "/registrations-rejected", text: "Back to Rejected" } %}
@@ -13,9 +14,21 @@
 {% block content %}
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-full">
+    {% if justMatched %}
+    <div class="nhsuk-notification-banner" role="region" aria-labelledby="matched-banner-title" data-module="nhsuk-notification-banner">
+      <div class="nhsuk-notification-banner__header">
+        <h2 class="nhsuk-notification-banner__title" id="matched-banner-title">Record matched</h2>
+      </div>
+      <div class="nhsuk-notification-banner__content">
+        <p class="nhsuk-notification-banner__heading">You matched this registration to NHS number {{ matchedComparison.nhsNumber }}</p>
+        <p>Check the registration details, then approve the registration.</p>
+      </div>
+    </div>
+    {% endif %}
+
     <h1 class="nhsuk-heading-l">{{ patient.name }}</h1>
 
-    {% set needsMatch = not patient.matched and not patient.approved and not patient.rejected and not patient.allocated %}
+    {% set needsMatch = not patient.matched and not patient.matchedRecord and not patient.approved and not patient.rejected and not patient.allocated %}
 
     {% if needsMatch %}
     <div class="nhsuk-warning-callout nhsuk-u-margin-bottom-6">
@@ -46,6 +59,25 @@
       </div>
     </div>
 
+    {% if matchedComparison and not patient.approved and not patient.rejected %}
+    <div class="nhsuk-grid-row">
+      <div class="nhsuk-grid-column-two-thirds">
+        <h2 class="nhsuk-heading-m">Matched NHS record</h2>
+        <div class="nhsuk-card r0127-match-card nhsuk-u-margin-bottom-3">
+          <div class="nhsuk-card__content">
+            <h3 class="nhsuk-heading-s nhsuk-u-margin-bottom-1" id="matched-record">{{ matchedComparison.name }}</h3>
+            <p class="nhsuk-u-secondary-text-color nhsuk-u-margin-bottom-3">NHS number {{ matchedComparison.nhsNumber }}</p>
+            <table class="nhsuk-table r0127-compare nhsuk-u-margin-bottom-0" aria-labelledby="matched-record">
+              <tbody class="nhsuk-table__body">{{ compareRows(matchedComparison) }}</tbody>
+            </table>
+          </div>
+        </div>
+        <p class="nhsuk-body-s">Highlights compare this record with the registration. Anything different will be updated on the NHS record when you approve.</p>
+        <p><a href="{{ changeMatchHref }}">Change match</a></p>
+      </div>
+    </div>
+    {% endif %}
+
     {% if patient.approved %}
     <div class="nhsuk-inset-text">
       <span class="nhsuk-u-visually-hidden">Information: </span>
@@ -59,13 +91,18 @@
     {% elif needsMatch %}
     <div class="nhsuk-button-group">
       {{ button({ text: "Find patient", href: patient.href + "/matches" }) }}
-      <a class="nhsuk-link" href="{{ patient.href }}/reject">Reject this registration</a>
+      {% if not (patient.underReview or patient.reason) %}{{ button({ text: "Place under review", classes: "nhsuk-button--secondary", href: patient.href + "/under-review" }) }}{% endif %}
     </div>
+    <p class="nhsuk-body"><a href="{{ patient.href }}/reject">Reject this registration</a></p>
     {% if patient.underReview and not patient.nboReason %}
     <p class="nhsuk-body">If you cannot get hold of the patient, you can <a href="{{ patient.href }}/refer-to-nbo">refer this registration to the National Back Office team</a>.</p>
     {% endif %}
     {% else %}
+    {% if matchedComparison %}
+    <p class="nhsuk-body">Approving will register {{ patient.name }} with NHS number <strong>{{ matchedComparison.nhsNumber }}</strong> and update their NHS record on the Spine with the details from this registration.</p>
+    {% else %}
     <p class="nhsuk-body">Approving this registration will update the patient's NHS record on the Spine.</p>
+    {% endif %}
     <form action="{{ patient.href }}/approve" method="post">
       <div class="nhsuk-button-group">
         {{ button({ text: "Approve" }) }}

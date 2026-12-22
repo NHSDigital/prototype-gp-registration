@@ -23,7 +23,7 @@
     <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">{{ "Details you searched with" if fromSearch else "Registration details" }}</h2>
     {% set panelRows = [
       ["First name", compared.firstName or "Not given"],
-      ["Last name", compared.lastName + ((" (previously " + compared.previousLastName + ")") if compared.previousLastName else "")],
+      ["Last name", compared.lastName],
       ["Date of birth", compared.dateOfBirthLabel],
       ["Sex", compared.sex or "Not given"],
       ["Address", compared.address or "Not given"],

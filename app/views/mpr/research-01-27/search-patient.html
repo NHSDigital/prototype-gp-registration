@@ -28,12 +28,15 @@
 
     <span class="nhsuk-caption-l">{{ patient.name }}</span>
     <h1 class="nhsuk-heading-l">Search for a patient record</h1>
-    <p>We have filled in the details from the registration. Change anything the patient tells you is different, such as a previous name or address.</p>
+    <div class="nhsuk-inset-text">
+      <span class="nhsuk-u-visually-hidden">Information: </span>
+      <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">Change any details that might be different on their NHS record</h2>
+      <p>We have filled in the details from the registration. Change anything the patient tells you is different, for example a last name they used before marriage, or a previous address and postcode.</p>
+    </div>
 
     <form action="{{ patient.href }}/search" method="post" novalidate>
       {{ textInput("firstName", "First name", values.firstName, "", "", 20) }}
       {{ textInput("lastName", "Last name", values.lastName, "", errors.lastName if errors, 20) }}
-      {{ textInput("previousLastName", "Previous last name (optional)", values.previousLastName, "For example, a name used before marriage", "", 20) }}
 
       <div class="nhsuk-form-group{% if errors and errors.dateOfBirth %} nhsuk-form-group--error{% endif %}">
         <fieldset class="nhsuk-fieldset" role="group" aria-describedby="dob-hint{% if errors and errors.dateOfBirth %} dob-error{% endif %}">

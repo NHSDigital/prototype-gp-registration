@@ -81,10 +81,11 @@ function decorate(patient, state) {
 
 function getState(req) {
   if (!req.session.research0127) {
-    req.session.research0127 = { approved: {}, rejected: {}, nbo: {}, underReview: {}, matchedTo: {}, allocated: {}, searches: {}, nextNumber: 0 };
+    req.session.research0127 = { approved: {}, rejected: {}, nbo: {}, underReview: {}, matchedTo: {}, matchedFrom: {}, allocated: {}, searches: {}, nextNumber: 0 };
   }
   if (!req.session.research0127.rejected) req.session.research0127.rejected = {};
   if (!req.session.research0127.nbo) req.session.research0127.nbo = {};
+  if (!req.session.research0127.matchedFrom) req.session.research0127.matchedFrom = {};
   return req.session.research0127;
 }
 
@@ -340,7 +341,21 @@ router.get('/not-available', (req, res) => {
 });
 
 router.get('/patient/:id', loadPatient, (req, res) => {
-  return res.render(`${VIEW}/patient-detail`);
+  const state = getState(req);
+  const record = req.patient.matchedRecord;
+  const matchedComparison = record && !req.patient.matched ? {
+    ...record,
+    name: `${record.firstName} ${record.lastName}`,
+    dateOfBirthLabel: formatDate(record.dateOfBirth),
+    age: ageLabel(record.dateOfBirth),
+    fields: compareRecord(registrationDetails(req.patient), record)
+  } : null;
+  const fromSearch = state.matchedFrom[req.patient.id] === 'search';
+  return res.render(`${VIEW}/patient-detail`, {
+    matchedComparison,
+    justMatched: req.query.matched === '1' && Boolean(matchedComparison),
+    changeMatchHref: `${req.patient.href}/matches${fromSearch ? '?source=search' : ''}`
+  });
 });
 
 // Potential matches from background matching, or from a search the user ran
@@ -358,38 +373,24 @@ router.get('/patient/:id/matches', loadPatient, onlyUnmatched, (req, res) => {
   });
 });
 
+// "Match this patient": save the chosen record and go back to the
+// registration, so the practice can review everything before approving.
 router.post('/patient/:id/match', loadPatient, onlyUnmatched, (req, res) => {
   const record = spineRecords.find((item) => item.id === req.body.record);
   if (!record) return res.redirect(`${req.patient.href}/matches`);
-  return res.redirect(`${req.patient.href}/confirm-match?record=${record.id}${req.body.source === 'search' ? '&source=search' : ''}`);
+  const state = getState(req);
+  state.matchedTo[req.patient.id] = record.id;
+  state.matchedFrom[req.patient.id] = req.body.source === 'search' ? 'search' : 'matches';
+  return res.redirect(`${req.patient.href}?matched=1`);
 });
 
-router.get('/patient/:id/confirm-match', loadPatient, onlyUnmatched, (req, res) => {
-  const state = getState(req);
-  const record = spineRecords.find((item) => item.id === req.query.record);
-  if (!record) return res.redirect(`${req.patient.href}/matches`);
-  const fromSearch = req.query.source === 'search' && state.searches[req.patient.id];
-  const details = fromSearch ? state.searches[req.patient.id] : registrationDetails(req.patient);
-  const [result] = [record].map((item) => ({
-    ...item,
-    name: `${item.firstName} ${item.lastName}`,
-    dateOfBirthLabel: formatDate(item.dateOfBirth),
-    age: ageLabel(item.dateOfBirth),
-    fields: compareRecord(details, item)
-  }));
-  return res.render(`${VIEW}/confirm-match`, {
-    record: result,
-    fromSearch: Boolean(fromSearch),
-    compared: detailsForDisplay(details)
-  });
-});
+// Old links to the check page go back to the registration
+router.get('/patient/:id/confirm-match', loadPatient, (req, res) => res.redirect(req.patient.href));
 
 router.post('/patient/:id/approve', loadPatient, onlyUndecided, (req, res) => {
   const state = getState(req);
-  if (!req.patient.matched && !req.patient.allocated) {
-    const record = spineRecords.find((item) => item.id === req.body.record);
-    if (!record) return res.redirect(`${req.patient.href}/matches`);
-    state.matchedTo[req.patient.id] = record.id;
+  if (!req.patient.matched && !req.patient.allocated && !req.patient.matchedRecord) {
+    return res.redirect(`${req.patient.href}/matches`);
   }
   delete state.underReview[req.patient.id];
   state.approved[req.patient.id] = true;
@@ -429,7 +430,6 @@ router.post('/patient/:id/search', loadPatient, onlyUnmatched, (req, res) => {
   const values = {
     firstName: text('firstName'),
     lastName: text('lastName'),
-    previousLastName: text('previousLastName'),
     day: text('day'),
     month: text('month'),
     year: text('year'),
@@ -451,7 +451,6 @@ router.post('/patient/:id/search', loadPatient, onlyUnmatched, (req, res) => {
   getState(req).searches[req.patient.id] = {
     firstName: values.firstName,
     lastName: values.lastName,
-    previousLastName: values.previousLastName,
     dateOfBirth: `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
     sex: values.sex,
     address: values.address,
@@ -471,6 +470,7 @@ router.post('/patient/:id/new-nhs-number', loadPatient, onlyUnmatched, (req, res
   }
   const state = getState(req);
   const numbers = ['900 000 0017', '900 000 0025', '900 000 0084'];
+  delete state.matchedTo[req.patient.id];
   state.allocated[req.patient.id] = numbers[state.nextNumber % numbers.length];
   state.nextNumber += 1;
   delete state.underReview[req.patient.id];
