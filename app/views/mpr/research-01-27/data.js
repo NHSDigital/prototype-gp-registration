@@ -60,7 +60,7 @@ const unmatched = [
     address: '8 Orchard Way, Leeds',
     postcode: 'LS6 2AB',
     catchment: true,
-    type: 'Visitor and migrant',
+    type: 'Transfer',
     daysAgo: 6,
     telephone: '07700 900412',
     email: 'sophie.marsh@example.com',

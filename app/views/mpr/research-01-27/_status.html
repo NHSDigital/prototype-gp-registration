@@ -18,7 +18,7 @@
 {% endmacro %}
 
 {% macro detailsPanel(compared, fromSearch, patient, base) %}
-<div class="nhsuk-card nhsuk-u-margin-bottom-4" style="border-top: 4px solid #005eb8;">
+<div class="nhsuk-card nhsuk-u-margin-bottom-4 r0127-panel" style="border-top: 4px solid #005eb8;">
   <div class="nhsuk-card__content nhsuk-u-padding-4">
     <h2 class="nhsuk-heading-s nhsuk-u-margin-bottom-2">{{ "Details you searched with" if fromSearch else "Registration details" }}</h2>
     {% set panelRows = [
@@ -29,10 +29,12 @@
       ["Address", compared.address or "Not given"],
       ["Postcode", compared.postcode or "Not given"]
     ] %}
-    <dl class="nhsuk-u-margin-bottom-3 nhsuk-u-font-size-16" style="margin-top:0">
+    <dl class="r0127-panel-list nhsuk-u-font-size-16">
       {% for row in panelRows %}
-      <dt class="nhsuk-u-secondary-text-color" style="margin-top: 8px;">{{ row[0] }}</dt>
-      <dd style="margin:0; font-weight:600;">{{ row[1] }}</dd>
+      <div>
+        <dt class="nhsuk-u-secondary-text-color">{{ row[0] }}</dt>
+        <dd>{{ row[1] }}</dd>
+      </div>
       {% endfor %}
     </dl>
     <p class="nhsuk-u-font-size-16 nhsuk-u-margin-bottom-1"><strong>Contact {{ patient.firstName }}</strong></p>
@@ -40,4 +42,20 @@
     <p class="nhsuk-u-font-size-16 nhsuk-u-margin-top-3 nhsuk-u-margin-bottom-0"><a href="{{ patient.href }}/search">{{ "Change search" if fromSearch else "Search with different details" }}</a></p>
   </div>
 </div>
+{# On smaller screens the panel scrolls away, so show a short summary bar once it has gone #}
+<div class="r0127-mini" aria-hidden="true">
+  <span class="r0127-mini__label">{{ "Searched with" if fromSearch else "Registration" }}:</span>
+  <strong>{{ compared.name }}</strong> &bull; {{ compared.dateOfBirthLabel }}{% if compared.postcode %} &bull; {{ compared.postcode }}{% endif %}
+</div>
+<script>
+  (function () {
+    var panel = document.querySelector('.r0127-panel');
+    var bar = document.querySelector('.r0127-mini');
+    if (!panel || !bar || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      bar.classList.toggle('r0127-mini--visible', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe(panel);
+  })();
+</script>
 {% endmacro %}
