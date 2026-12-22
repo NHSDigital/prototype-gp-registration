@@ -4,9 +4,15 @@
 {% block content %}
 <div class="nhsuk-grid-row">
   <div class="nhsuk-grid-column-two-thirds">
-    <div class="nhsuk-panel nhsuk-panel--confirmation">
-      <h1 class="nhsuk-heading-xl">Placed under review</h1>
-      <p class="nhsuk-body-l nhsuk-u-margin-bottom-0">{{ patient.name }}</p>
+    {# Blue information banner, not the green confirmation panel: the registration still needs picking up #}
+    <div class="nhsuk-notification-banner" role="region" aria-labelledby="review-banner-title" data-module="nhsuk-notification-banner">
+      <div class="nhsuk-notification-banner__header">
+        <h2 class="nhsuk-notification-banner__title" id="review-banner-title">Under review</h2>
+      </div>
+      <div class="nhsuk-notification-banner__content">
+        <h1 class="nhsuk-notification-banner__heading">{{ patient.name }}'s registration has been placed under review</h1>
+        <p>It still needs a decision before the patient can be added to your list.</p>
+      </div>
     </div>
     <h2 class="nhsuk-heading-m">Reason</h2>
     <p>{{ patient.underReviewReason }}</p>

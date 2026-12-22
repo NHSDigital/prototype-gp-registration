@@ -19,9 +19,9 @@ function nhsNumber(firstNine) {
 // could not confirm who they are.
 const unmatched = [
   {
-    id: 'chana',
-    firstName: 'Chana',
-    lastName: 'Wofsheimer',
+    id: 'priya',
+    firstName: 'Priya',
+    lastName: 'Patel',
     dateOfBirth: '1990-02-01',
     sex: 'Female',
     address: '14 Willow Close, Middlewich',
@@ -30,7 +30,7 @@ const unmatched = [
     type: 'Visitor and migrant',
     daysAgo: 8,
     telephone: '07700 900077',
-    email: 'chana.wofsheimer@example.com',
+    email: 'priya.patel@example.com',
     reference: 'GPR-48213307'
   },
   {
@@ -60,7 +60,7 @@ const unmatched = [
     address: '8 Orchard Way, Leeds',
     postcode: 'LS6 2AB',
     catchment: true,
-    type: 'Visitor and migrant',
+    type: 'Transfer',
     daysAgo: 6,
     telephone: '07700 900412',
     email: 'sophie.marsh@example.com',
@@ -176,9 +176,10 @@ const decided = decidedPeople.map(([id, firstName, lastName, dateOfBirth, sex, a
 
 // Patient records on the Spine (PDS) that matching and search can return
 const spineRecords = [
-  // Chana: two people with very similar details. Neither is her.
-  { id: 'r-chana-1', firstName: 'Chana', lastName: 'Wofsheimer', dateOfBirth: '1990-02-01', sex: 'Female', address: '12 Willow Close, Middlewich', postcode: 'CW10 6EP', nhsNumber: '900 000 0033' },
-  { id: 'r-chana-2', firstName: 'Channa', lastName: 'Wofsheimer', dateOfBirth: '1990-02-01', sex: 'Female', address: '12 Willow Close, Middlewich', postcode: 'CW10 6EP', nhsNumber: '900 000 0041' },
+  // Priya: a very common name. Two people with the same name and similar
+  // dates of birth, living far from her and from each other. Neither is her.
+  { id: 'r-priya-1', firstName: 'Priya', lastName: 'Patel', dateOfBirth: '1990-02-01', sex: 'Female', address: '58 Belgrave Road, Leicester', postcode: 'LE4 6AR', nhsNumber: '900 000 0033' },
+  { id: 'r-priya-2', firstName: 'Priya', lastName: 'Patel', dateOfBirth: '1990-02-11', sex: 'Female', address: 'Flat 4, 210 Harbour View, Plymouth', postcode: 'PL1 3RP', nhsNumber: '900 000 0041' },
 
   // Parvati: her record (spelt Parvathi) and an older relative at the same address
   { id: 'r-parvati-1', firstName: 'Parvathi', lastName: 'Srivastava', dateOfBirth: '1990-01-01', sex: 'Female', address: '27 Maple Road, London', postcode: 'E8 7UW', nhsNumber: '900 000 0068' },
@@ -196,7 +197,7 @@ const spineRecords = [
 
 // Which record is really the patient (used only for the facilitator notes, never shown to participants)
 const scenarioNotes = {
-  chana: 'Neither record is Chana. She needs a new NHS number.',
+  priya: 'Neither record is Priya. She needs a new NHS number.',
   parvati: 'Parvathi Srivastava (born 1 January 1990) is her record. The other is an older relative.',
   sophie: 'None of the first results are her. She married and moved. Search again with surname Bennett and postcode YO10 3DD.'
 };
