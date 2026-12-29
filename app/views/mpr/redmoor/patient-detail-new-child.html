@@ -57,14 +57,14 @@
 
           <!-- Actions -->
           <div class="nhsuk-button-group">
-            <a class="nhsuk-button" href="confirm-approved" role="button" draggable="false">
+            <a class="nhsuk-button" href="confirm-approved?redmoor-patient-name=Jane%20Jones" role="button" draggable="false">
               Approve
             </a>
-            <a class="nhsuk-button nhsuk-button--secondary" href="under-review-reason" role="button" draggable="false">
+            <a class="nhsuk-button nhsuk-button--secondary" href="under-review-reason?redmoor-patient-name=Jane%20Jones" role="button" draggable="false">
               Place under review
             </a>
           </div>
-          <p class="nhsuk-body"><a href="reject-reasons" style="margin-top:auto; margin-bottom:auto; margin-left:0; margin-right:0;">Reject this registration</a></p>
+          <p class="nhsuk-body"><a href="reject-reasons?redmoor-patient-name=Jane%20Jones" style="margin-top:auto; margin-bottom:auto; margin-left:0; margin-right:0;">Reject this registration</a></p>
           <br />
 
           <div class="nhsuk-u-margin-bottom-3">
@@ -176,7 +176,7 @@
             </div>
           </details>
           
-          <details class="nhsuk-details nhsuk-expander">
+          <details class="nhsuk-details nhsuk-expander" open>
             <summary class="nhsuk-details__summary">
               <span class="nhsuk-details__summary-text">
                 Registration information
@@ -217,7 +217,7 @@
                     PDS match status
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    {{ data['nhs-number'] or 'This patient is matched to NHS number 900 000 0009' }}
+                    This patient is matched to NHS number 123 456 7890
                   </dd>
                 </div>
             
@@ -850,7 +850,7 @@
                     Full name
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    Sam Smith
+                    Jane Jones
                   </dd>
                 </div>
             

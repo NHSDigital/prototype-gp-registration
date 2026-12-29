@@ -18,7 +18,7 @@
   service name is needed. You can also reuse this variable
   within the <h1>, where they are the same.
 -->
-{% set pageName = "Rosie McNickell - GP registrations portal - NHS" %}
+{% set pageName = "Rosie Household - GP registrations portal - NHS" %}
 
 <!-- For adding a breadcrumb or back link -->
 <!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
@@ -39,7 +39,7 @@
 
           <!-- Household -->
           <span class="nhsuk-caption-xl">2 of 3 patients</span>
-          <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-3">Rosie McNickell</h1>
+          <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-3">Rosie Household</h1>
           <!-- <p class="nhsuk-body nhsuk-u-margin-bottom-3"><a href="household-new-3" class="govuk-link">View all patients in household</a></p> -->
           <a class="nhsuk-action-link" href="patient-detail-new-household-3">
             <svg class="nhsuk-icon nhsuk-icon--arrow-right-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
@@ -91,7 +91,7 @@
             </button>
           </div>
 
-          <details class="nhsuk-details nhsuk-expander">
+          <details class="nhsuk-details nhsuk-expander" open>
             <summary class="nhsuk-details__summary">
               <span class="nhsuk-details__summary-text">
                 Registration information
@@ -132,7 +132,7 @@
                     PDS match status
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    {{ data['nhs-number'] or 'This patient is matched to NHS number 900 000 0009' }}
+                    This patient is matched to NHS number 123 456 7890
                   </dd>
                 </div>
             
@@ -765,7 +765,7 @@
                     Full name
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    Sam Smith
+                    Rosie Household
                   </dd>
                 </div>
             

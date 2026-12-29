@@ -18,13 +18,14 @@
   service name is needed. You can also reuse this variable
   within the <h1>, where they are the same.
 -->
-{% set pageName = "Sam Smith - GP registrations portal - NHS" %}
+{% set patientName = data['redmoor-patient-name'] or "Sam Out-of-Area" %}
+{% set pageName = patientName + " - GP registrations portal - NHS" %}
 
 <!-- For adding a breadcrumb or back link -->
 <!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
 {% block beforeContent %}
   {{ backLink({
-    href: "patient-detail-new",
+    href: redmoorPatientPage,
     text: "Go back"
   })
 }}
@@ -43,7 +44,7 @@
     
               {% call fieldset({
                 legend: {
-                  text: "Why are you rejecting Sam Smith?",
+                  text: "Why are you rejecting " + patientName + "?",
                   classes: "nhsuk-fieldset__legend--l",
                   isPageHeading: true
                 }
