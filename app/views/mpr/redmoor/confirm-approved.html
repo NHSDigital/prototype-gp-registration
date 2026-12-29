@@ -18,7 +18,8 @@
   service name is needed. You can also reuse this variable
   within the <h1>, where they are the same.
 -->
-{% set pageName = "Sam Smith accepted - GP registrations portal - NHS" %}
+{% set patientName = data['redmoor-patient-name'] or "Sam Out-of-Area" %}
+{% set pageName = patientName + " accepted - GP registrations portal - NHS" %}
 
 <!-- For adding a breadcrumb or back link -->
 <!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
@@ -38,7 +39,7 @@
           <h1 class="nhsuk-heading-xl">
             Approved
           </h1>
-          <p class="nhsuk-body-l">Sam Smith has been added to your patient list</p>
+          <p class="nhsuk-body-l">{{ patientName }} has been added to your patient list</p>
         </div>
 
         <!-- Guidance -->

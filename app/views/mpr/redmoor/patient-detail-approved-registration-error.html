@@ -1,0 +1,63 @@
+{% extends 'mpr/redmoor/_layout.html' %}
+
+{% set pageName = "Morgan Registration-Error - GP registrations portal - NHS" %}
+
+{% block beforeContent %}
+{{ backLink({
+  href: "registrations-approved-1",
+  text: "Back to approved registrations"
+}) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    <h1 class="nhsuk-heading-l">Morgan Registration-Error</h1>
+
+    <div class="nhsuk-card nhsuk-card--warning">
+      <div class="nhsuk-card__content">
+        <h2 class="nhsuk-card__heading">
+          <span class="nhsuk-u-visually-hidden">Important:</span> Registration error
+        </h2>
+        <p class="nhsuk-card__description">Something happened to this registration after it was approved.</p>
+        {% if data['redmoor-registration-error-status'] == 'done' %}
+        <p class="nhsuk-card__description"><strong>Marked as done</strong> by Demo User.</p>
+        {% else %}
+        <p class="nhsuk-card__description">Check the patient's record in your clinical system supplier for more information.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if data['redmoor-registration-error-status'] == 'done' %}
+    <form action="patient-detail-approved-registration-error" method="post">
+      <button class="nhsuk-button nhsuk-button--secondary nhsuk-u-margin-bottom-9" type="submit" name="redmoor-registration-error-status" value="open">Reset this example</button>
+    </form>
+    {% else %}
+    <form action="patient-detail-approved-registration-error" method="post">
+      <button class="nhsuk-button nhsuk-u-margin-bottom-9" type="submit" name="redmoor-registration-error-status" value="done">Mark as done</button>
+    </form>
+    {% endif %}
+
+    <p class="nhsuk-u-margin-bottom-0">NHS number</p>
+    <p class="nhsuk-heading-s">123 456 7890</p>
+    <p class="nhsuk-u-margin-bottom-0">Approved by</p>
+    <p class="nhsuk-heading-s">Gary Sanchez</p>
+    <p class="nhsuk-u-margin-bottom-0">Date</p>
+    <p class="nhsuk-heading-s">4 Mar 2026</p>
+
+    <details class="nhsuk-details nhsuk-expander" open>
+      <summary class="nhsuk-details__summary">
+        <span class="nhsuk-details__summary-text">Registration information</span>
+      </summary>
+      <div class="nhsuk-details__text">
+        <dl class="nhsuk-summary-list">
+          <div class="nhsuk-summary-list__row">
+            <dt class="nhsuk-summary-list__key">PDS match status</dt>
+            <dd class="nhsuk-summary-list__value">This patient is matched to NHS number 123 456 7890</dd>
+          </div>
+        </dl>
+      </div>
+    </details>
+  </div>
+</div>
+{% endblock %}

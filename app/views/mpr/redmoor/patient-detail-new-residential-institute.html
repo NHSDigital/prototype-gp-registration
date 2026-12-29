@@ -18,7 +18,7 @@
   service name is needed. You can also reuse this variable
   within the <h1>, where they are the same.
 -->
-{% set pageName = "Sam Smith - GP registrations portal - NHS" %}
+{% set pageName = "Phillip Muggeridge - GP registrations portal - NHS" %}
 
 <!-- For adding a breadcrumb or back link -->
 <!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
@@ -78,6 +78,7 @@
           <p class="nhsuk-heading-s nhsuk-u-padding-top-0">Spa Surgery, ZZ99 6PY</p>
 
           <form id="care-home-approval" action="patient-detail-new-residential-institute" method="post" novalidate>
+          <input type="hidden" name="redmoor-patient-name" value="Phillip Muggeridge">
           {{ radios({
             idPrefix: "patient-in-nursing-or-care-home",
             name: "patient-in-nursing-or-care-home",
@@ -111,12 +112,12 @@
               classes: "nhsuk-button--disabled",
               attributes: { "aria-disabled": "true" }
             }) }}
-            <a class="nhsuk-button nhsuk-button--secondary" href="under-review-reason" role="button" draggable="false">
+            <a class="nhsuk-button nhsuk-button--secondary" href="under-review-reason?redmoor-patient-name=Phillip%20Muggeridge" role="button" draggable="false">
               Place under review
             </a>
           </div>
           </form>
-          <p class="nhsuk-body"><a href="reject-reasons" style="margin-top:auto; margin-bottom:auto; margin-left:0; margin-right:0;">Reject this registration</a></p>
+          <p class="nhsuk-body"><a href="reject-reasons?redmoor-patient-name=Phillip%20Muggeridge" style="margin-top:auto; margin-bottom:auto; margin-left:0; margin-right:0;">Reject this registration</a></p>
           <br />
 
           <div class="nhsuk-u-margin-bottom-3">
@@ -125,7 +126,7 @@
             </button>
           </div>
 
-          <details class="nhsuk-details nhsuk-expander">
+          <details class="nhsuk-details nhsuk-expander" open>
             <summary class="nhsuk-details__summary">
               <span class="nhsuk-details__summary-text">
                 Registration information
@@ -166,7 +167,7 @@
                     PDS match status
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    {{ data['nhs-number'] or 'This patient is matched to NHS number 900 000 0009' }}
+                    This patient is matched to NHS number 123 456 7890
                   </dd>
                 </div>
             
@@ -799,7 +800,7 @@
                     Full name
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    Sam Smith
+                    Phillip Muggeridge
                   </dd>
                 </div>
             

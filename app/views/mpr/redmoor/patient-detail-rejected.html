@@ -19,7 +19,7 @@
   service name is needed. You can also reuse this variable
   within the <h1>, where they are the same.
 -->
-{% set pageName = "Sam Smith - GP registrations portal - NHS" %}
+{% set pageName = "Sam Out-of-Area - GP registrations portal - NHS" %}
 
 <!-- For adding a breadcrumb or back link -->
 <!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
@@ -40,7 +40,7 @@
       <div class="nhsuk-grid-row">
         <div class="nhsuk-grid-column-full">
 
-          <h1 class="nhsuk-heading-l">Sam Smith</h1>
+          <h1 class="nhsuk-heading-l">Sam Out-of-Area</h1>
           <p class="nhsuk-body nhsuk-u-margin-bottom-2"><strong>Placed under review</strong> by Gary Sanchez, Friday 20 March 2026</p>
           <p class="nhsuk-body"><a href="patient-notes-read-only-rejected" class="nhsuk-link">View notes</a></p>
 
@@ -78,7 +78,7 @@
           </div>
 
 
-          <details class="nhsuk-details nhsuk-expander">
+          <details class="nhsuk-details nhsuk-expander" open>
             <summary class="nhsuk-details__summary">
               <span class="nhsuk-details__summary-text">
                 Registration information
@@ -119,7 +119,7 @@
                     PDS match status
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    {{ data['nhs-number'] or 'This patient is matched to NHS number 900 000 0009' }}
+                    This patient is matched to NHS number 123 456 7890
                   </dd>
                 </div>
             

@@ -18,7 +18,7 @@
   service name is needed. You can also reuse this variable
   within the <h1>, where they are the same.
 -->
-{% set pageName = "Sam Smith - GP registrations portal - NHS" %}
+{% set pageName = "Justin Newborn - GP registrations portal - NHS" %}
 
 <!-- For adding a breadcrumb or back link -->
 <!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
@@ -39,7 +39,7 @@
         <div class="nhsuk-grid-column-full">
 
       
-          <h1 class="nhsuk-heading-l">Justin Girdler</h1>
+          <h1 class="nhsuk-heading-l">Justin Newborn</h1>
           
           <!-- Important information -->
           <p class="nhsuk-body nhsuk-u-margin-bottom-3"><strong class="nhsuk-tag">Important information</strong></p>
@@ -70,14 +70,14 @@
 
           <!-- Actions -->
           <div class="nhsuk-button-group">
-            <a class="nhsuk-button" href="confirm-approved" role="button" draggable="false">
+            <a class="nhsuk-button" href="confirm-approved?redmoor-patient-name=Justin%20Newborn" role="button" draggable="false">
               Approve
             </a>
-            <a class="nhsuk-button nhsuk-button--secondary" href="under-review-reason" role="button" draggable="false">
+            <a class="nhsuk-button nhsuk-button--secondary" href="under-review-reason?redmoor-patient-name=Justin%20Newborn" role="button" draggable="false">
               Place under review
             </a>
           </div>
-          <p class="nhsuk-body"><a href="reject-reasons" style="margin-top:auto; margin-bottom:auto; margin-left:0; margin-right:0;">Reject this registration</a></p>
+          <p class="nhsuk-body"><a href="reject-reasons?redmoor-patient-name=Justin%20Newborn" style="margin-top:auto; margin-bottom:auto; margin-left:0; margin-right:0;">Reject this registration</a></p>
           <br />
 
           <div class="nhsuk-u-margin-bottom-3">
@@ -86,7 +86,7 @@
             </button>
           </div>
 
-          <details class="nhsuk-details nhsuk-expander">
+          <details class="nhsuk-details nhsuk-expander" open>
             <summary class="nhsuk-details__summary">
               <span class="nhsuk-details__summary-text">
                 Registration information
@@ -100,7 +100,7 @@
                     Registration reference number
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    {{ data['nhs-number'] or 'GPR-12345678' }}
+                    GPR-12345678
                   </dd>
                 </div>
             
@@ -109,7 +109,7 @@
                     Registration type
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    {{ data['nhs-number'] or 'Newborn registration' }}
+                    Newborn registration
                   </dd>
                 </div>
             
@@ -118,7 +118,7 @@
                     Date registration submitted
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    {{ data['nhs-number'] or '2:52pm on Sunday 1st November 2026' }}
+                    2:52pm on Sunday 1st November 2026
                   </dd>
                 </div>
             
@@ -127,29 +127,16 @@
                     PDS match status
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    {{ data['nhs-number'] or 'This patient is matched to NHS number 900 000 0009' }}
+                    This patient is matched to NHS number 123 456 7890
                   </dd>
                 </div>
-            
-                {% if data['under-18-years'] === 'true' and data['under-12-months'] === 'false' %}
-            
-                <div class="nhsuk-summary-list__row">
-                  <dt class="nhsuk-summary-list__key">
-                    Under 18
-                  </dt>
-                  <dd class="nhsuk-summary-list__value">
-                    This patient is {{ data['years-old'] or '17' }} years old
-                  </dd>
-                </div>
-            
-                {% endif %}
             
                 <div class="nhsuk-summary-list__row">
                   <dt class="nhsuk-summary-list__key">
                     Identity verification
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    {{ data['nhs-number'] or 'The patient did not use NHS login' }}
+                    The patient did not use NHS login
                   </dd>
                 </div>
             
@@ -158,7 +145,7 @@
                     Catchment area
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    {{ data['nhs-number'] or 'This patient is inside your catchment area' }}
+                    This patient is inside your catchment area
                   </dd>
                 </div>
             
@@ -760,7 +747,7 @@
                     Full name
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    Sam Smith
+                    Justin Newborn
                   </dd>
                 </div>
             
@@ -769,7 +756,7 @@
                     Date of birth
                   </dt>
                   <dd class="nhsuk-summary-list__value">
-                    <span id="dob-day">{{ data['dob-day'] or '01/' }}</span><span id="dob-month">{{ data['dob-month'] or '01/' }}</span><span id="dob-year">{{ data['dob-year'] or '1990' }}</span>
+                    01/11/2026
                   </dd>
                 </div>
             

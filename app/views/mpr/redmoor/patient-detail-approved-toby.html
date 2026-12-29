@@ -1,0 +1,43 @@
+{% extends 'mpr/redmoor/_layout.html' %}
+
+{% set pageName = "Toby Dispensing - GP registrations portal - NHS" %}
+
+{% block beforeContent %}
+{{ backLink({
+  href: "registrations-approved-2",
+  text: "Back to approved registrations"
+}) }}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    <h1 class="nhsuk-heading-l">Toby Dispensing</h1>
+
+    <p class="nhsuk-u-margin-bottom-0">NHS number</p>
+    <p class="nhsuk-heading-s">123 456 7898</p>
+    <p class="nhsuk-u-margin-bottom-0">Approved by</p>
+    <p class="nhsuk-heading-s">Gary Sanchez</p>
+    <p class="nhsuk-u-margin-bottom-0">Date</p>
+    <p class="nhsuk-heading-s">4 Mar 2026</p>
+
+    <details class="nhsuk-details nhsuk-expander" open>
+      <summary class="nhsuk-details__summary">
+        <span class="nhsuk-details__summary-text">Registration information</span>
+      </summary>
+      <div class="nhsuk-details__text">
+        <dl class="nhsuk-summary-list">
+          <div class="nhsuk-summary-list__row">
+            <dt class="nhsuk-summary-list__key">PDS match status</dt>
+            <dd class="nhsuk-summary-list__value">This patient is matched to NHS number 123 456 7898</dd>
+          </div>
+          <div class="nhsuk-summary-list__row">
+            <dt class="nhsuk-summary-list__key">Dispensing</dt>
+            <dd class="nhsuk-summary-list__value">Patient has requested your practice as their dispensing surgery</dd>
+          </div>
+        </dl>
+      </div>
+    </details>
+  </div>
+</div>
+{% endblock %}

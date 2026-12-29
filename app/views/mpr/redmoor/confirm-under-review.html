@@ -22,7 +22,8 @@
   service name is needed. You can also reuse this variable
   within the <h1>, where they are the same.
 -->
-{% set pageName = "Sam Smith on hold - GP registrations portal - NHS" %}
+{% set patientName = data['redmoor-patient-name'] or "Sam Out-of-Area" %}
+{% set pageName = patientName + " on hold - GP registrations portal - NHS" %}
 
 <!-- For adding a breadcrumb or back link -->
 <!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs and https://service-manual.nhs.uk/design-system/components/back-link -->
@@ -35,7 +36,7 @@
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-two-thirds">
 
-<h1 class="nhsuk-heading-l">Sam Smith has been placed under review</h1>
+<h1 class="nhsuk-heading-l">{{ patientName }} has been placed under review</h1>
 <p class="nhsuk-body nhsuk-u-margin-bottom-2"><strong>Placed under review</strong> by Gary Sanchez, Friday 20 March 2026</p>
 <!-- Reason -->
 {% if data['under-review-reason'] and data['under-review-reason'] | trim %}
